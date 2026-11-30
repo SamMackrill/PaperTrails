@@ -4640,3 +4640,143 @@ voigt:
       title: "Über das Gesetz der Intensitätsverteilung innerhalb der Linien eines Gasspektrums"
       abstract: "Derived the spectral line-shape convolution of Gaussian Doppler broadening and Lorentzian damping now known as the Voigt profile."
       source: "https://publikationen.badw.de/de/003395768"
+
+fourier:
+  name: "Joseph Fourier"
+  summary: "A French mathematician and physicist who formulated the mathematical theory of heat conduction, introduced trigonometric series and integral transforms, and analyzed Earth's radiative heat balance."
+  color: "#c25b3f"
+  notability: 2
+  photo: "images/fourier.jpg"
+  cartoon: "images/cartoons/fourier.png"
+  nationality: "French"
+  birth: "1768-03-21"
+  death: "1830-05-16"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Joseph_Fourier"
+  academic_affiliations:
+    - institution: "École Normale Supérieure"
+      association: "Student and instructor at the École normale de l'an III"
+      coat: "images/institutions/ecole-normale-superieure.png"
+    - institution: "École Polytechnique"
+      association: "Assistant lecturer and professor of analysis"
+      coat: "images/institutions/ecole-polytechnique.jpg"
+  publications:
+    - id: "fourier-work-00"
+      year: 1822
+      title: "Théorie analytique de la chaleur"
+      abstract: "Derived the partial differential equation of heat conduction and represented arbitrary functions by trigonometric series and integral transforms."
+      source: "https://archive.org/details/thorieanalytiq00four"
+    - id: "fourier-work-01"
+      year: 1824
+      title: "Remarques générales sur les températures du globe terrestre et des espaces planétaires"
+      abstract: "Analyzed Earth's planetary thermal balance and argued that the atmosphere retains outgoing infrared radiation, anticipating the greenhouse effect."
+      source: "https://archive.org/details/s3id13207950"
+
+navier:
+  name: "Claude-Louis Navier"
+  summary: "A French civil engineer and physicist who formulated the equations of viscous fluid flow and founded modern structural mechanics and elastic beam theory."
+  color: "#2c6e8a"
+  notability: 2
+  photo: "images/navier.jpg"
+  cartoon: "images/cartoons/navier.png"
+  nationality: "French"
+  birth: "1785-02-10"
+  death: "1836-08-21"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Claude-Louis_Navier"
+  academic_affiliations:
+    - institution: "École Polytechnique"
+      association: "Student and later professor of calculus and mechanics"
+      coat: "images/institutions/ecole-polytechnique.jpg"
+    - institution: "École des Ponts ParisTech"
+      association: "Engineering student and professor of applied mechanics at the École des Ponts et Chaussées"
+      coat: "images/institutions/ecole-des-ponts-paristech.png"
+  publications:
+    - id: "navier-work-00"
+      year: 1823
+      title: "Rapport à Monsieur Becquey et Mémoire sur les ponts suspendus"
+      abstract: "Developed the first systematic mathematical theory of suspension bridges, linking cable geometry, tension, and deck deformation to engineering design."
+      source: "https://archive.org/details/rapportmonsieurb00navi"
+    - id: "navier-work-01"
+      year: 1826
+      title: "Résumé des leçons données à l'École royale des ponts et chaussées sur l'application de la mécanique à l'établissement des constructions et des machines"
+      abstract: "Systematized structural analysis and strength of materials, establishing the elastic bending theory of beams and the neutral axis."
+      source: "https://archive.org/details/bub_gb_XNxymwWaTDkC"
+    - id: "navier-work-02"
+      year: 1827
+      title: "Mémoire sur les lois du mouvement des fluides"
+      abstract: "Extended Euler's fluid equations to include internal viscous friction from molecular interactions, laying the foundation for the Navier–Stokes equations."
+      source: "https://archive.org/details/mmoiresdelacad06memo"
+
+hamilton:
+  name: "William Rowan Hamilton"
+  summary: "An Irish mathematician, physicist, and astronomer who unified geometrical optics and classical dynamics through Hamiltonian mechanics and invented quaternions."
+  color: "#5a6c9e"
+  notability: 2
+  photo: "images/hamilton.jpg"
+  cartoon: "images/cartoons/hamilton.png"
+  nationality: "Irish"
+  birth: "1805-08-04"
+  death: "1865-09-02"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/William_Rowan_Hamilton"
+  academic_affiliations:
+    - institution: "Trinity College Dublin"
+      association: "Student and Andrews Professor of Astronomy; Royal Astronomer of Ireland at Dunsink Observatory"
+      coat: "images/institutions/trinity-college-dublin.png"
+  publications:
+    - id: "hamilton-work-00"
+      year: 1828
+      title: "Theory of Systems of Rays"
+      abstract: "Introduced the optical characteristic function to unify geometrical optics, creating the framework that led to his prediction of conical refraction."
+      source: "https://www.maths.tcd.ie/pub/HistMath/People/Hamilton/Rays/"
+    - id: "hamilton-work-01"
+      year: 1834
+      title: "On a General Method in Dynamics"
+      abstract: "Formulated classical mechanics in terms of a characteristic function and canonical principles, establishing Hamiltonian mechanics and Hamilton–Jacobi theory."
+      doi: "10.1098/rstl.1834.0017"
+      source: "https://doi.org/10.1098/rstl.1834.0017"
+    - id: "hamilton-work-02"
+      year: 1853
+      title: "Lectures on Quaternions"
+      abstract: "Presented a comprehensive account of quaternions, the four-dimensional non-commutative division algebra he discovered in 1843, and its applications to geometry and spatial rotations."
+      source: "https://archive.org/details/lecturesonquater00hami"
+
+bayes:
+  name: "Thomas Bayes"
+  summary: "An English statistician, mathematician, and Presbyterian minister whose posthumous essay on inverse probability laid the foundation for Bayes' theorem and Bayesian inference."
+  color: "#7e688f"
+  notability: 2
+  photo: "images/default.png"
+  cartoon: "images/cartoons/default.png"
+  nationality: "English"
+  birth: "c. 1701"
+  death: "1761-04-07"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Thomas_Bayes"
+  academic_affiliations:
+    - institution: "University of Edinburgh"
+      association: "Student of logic and theology"
+      coat: "images/institutions/university-of-edinburgh.jpg"
+  publications:
+    - id: "bayes-work-00"
+      year: 1736
+      title: "An Introduction to the Doctrine of Fluxions, and Defence of the Mathematicians Against the Objections of the Author of the Analyst"
+      abstract: "Published anonymously, defended the logical rigor of Newton's calculus of fluxions against George Berkeley's criticisms in The Analyst."
+      source: "https://archive.org/details/bim_eighteenth-century_an-introduction-to-the-d_1736"
+    - id: "bayes-work-01"
+      year: 1763
+      title: "A Letter from the late Reverend Mr. Thomas Bayes, F. R. S. to John Canton, M. A. and F. R. S."
+      abstract: "Published posthumously, proved that Stirling's asymptotic series for factorials diverges while remaining useful for practical approximation."
+      doi: "10.1098/rstl.1763.0044"
+      source: "https://doi.org/10.1098/rstl.1763.0044"
+    - id: "bayes-work-02"
+      year: 1763
+      title: "An Essay towards solving a Problem in the Doctrine of Chances"
+      abstract: "Communicated posthumously by Richard Price, solved an inverse-probability problem for a binomial parameter and introduced the conditional-probability reasoning behind Bayes' theorem."
+      doi: "10.1098/rstl.1763.0053"
+      source: "https://doi.org/10.1098/rstl.1763.0053"

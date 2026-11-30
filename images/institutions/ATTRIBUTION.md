@@ -131,6 +131,8 @@ These sources establish the identity of the mark, but generally do not grant a s
 
 ## Deliberately neutral entries
 
+The Fourier, Navier, Hamilton, and Bayes additions reuse the existing verified `ecole-normale-superieure.png`, `ecole-polytechnique.jpg`, `ecole-des-ponts-paristech.png`, `trinity-college-dublin.png`, and `university-of-edinburgh.jpg` assets under their recorded terms, introducing no new neutral-icon affiliations.
+
 Doppler's University of Vienna affiliation reuses `university-of-vienna.png` under the public-domain terms recorded above. His Vienna Polytechnic Institute, Prague Polytechnic Institute, and Mining and Forestry Academy, Schemnitz affiliations use the neutral academic icon because no verified local emblems are bundled; the separate University of Vienna and Charles University assets are not substituted for the Vienna and Prague polytechnic institutes. Voigt's Leipzig University, University of Königsberg, and University of Göttingen affiliations reuse the existing `leipzig-university.png`, `university-of-konigsberg.png`, and `university-of-gottingen.svg` assets under their recorded terms.
 
 Tesla's Charles University affiliation reuses `charles-university.png` under the public-domain terms recorded above. His Graz University of Technology affiliation uses the neutral academic icon because no verified local emblem is bundled; the separate University of Graz asset is not a substitute.
