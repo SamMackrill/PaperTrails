@@ -43,13 +43,9 @@ Profile focus: viscous fluid mechanics (Navier–Stokes equations), structural a
 2. **1826 — *Résumé des leçons données à l'École royale des ponts et chaussées sur l'application de la mécanique à l'établissement des constructions et des machines*.** Paris: Firmin Didot (1826). Verified against the digitized 1826 original on [Internet Archive](https://archive.org/details/bub_gb_XNxymwWaTDkC).
 3. **1827 — *Mémoire sur les lois du mouvement des fluides*.** Read 18 March 1822; published in *Mémoires de l'Académie royale des sciences de l'Institut de France*, Tome 6 (for 1823, published 1827), pp. 389–440. Verified against Tome 6 on [Internet Archive](https://archive.org/details/mmoiresdelacad06memo).
 
-### Portrait provenance and production
+### Portrait provenance
 
-- Source: [Wikimedia Commons `File:Claude-Louis Navier.jpg`](https://commons.wikimedia.org/wiki/File:Claude-Louis_Navier.jpg), historical monochrome reproduction of Henri Cros's 1885 sculpted bust of Navier held at the École nationale des ponts et chaussées; marked public domain (`PD-Art`; Henri Cros died in 1907).
-- Downloaded original: 231 × 303 JPEG.
-- Photo preparation: square crop `(0, 5, 231, 236)` (231 × 231), encoded as RGB JPEG at quality 92 without upscaling. Final: `images/navier.jpg`.
-- Illustration: freshly generated in The Wry Engraver house style depicting Navier as a living nineteenth-century engineer from the bust's facial structure, using `images/navier.jpg` as identity reference and `images/cartoons/lagrange.png`, `images/cartoons/doppler.png`, and `images/cartoons/bohr.png` as style references, finished to 1024 × 1024 RGBA PNG with `finish-cartoon-asset.ps1` and verified `PASS` with `validate-cartoon-asset.ps1`. Final: `images/cartoons/navier.png`.
-- Thumbnails: `images/thumbs/navier.webp` and `images/thumbs/cartoons/navier.webp` (192 px WebP).
+- Uses the existing shared `images/default.png` and `images/cartoons/default.png` (rendered as initials on the timeline and detail panel with *"No verified portrait is available."*). Although Henri Cros's 1885 bust of Navier at the École nationale des ponts et chaussées is itself out of copyright (Henri Cros died in 1907), the commonly circulated photograph on Wikimedia Commons (`File:Claude-Louis Navier.jpg`, sourced from Structurae) does not identify its photographer or establish a valid public-domain or open licence for the photograph of the three-dimensional sculpture (`PD-Art` applies to two-dimensional works). Because no alternative contemporary portrait with verified rights was found, neither the photograph nor a derivative illustration is bundled.
 
 ## William Rowan Hamilton (`hamilton`)
 
@@ -104,4 +100,4 @@ Profile focus: inverse probability (Bayes' theorem), defense of Newton's calculu
 - `node --test tools/*.test.mjs`: 142/142 passed.
 - `python -m unittest discover -s tools/prototype -p 'test_*.py'`: 30/30 passed.
 - `node tools/prototype/browser-audit.mjs`: passed.
-- Headless Chromium live UI verification confirmed detail panels, coats, all 11 new publication modals, photo and cartoon WebP thumbnails (192 × 192, no fallback for Fourier, Navier, and Hamilton; neutral monogram for Bayes), dark and light themes, and zero console or HTTP 404 errors.
+- Headless Chromium live UI verification confirmed detail panels, coats, all 11 new publication modals, photo and cartoon WebP thumbnails (192 × 192, no fallback for Fourier and Hamilton; neutral monograms for Navier and Bayes), dark and light themes, and zero console or HTTP 404 errors.

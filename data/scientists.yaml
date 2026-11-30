@@ -4678,8 +4678,8 @@ navier:
   summary: "A French civil engineer and physicist who formulated the equations of viscous fluid flow and founded modern structural mechanics and elastic beam theory."
   color: "#2c6e8a"
   notability: 2
-  photo: "images/navier.jpg"
-  cartoon: "images/cartoons/navier.png"
+  photo: "images/default.png"
+  cartoon: "images/cartoons/default.png"
   nationality: "French"
   birth: "1785-02-10"
   death: "1836-08-21"
