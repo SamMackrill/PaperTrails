@@ -122,3 +122,210 @@
       locator: Original 1913 paper, p. 109 and tables of observed charge multiples; historical measurement,
         not today’s exact SI definition
     relation: ratio-to-unit
+
+- id: aether-to-spacetime
+  title: From aether to spacetime and vacuum
+  question: How did the mechanical luminiferous aether give way to relativistic spacetime and a structured quantum vacuum?
+  scope: Ten selected landmarks in optics, electrodynamics, and relativity, 1690–1951. An interpretive route tracing optical tests, field theory, and changing conceptions of empty space.
+  stops:
+  - id: huygens-wave-aether
+    item: publication:huygens-work-02
+    label: Light as waves in a subtle medium
+    claim: Huygens modeled light as pulses propagating through a fine, elastic ethereal matter filling space and transparent bodies.
+    significance: Wave optics enters mathematical physics with a physical medium carrying light, setting up two centuries of debate over the medium's mechanical properties.
+    sources:
+    - label: Huygens · Traité de la Lumière (1690)
+      url: https://gallica.bnf.fr/ark:/12148/btv1b86069987
+      locator: Chapter I, pp. 1–20, ethereal matter and wavefront construction
+  - id: arago-aberration-null
+    item: discovery:arago-prism-aberration
+    label: Earth's motion leaves refraction unchanged
+    claim: Arago placed an achromatic prism before a telescope to detect velocity-dependent shifts in refracted starlight and observed none.
+    significance: A simple corpuscular or uncompensated motion model fails; optical experiments begin placing sharp constraints on how matter interacts with light's medium.
+    dateNote: Experiments performed in 1810; full memoir printed in 1853.
+    sources:
+    - label: Arago · Mémoire sur la vitesse de la lumière (1853)
+      url: https://gallica.bnf.fr/ark:/12148/bpt6k2993z/f41.item
+      locator: Comptes rendus 36 (1853), pp. 38–49
+    relation: huygens-to-arago
+  - id: fresnel-partial-drag
+    item: publication:fresnel-work-01
+    label: Partial aether drag
+    claim: Fresnel derived a drag coefficient 1 - 1/n^2 for light inside moving transparent matter so that first-order effects of Earth's motion cancel in Arago's prism.
+    significance: A stationary external aether with partial internal drag becomes the benchmark optical theory of moving media for the nineteenth century.
+    sources:
+    - label: Fresnel · Lettre à M. Arago (1818)
+      url: https://gallica.bnf.fr/ark:/12148/bpt6k30331z
+      locator: Annales de chimie et de physique 9 (1818), pp. 57–66
+    relation: arago-to-fresnel
+  - id: fizeau-moving-water
+    item: discovery:discovery-25
+    label: Flowing water drags light partially
+    claim: Fizeau interfered light beams traveling with and against flowing water and measured a fringe shift matching Fresnel's partial-drag fraction.
+    significance: Partial drag is no longer merely a mathematical device for starlight; it is directly observed in the laboratory, ruling out both zero drag and complete drag inside water.
+    sources:
+    - label: Fizeau · The Hypotheses Relating to the Luminous Aether (1851)
+      url: https://en.wikisource.org/wiki/The_Hypotheses_Relating_to_the_Luminous_Aether
+      locator: Comptes rendus 33 (1851), pp. 349–355 (English translation)
+    relation: fresnel-to-fizeau
+  - id: maxwell-field-medium
+    item: publication:maxwell-work-03
+    label: Light is an electromagnetic wave
+    claim: Maxwell derived electromagnetic field equations without relying on mechanical vortex gears and showed transverse field disturbances travel at the speed of light.
+    significance: The luminiferous and electromagnetic media merge into one, raising the stakes of detecting Earth's velocity through the unified aether.
+    sources:
+    - label: Maxwell · A Dynamical Theory of the Electromagnetic Field (1865)
+      url: https://doi.org/10.1098/rstl.1865.0008
+      locator: Philosophical Transactions 155 (1865), pp. 459–512
+    relation: fizeau-to-maxwell
+  - id: michelson-morley-null
+    item: discovery:discovery-09
+    label: No second-order aether wind
+    claim: Michelson and Morley rotated a sensitive optical interferometer floated on mercury and found no fringe shift corresponding to Earth's orbital motion through a stationary aether.
+    significance: First-order cancellation is no longer enough; a stationary aether now conflicts directly with precision second-order interferometry.
+    sources:
+    - label: Michelson & Morley · Relative Motion of the Earth and the Luminiferous Ether (1887)
+      url: https://doi.org/10.2475/ajs.s3-34.203.333
+      locator: American Journal of Science 34 (1887), pp. 333–345
+    relation: maxwell-to-michelson-morley
+  - id: lorentz-local-time
+    item: publication:lorentz-work-02
+    label: Stationary aether, local time, contraction
+    claim: Lorentz reconciled Maxwell's equations, Fresnel drag, and Michelson–Morley within an immobile aether by introducing auxiliary local time and length contraction.
+    significance: The mathematical structure of Lorentz invariance emerges inside an aether theory, setting up an empirical tie with a new kinematic interpretation.
+    sources:
+    - label: Lorentz · Versuch einer Theorie der electrischen und optischen Erscheinungen (1895)
+      url: https://archive.org/details/versucheinerthe00loregoog
+      locator: §§1–5, §§59–68 (local time), §§89–92 (contraction)
+    relation: michelson-morley-to-lorentz
+  - id: einstein-superfluous-aether
+    item: publication:einstein-work-00
+    label: Kinematics without a luminiferous aether
+    claim: Einstein elevated relativity and constant light speed to postulates, deriving time dilation, length contraction, and velocity addition without invoking a luminiferous aether.
+    significance: The mechanical rest frame disappears; Fizeau drag and Michelson–Morley follow directly from relativistic spacetime kinematics.
+    sources:
+    - label: Einstein · Zur Elektrodynamik bewegter Körper (1905)
+      url: https://doi.org/10.1002/andp.19053221004
+      locator: Annalen der Physik 322 (1905), pp. 891–921
+    relation: lorentz-to-einstein-1905
+  - id: einstein-relativistic-ether
+    item: publication:einstein-work-03
+    label: Spacetime has physical properties
+    claim: In his 1920 Leiden address, Einstein argued that general relativity endows space with a dynamical metric field—an "ether" devoid of mechanical parts or a state of motion.
+    significance: Eliminating the mechanical luminiferous aether did not leave space physically empty; geometry itself became a dynamical physical field.
+    sources:
+    - label: Einstein · Äther und Relativitätstheorie (1920)
+      url: https://mathshistory.st-andrews.ac.uk/Extras/Einstein_ether/
+      locator: Leiden address delivered 5 May 1920 (University of St Andrews MacTutor transcription)
+    relation: einstein-1905-to-1920
+  - id: dirac-quantum-aether
+    item: publication:dirac-work-03
+    label: A Lorentz-invariant quantum vacuum
+    claim: Dirac proposed that quantum mechanics removes the old objection to an aether because a quantum vacuum state can distribute velocities isotropically without singling out a classical rest frame.
+    significance: Alongside vacuum-fluctuation phenomena such as the Lamb shift and Casimir effect, the debate shifts from nineteenth-century mechanical media to the structure of the quantum vacuum.
+    sources:
+    - label: Dirac · Is there an Æther? (1951)
+      url: https://doi.org/10.1038/168906a0
+      locator: Nature 168 (24 November 1951), pp. 906–907
+    relation: einstein-1920-to-dirac-1951
+
+- id: mathematics-of-fields
+  title: Mathematics of fields and spacetime
+  question: What mathematical machinery turned physical intuitions about waves, continua, and forces into modern field and gauge theories?
+  scope: Nine selected mathematical landmarks, 1749–1918. An interpretive route connecting partial differential equations, potential theory, vector and tensor calculus, and geometry.
+  stops:
+  - id: dalembert-wave-eq
+    item: publication:dalembert-work-01
+    label: The first wave partial differential equation
+    claim: d'Alembert formulated the partial differential equation governing a vibrating string and wrote its general solution as counter-propagating waves.
+    significance: Continuous space-and-time propagation acquires its canonical mathematical form—the wave equation later generalized to acoustics, elasticity, and light.
+    dateNote: Memoir for Academy year 1747; printed in 1749.
+    sources:
+    - label: d'Alembert · Recherches sur la courbe que forme une corde tenduë (1749)
+      url: https://archive.org/details/berlin-histoire-1747-pub1749_images
+      locator: Histoire de l'Académie royale des sciences de Berlin, Année 1747 (printed 1749), pp. 214–219
+  - id: cauchy-stress-tensor
+    item: publication:cauchy-work-01
+    label: Stress inside a three-dimensional continuum
+    claim: Cauchy showed that internal forces across any cut in a deformable body are determined by a symmetric stress tensor obeying local equilibrium equations.
+    significance: Continuum mechanics gains a general tensorial description of internal stresses—used directly in elastic-solid aether theories and later adapted to Maxwell's stress tensor.
+    sources:
+    - label: Cauchy · Sur la pression ou tension dans un corps solide (1827)
+      url: https://gallica.bnf.fr/ark:/12148/bpt6k202129x
+      locator: Exercices de mathématiques, 2e année (1827), pp. 42–56
+    relation: dalembert-to-cauchy
+  - id: green-potentials
+    item: publication:george_green-work-00
+    label: Potential functions and boundary integrals
+    claim: Green introduced the potential function and integral identities relating sources inside a volume to values on its enclosing boundary.
+    significance: Solving electrostatic and magnetic problems shifts from direct inverse-square summation to boundary-value PDEs and Green's functions.
+    sources:
+    - label: Green · Essay on Mathematical Analysis in Electricity and Magnetism (1828)
+      url: https://archive.org/details/mathematicalpape00greerich
+      locator: Mathematical Papers of the Late George Green, pp. 1–115
+    relation: cauchy-to-green
+  - id: gauss-intrinsic-curvature
+    item: publication:gauss-work-01
+    label: Curvature measured from within
+    claim: Gauss proved the Theorema Egregium, showing that a surface's Gaussian curvature depends solely on distances measured inside the surface itself.
+    significance: Geometry breaks free of an external ambient space, creating the conceptual starting point for curved manifolds.
+    dateNote: Presented in 1827; printed in 1828.
+    sources:
+    - label: Gauss · Disquisitiones generales circa superficies curvas (1828)
+      url: https://archive.org/details/disquisitionesg00gausgoog
+      locator: Commentationes Societatis Regiae Scientiarum Gottingensis Recentiores 6 (1828), §§11–12
+    relation: green-to-gauss
+  - id: riemann-manifolds
+    item: publication:riemann-work-02
+    label: Curved manifolds of any dimension
+    claim: Riemann generalized intrinsic geometry to n-dimensional manifolds with a local metric tensor and curvature tensor, noting that physical space's geometry is an empirical question.
+    significance: Provides the exact mathematical framework later required to represent gravitation as curved four-dimensional spacetime.
+    dateNote: Delivered in 1854; published posthumously in 1868.
+    sources:
+    - label: Riemann · Ueber die Hypothesen, welche der Geometrie zu Grunde liegen (1868)
+      url: https://eudml.org/doc/135760
+      locator: Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen 13 (1868), pp. 133–152
+    relation: gauss-to-riemann
+  - id: gibbs-vector-analysis
+    item: publication:gibbs-work-01
+    label: Compact vector calculus for fields
+    claim: Gibbs formulated three-dimensional vector analysis with dot and cross products, divergence, curl, and dyadics, streamlining spatial field calculations.
+    significance: Together with Heaviside's parallel formulation, vector calculus replaced cumbersome component and quaternion notation and gave Maxwell's equations their familiar modern form.
+    dateNote: Privately printed in two parts, 1881 and 1884.
+    sources:
+    - label: Gibbs · Elements of Vector Analysis (1881–1884)
+      url: https://archive.org/details/elementsvectora00gibb
+      locator: Chapters I–III, vector products, del operator, and dyadics
+    relation: riemann-to-gibbs
+  - id: ricci-tensor-calculus
+    item: publication:ricci_curbastro-work-01
+    label: Covariant calculus in arbitrary coordinates
+    claim: Ricci-Curbastro and Levi-Civita presented absolute differential calculus, showing how covariant differentiation keeps tensor equations valid under arbitrary coordinate changes.
+    significance: Supplies the indispensable computational language through which Einstein formulated general covariance and the gravitational field equations.
+    dateNote: Heft 1–2 published March 1900; bound volume imprint 1901.
+    sources:
+    - label: Ricci & Levi-Civita · Méthodes de calcul différentiel absolu (1900)
+      url: https://doi.org/10.1007/BF01454201
+      locator: Mathematische Annalen 54 (1900/1901), pp. 125–201
+    relation: gibbs-to-ricci
+  - id: minkowski-spacetime
+    item: publication:hermann_minkowski-work-01
+    label: Space and time as one four-dimensional geometry
+    claim: Minkowski recast special relativity as the geometry of a unified four-dimensional spacetime with an invariant interval separating timelike and spacelike relations.
+    significance: Electric and magnetic fields combine into a single four-dimensional tensor, preparing the geometric leap to curved spacetime.
+    dateNote: Delivered in Cologne in September 1908; published in 1909.
+    sources:
+    - label: Minkowski · Raum und Zeit (1909)
+      url: https://de.wikisource.org/wiki/Raum_und_Zeit_(Minkowski)
+      locator: Physikalische Zeitschrift 10 (1909), pp. 104–111
+    relation: ricci-to-minkowski
+  - id: weyl-gauge-invariance
+    item: publication:weyl-work-00
+    label: Electromagnetism as local gauge geometry
+    claim: Weyl extended Riemannian geometry with a local length-scale connection whose curvature reproduces the electromagnetic field tensor.
+    significance: Although his 1918 unification failed physically, its gauge-invariance principle re-emerged in quantum mechanics (1929) as the foundation of modern gauge field theory.
+    sources:
+    - label: Weyl · Gravitation und Elektrizität (1918)
+      url: https://www.biodiversitylibrary.org/item/126468#page/537/
+      locator: Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften (1918), pp. 465–480
+    relation: minkowski-to-weyl

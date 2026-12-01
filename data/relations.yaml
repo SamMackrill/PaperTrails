@@ -96,3 +96,211 @@
   - label: Millikan · Elementary Electrical Charge (1913)
     url: https://doi.org/10.1103/PhysRev.2.109
     locator: Physical Review 2 (1 August 1913), pp. 109–143; §1 and oil-drop charge measurements
+
+# Trail 2: From Aether to Spacetime and the Quantum Vacuum
+- id: huygens-to-arago
+  kind: conceptual-bridge
+  from: publication:huygens-work-02
+  to: discovery:arago-prism-aberration
+  claim: Moving from Huygens's luminiferous wave medium to Arago's prism experiment frames how nineteenth-century optics tested Earth's motion through a putative aether.
+  sources:
+  - label: Huygens · Traité de la Lumière (1690)
+    url: https://gallica.bnf.fr/ark:/12148/btv1b86069987
+    locator: Chapter I, wave propagation in subtle ethereal matter
+  - label: Arago · Mémoire sur la vitesse de la lumière (1853, 1810 experiment)
+    url: https://gallica.bnf.fr/ark:/12148/bpt6k2993z/f41.item
+    locator: Comptes rendus 36 (1853), pp. 38–49
+- id: arago-to-fresnel
+  kind: influence
+  from: discovery:arago-prism-aberration
+  to: publication:fresnel-work-01
+  claim: Fresnel wrote his 1818 letter directly in response to Arago's prism observations, proposing a partial aether-drag coefficient of 1 - 1/n^2 inside moving refractive media.
+  sources:
+  - label: Arago · Mémoire sur la vitesse de la lumière (1853)
+    url: https://gallica.bnf.fr/ark:/12148/bpt6k2993z/f41.item
+    locator: Comptes rendus 36 (1853), pp. 38–49, 1810 prism refraction null result
+  - label: Fresnel · Lettre à M. Arago (1818)
+    url: https://gallica.bnf.fr/ark:/12148/bpt6k30331z
+    locator: Annales de chimie et de physique 9 (1818), pp. 57–66
+- id: fresnel-to-fizeau
+  kind: prediction-test
+  from: publication:fresnel-work-01
+  to: discovery:discovery-25
+  claim: Fizeau's 1851 moving-water interferometer directly tested Fresnel's 1818 partial-drag formula and found close quantitative agreement with 1 - 1/n^2.
+  sources:
+  - label: Fresnel · Lettre à M. Arago (1818)
+    url: https://gallica.bnf.fr/ark:/12148/bpt6k30331z
+    locator: Annales de chimie et de physique 9 (1818), pp. 57–66
+  - label: Fizeau · The Hypotheses Relating to the Luminous Aether (1851)
+    url: https://en.wikisource.org/wiki/The_Hypotheses_Relating_to_the_Luminous_Aether
+    locator: Comptes rendus 33 (1851), pp. 349–355 (English translation)
+- id: fizeau-to-maxwell
+  kind: conceptual-bridge
+  from: discovery:discovery-25
+  to: publication:maxwell-work-03
+  claim: While Fizeau probed light propagation in moving matter, Maxwell unified optical and electromagnetic propagation within a single dynamical field medium.
+  sources:
+  - label: Fizeau · The Hypotheses Relating to the Luminous Aether (1851)
+    url: https://en.wikisource.org/wiki/The_Hypotheses_Relating_to_the_Luminous_Aether
+    locator: Comptes rendus 33 (1851), pp. 349–355
+  - label: Maxwell · A Dynamical Theory of the Electromagnetic Field (1865)
+    url: https://doi.org/10.1098/rstl.1865.0008
+    locator: Philosophical Transactions 155 (1865), pp. 459–512, Part VI
+- id: maxwell-to-michelson-morley
+  kind: prediction-test
+  from: publication:maxwell-work-03
+  to: discovery:discovery-09
+  claim: Treating light as a wave in a luminiferous electromagnetic medium implied an observable second-order effect of Earth's orbital velocity, which Michelson and Morley tested with precision interferometry.
+  sources:
+  - label: Maxwell · A Dynamical Theory of the Electromagnetic Field (1865)
+    url: https://doi.org/10.1098/rstl.1865.0008
+    locator: Philosophical Transactions 155 (1865), pp. 459–512
+  - label: Michelson & Morley · On the Relative Motion of the Earth and the Luminiferous Ether (1887)
+    url: https://doi.org/10.2475/ajs.s3-34.203.333
+    locator: American Journal of Science 34 (1887), pp. 333–345
+- id: michelson-morley-to-lorentz
+  kind: influence
+  from: discovery:discovery-09
+  to: publication:lorentz-work-02
+  claim: Lorentz explicitly analyzed the Michelson–Morley null result in his 1895 monograph, retaining a stationary aether while introducing local time and length contraction.
+  sources:
+  - label: Michelson & Morley · Relative Motion of the Earth and the Luminiferous Ether (1887)
+    url: https://doi.org/10.2475/ajs.s3-34.203.333
+    locator: American Journal of Science 34 (1887), pp. 333–345
+  - label: Lorentz · Versuch einer Theorie der electrischen und optischen Erscheinungen (1895)
+    url: https://archive.org/details/versucheinerthe00loregoog
+    locator: Section V, §§89–92, Michelson's interference experiment and contraction hypothesis
+- id: lorentz-to-einstein-1905
+  kind: competing-theories
+  from: publication:lorentz-work-02
+  to: publication:einstein-work-00
+  claim: Whereas Lorentz retained a privileged stationary aether and dynamical contraction, Einstein derived the Lorentz transformations kinematically from two postulates and declared the luminiferous aether superfluous.
+  sources:
+  - label: Lorentz · Versuch einer Theorie (1895)
+    url: https://archive.org/details/versucheinerthe00loregoog
+    locator: §§1–5 and §§89–92, stationary aether and corresponding states
+  - label: Einstein · Zur Elektrodynamik bewegter Körper (1905)
+    url: https://doi.org/10.1002/andp.19053221004
+    locator: Annalen der Physik 322 (1905), pp. 891–921, Introduction and §1–§3
+- id: einstein-1905-to-1920
+  kind: influence
+  from: publication:einstein-work-00
+  to: publication:einstein-work-03
+  claim: Fifteen years after discarding the mechanical luminiferous aether in special relativity, Einstein revisited the term in light of general relativity to describe spacetime's physical metrical structure.
+  sources:
+  - label: Einstein · Zur Elektrodynamik bewegter Körper (1905)
+    url: https://doi.org/10.1002/andp.19053221004
+    locator: Annalen der Physik 322 (1905), pp. 891–892
+  - label: Einstein · Äther und Relativitätstheorie (1920)
+    url: https://mathshistory.st-andrews.ac.uk/Extras/Einstein_ether/
+    locator: Leiden address delivered 5 May 1920 (University of St Andrews MacTutor transcription)
+- id: einstein-1920-to-dirac-1951
+  kind: conceptual-bridge
+  from: publication:einstein-work-03
+  to: publication:dirac-work-03
+  claim: Both Einstein's metrical spacetime and Dirac's relativistic quantum-vacuum velocity field illustrate how twentieth-century physics replaced mechanical aethers with structured relativistic continua.
+  sources:
+  - label: Einstein · Äther und Relativitätstheorie (1920)
+    url: https://mathshistory.st-andrews.ac.uk/Extras/Einstein_ether/
+    locator: Leiden inaugural address (5 May 1920), concluding remarks on non-mechanical ether (University of St Andrews MacTutor transcription)
+  - label: Dirac · Is there an Æther? (1951)
+    url: https://doi.org/10.1038/168906a0
+    locator: Nature 168 (24 November 1951), pp. 906–907
+
+# Trail 3: The Mathematical Language of Fields and Spacetime
+- id: dalembert-to-cauchy
+  kind: conceptual-bridge
+  from: publication:dalembert-work-01
+  to: publication:cauchy-work-01
+  claim: Continuum field physics expanded from d'Alembert's one-dimensional wave equation to Cauchy's three-dimensional stress tensor for deformable elastic media.
+  sources:
+  - label: d'Alembert · Recherches sur la courbe que forme une corde tenduë (1749)
+    url: https://archive.org/details/berlin-histoire-1747-pub1749_images
+    locator: Histoire de l'Académie royale des sciences de Berlin, Année 1747 (printed 1749), pp. 214–219
+  - label: Cauchy · Sur la pression ou tension dans un corps solide (1827)
+    url: https://gallica.bnf.fr/ark:/12148/bpt6k202129x
+    locator: Exercices de mathématiques, 2e année (1827), pp. 42–56
+- id: cauchy-to-green
+  kind: conceptual-bridge
+  from: publication:cauchy-work-01
+  to: publication:george_green-work-00
+  claim: Alongside Cauchy's continuum stress theory, Green introduced potential functions and integral identities linking volume sources to boundary surfaces in electricity and magnetism.
+  sources:
+  - label: Cauchy · Sur la pression ou tension dans un corps solide (1827)
+    url: https://gallica.bnf.fr/ark:/12148/bpt6k202129x
+    locator: Exercices de mathématiques (1827), pp. 42–56
+  - label: Green · Essay on Mathematical Analysis in Electricity and Magnetism (1828)
+    url: https://archive.org/details/mathematicalpape00greerich
+    locator: Mathematical Papers of the Late George Green, pp. 1–115 (1828 Essay)
+- id: green-to-gauss
+  kind: conceptual-bridge
+  from: publication:george_green-work-00
+  to: publication:gauss-work-01
+  claim: While Green developed integral potential methods in flat space, Gauss concurrently established intrinsic differential geometry for curved surfaces—two pillars later merged in field theory.
+  sources:
+  - label: Green · Essay on Electricity and Magnetism (1828)
+    url: https://archive.org/details/mathematicalpape00greerich
+    locator: Mathematical Papers, pp. 1–115
+  - label: Gauss · Disquisitiones generales circa superficies curvas (1828)
+    url: https://archive.org/details/disquisitionesg00gausgoog
+    locator: Commentationes Societatis Regiae Scientiarum Gottingensis Recentiores 6 (1828), §§11–12
+- id: gauss-to-riemann
+  kind: influence
+  from: publication:gauss-work-01
+  to: publication:riemann-work-02
+  claim: Riemann's 1854 Göttingen habilitation lecture—delivered with Gauss in attendance—generalized Gauss's intrinsic surface curvature to curved manifolds of arbitrary dimension.
+  sources:
+  - label: Gauss · Disquisitiones generales circa superficies curvas (1828)
+    url: https://archive.org/details/disquisitionesg00gausgoog
+    locator: Theorema Egregium and intrinsic line element
+  - label: Riemann · Ueber die Hypothesen, welche der Geometrie zu Grunde liegen (1868)
+    url: https://eudml.org/doc/135760
+    locator: Abhandlungen der Königlichen Gesellschaft der Wissenschaften zu Göttingen 13 (1868), pp. 133–152
+- id: riemann-to-gibbs
+  kind: conceptual-bridge
+  from: publication:riemann-work-02
+  to: publication:gibbs-work-01
+  claim: While Riemannian geometry generalized spatial curvature, Gibbs (and Heaviside) streamlined three-dimensional vector calculus into the compact algebraic notation of classical field equations.
+  sources:
+  - label: Riemann · Ueber die Hypothesen, welche der Geometrie zu Grunde liegen (1868)
+    url: https://eudml.org/doc/135760
+    locator: Göttingen Abhandlungen 13 (1868), pp. 133–152
+  - label: Gibbs · Elements of Vector Analysis (1881–1884)
+    url: https://archive.org/details/elementsvectora00gibb
+    locator: Chapter I–III, dot, cross, del operator, and dyadics
+- id: gibbs-to-ricci
+  kind: conceptual-bridge
+  from: publication:gibbs-work-01
+  to: publication:ricci_curbastro-work-01
+  claim: Coordinate-free vector and dyadic analysis in three dimensions gave way to Ricci-Curbastro and Levi-Civita's covariant tensor calculus, capable of expressing physical laws in arbitrary curved coordinates.
+  sources:
+  - label: Gibbs · Elements of Vector Analysis (1881–1884)
+    url: https://archive.org/details/elementsvectora00gibb
+    locator: Dyadics and linear vector functions
+  - label: Ricci & Levi-Civita · Méthodes de calcul différentiel absolu (1900)
+    url: https://doi.org/10.1007/BF01454201
+    locator: Mathematische Annalen 54 (1900/1901), pp. 125–201
+- id: ricci-to-minkowski
+  kind: conceptual-bridge
+  from: publication:ricci_curbastro-work-01
+  to: publication:hermann_minkowski-work-01
+  claim: Minkowski unified space and time into a four-dimensional geometric continuum whose invariants would soon be combined with Ricci and Levi-Civita's tensor methods in general relativity.
+  sources:
+  - label: Ricci & Levi-Civita · Méthodes de calcul différentiel absolu (1900)
+    url: https://doi.org/10.1007/BF01454201
+    locator: Mathematische Annalen 54 (1900/1901), pp. 125–201
+  - label: Minkowski · Raum und Zeit (1909)
+    url: https://de.wikisource.org/wiki/Raum_und_Zeit_(Minkowski)
+    locator: Physikalische Zeitschrift 10 (1909), pp. 104–111
+- id: minkowski-to-weyl
+  kind: influence
+  from: publication:hermann_minkowski-work-01
+  to: publication:weyl-work-00
+  claim: Building on four-dimensional spacetime geometry and general relativity, Weyl introduced local scale (gauge) invariance to bring electromagnetism into differential geometry.
+  sources:
+  - label: Minkowski · Raum und Zeit (1909)
+    url: https://de.wikisource.org/wiki/Raum_und_Zeit_(Minkowski)
+    locator: Physikalische Zeitschrift 10 (1909), pp. 104–111
+  - label: Weyl · Gravitation und Elektrizität (1918)
+    url: https://www.biodiversitylibrary.org/item/126468#page/537/
+    locator: Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften (1918), pp. 465–480
