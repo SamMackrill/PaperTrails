@@ -442,3 +442,299 @@
       url: "https://www.kodak.com/en/company/page/milestones/"
     - label: "George Eastman Museum / FIAF Film Atlas: Kodachrome"
       url: "https://www.filmatlas.com/entry/544"
+
+- id: arago-prism-aberration
+  year: 1810
+  title: "Arago's Prism Aberration Experiment"
+  discoverer: "François Arago"
+  scientist_ids: [arago]
+  theorist_ids: [fresnel]
+  details: "Arago observed starlight refracted through an achromatic glass prism placed before a telescope and found no measurable change in refraction with Earth's orbital motion. To reconcile this null result with the wave theory of light, Augustin Fresnel proposed in 1818 that moving transparent media partially drag the luminiferous aether by the coefficient 1 - 1/n², a relation later derived without an aether from relativistic velocity addition."
+  dateNote: "Read to the Institut de France on 10 December 1810; published in full in 1853."
+  particle: "△"
+  color: "#4a7c9b"
+  sources:
+    - label: "Arago · Mémoire sur la vitesse de la lumière (1810/1853)"
+      url: "https://gallica.bnf.fr/ark:/12148/bpt6k2993z"
+      locator: "Comptes rendus de l'Académie des Sciences, Vol. 36 (1853), pp. 38–49 (read 10 December 1810)"
+
+- id: weber-kohlrausch-constant
+  year: 1856
+  title: "Weber–Kohlrausch Electromagnetic Constant Measurement"
+  discoverer: "Wilhelm Weber and Rudolf Kohlrausch"
+  scientist_ids: [weber]
+  theorist_ids: [maxwell]
+  details: "By discharging a Leyden jar through a ballistic galvanometer, Weber and Kohlrausch measured the ratio between electrostatic and electromagnetic units of electric charge. Their value closely matched the measured speed of light, providing key empirical evidence for James Clerk Maxwell's later identification of light as an electromagnetic wave."
+  particle: "E/M"
+  color: "#2f6f7e"
+  sources:
+    - label: "Weber & Kohlrausch · Ueber die Elektricitätsmenge (1856)"
+      url: "https://doi.org/10.1002/andp.18561750903"
+      locator: "Annalen der Physik, Vol. 175 (Ser. 2, Vol. 99), No. 1 (1856), pp. 10–25"
+
+- id: airy-water-telescope
+  year: 1871
+  title: "Airy's Water-Filled Telescope Experiment"
+  discoverer: "George Biddell Airy"
+  theorist_ids: [fresnel]
+  details: "At the Royal Observatory, Greenwich, Airy measured the stellar aberration of γ Draconis through a telescope tube filled with water and found no change compared with an air-filled instrument. Later nicknamed 'Airy's failure', the null result agreed with Fresnel's partial aether-drag coefficient and showed that first-order refraction inside a moving telescope compensates for the slower speed of light in water."
+  particle: "Wα"
+  color: "#3b7a9e"
+  sources:
+    - label: "Airy · Astronomical Aberration Through a Refracting Medium (1871)"
+      url: "https://doi.org/10.1098/rspl.1871.0011"
+      locator: "Proceedings of the Royal Society of London, Vol. 20 (1871–1872), pp. 35–39; received 17 November 1871"
+
+- id: lodge-whirling-disk
+  year: 1893
+  title: "Lodge's Whirling-Disk Aether-Drag Experiment"
+  discoverer: "Oliver Lodge"
+  scientist_ids: [lodge]
+  theorist_ids: [lorentz]
+  details: "Lodge passed counter-propagating light beams through the narrow gap between rapidly spinning steel disks in a sensitive interferometer and detected no fringe shift from viscous aether drag. The null result argued against complete aether entrainment by nearby moving matter and supported Hendrik Lorentz's model of a stationary luminiferous aether."
+  particle: "◎"
+  color: "#5c6b73"
+  sources:
+    - label: "Lodge · Aberration Problems (1893)"
+      url: "https://doi.org/10.1098/rsta.1893.0015"
+      locator: "Philosophical Transactions of the Royal Society A, Vol. 184 (1893), pp. 727–804"
+
+- id: trouton-noble-experiment
+  year: 1903
+  title: "Trouton–Noble Electrostatic Aether-Drift Experiment"
+  discoverer: "Frederick Thomas Trouton and Henry R. Noble"
+  theorist_ids: [george_fitzgerald, lorentz]
+  details: "Following a suggestion by George Francis FitzGerald, Trouton and Noble suspended a charged parallel-plate capacitor on a delicate torsion fiber to test whether motion through a stationary aether produced a second-order turning torque. Their null result complemented Michelson–Morley as an electromagnetic test of aether drift and agreed with Lorentz's contraction theory and later special relativity."
+  dateNote: "Read before the Royal Society in June 1903; published in the 1904 volume of Philosophical Transactions."
+  particle: "τ=0"
+  color: "#6c5b7b"
+  sources:
+    - label: "Trouton & Noble · Charged Electric Condenser Moving Through Space (1903/1904)"
+      url: "https://doi.org/10.1098/rsta.1904.0005"
+      locator: "Philosophical Transactions of the Royal Society A, Vol. 202 (1904), pp. 165–181 (read June 1903)"
+
+- id: kaufmann-bucherer-electron-mass
+  year: 1908
+  title: "Velocity-Dependent Electron Mass Experiments"
+  discoverer: "Walter Kaufmann, Alfred Bucherer, and Günther Neumann"
+  theorist_ids: [abraham, lorentz, einstein]
+  details: "Building on Walter Kaufmann's 1901–1906 β-ray deflection measurements—which had initially appeared to favor Max Abraham's rigid-electron model—Alfred Bucherer introduced a crossed-field velocity filter in 1908 and reported results favoring the Lorentz–Einstein mass-velocity formula. Though Bucherer's analysis drew contemporary criticism from Adolf Bestelmeyer, Günther Neumann's 1914 experiments and later measurements strengthened empirical support for relativistic electron dynamics."
+  dateNote: "Dated to Bucherer's 1908 Cologne announcement; Kaufmann's β-ray measurements ran 1901–1906 and Neumann's refined confirmation appeared in 1914."
+  particle: "m(v)"
+  color: "#8c4a5e"
+  sources:
+    - label: "Bucherer · Die experimentelle Bestätigung des Relativitätsprinzips (1909)"
+      url: "https://doi.org/10.1002/andp.19093330305"
+      locator: "Annalen der Physik, Vol. 333, No. 3 (1909), pp. 513–536 (following his 1908 Phys. Z. 9, pp. 755–762 report)"
+    - label: "Neumann · Die träge Masse schnell bewegter Elektronen (1914)"
+      url: "https://doi.org/10.1002/andp.19143502005"
+      locator: "Annalen der Physik, Vol. 350, No. 20 (1914), pp. 529–579; cf. Kaufmann, Annalen der Physik 324 (1906), pp. 487–553"
+
+- id: sagnac-effect
+  year: 1913
+  title: "Discovery of the Sagnac Effect"
+  discoverer: "Georges Sagnac"
+  scientist_ids: [sagnac]
+  details: "Sagnac sent two light beams in opposite directions around a closed optical loop mounted on a rotating turntable and observed an interference fringe shift proportional to the enclosed area and angular velocity. Although Sagnac interpreted the shift as evidence for a luminiferous aether, the effect is fully accounted for in special relativity because a rotating platform is a non-inertial frame, and it later enabled optical gyroscopes."
+  particle: "↺↻"
+  color: "#2b7a78"
+  sources:
+    - label: "Sagnac · L'éther lumineux démontré dans un interféromètre en rotation (1913)"
+      url: "https://gallica.bnf.fr/ark:/12148/bpt6k31103/f708.image"
+      locator: "Comptes rendus de l'Académie des Sciences, Vol. 157 (1913), pp. 708–710"
+
+- id: michelson-gale-pearson
+  year: 1925
+  title: "Michelson–Gale–Pearson Earth-Rotation Interferometer"
+  discoverer: "Albert A. Michelson, Henry G. Gale, and Fred Pearson"
+  scientist_ids: [michelson]
+  details: "Using an evacuated rectangular loop of iron pipe more than 600 meters long near Clearing, Illinois, Michelson, Gale, and Pearson measured the optical phase shift produced by Earth's rotation via the Sagnac effect. The measured fringe displacement matched the theoretical prediction for Earth's angular velocity within experimental uncertainty, demonstrating that rotation is detectable optically even though uniform translation is not."
+  particle: "MGP"
+  color: "#2e8b82"
+  sources:
+    - label: "Michelson & Gale · Effect of the Earth's Rotation on the Velocity of Light, II (1925)"
+      url: "https://doi.org/10.1086/142879"
+      locator: "The Astrophysical Journal, Vol. 61 (April 1925), pp. 140–145 (with Part I, DOI 10.1086/142878, pp. 137–139)"
+
+- id: kennedy-thorndike-experiment
+  year: 1932
+  title: "Kennedy–Thorndike Unequal-Arm Interferometer Experiment"
+  discoverer: "Roy J. Kennedy and Edward M. Thorndike"
+  theorist_ids: [lorentz, einstein]
+  details: "Kennedy and Thorndike operated a thermally stabilized interferometer with arms of unequal length over many months to test whether the round-trip speed of light depended on Earth's changing velocity. Their null result showed that Lorentz–FitzGerald length contraction alone cannot explain optical null experiments and provided experimental evidence for relativistic time dilation alongside length contraction."
+  particle: "KT"
+  color: "#3f729b"
+  sources:
+    - label: "Kennedy & Thorndike · Experimental Establishment of the Relativity of Time (1932)"
+      url: "https://doi.org/10.1103/PhysRev.42.400"
+      locator: "Physical Review, Vol. 42, No. 3 (November 1932), pp. 400–418"
+
+- id: ives-stilwell-experiment
+  year: 1938
+  title: "Ives–Stilwell Transverse Doppler Experiment"
+  discoverer: "Herbert E. Ives and G. R. Stilwell"
+  theorist_ids: [einstein, lorentz]
+  details: "Using canal rays of excited hydrogen ions viewed simultaneously forward and backward, Ives and Stilwell measured a second-order shift in the center of gravity of the Doppler-shifted spectral lines. Although Ives personally favored a Lorentz-aether interpretation, the measurement provided the first direct laboratory observation of the relativistic transverse Doppler effect and time dilation in moving atomic emitters."
+  particle: "Δν"
+  color: "#5b6ea8"
+  sources:
+    - label: "Ives & Stilwell · An Experimental Study of the Rate of a Moving Atomic Clock (1938)"
+      url: "https://doi.org/10.1364/JOSA.28.000215"
+      locator: "Journal of the Optical Society of America, Vol. 28, No. 7 (July 1938), pp. 215–226"
+
+- id: electrical-conduction-gray
+  year: 1729
+  title: "Discovery of Electrical Conduction"
+  discoverer: "Stephen Gray"
+  scientist_ids: [gray_stephen]
+  details: "Beginning in 1729, Stephen Gray showed that static electricity generated on a rubbed glass tube could be transmitted hundreds of feet along damp packthread suspended on silk loops, while metal supports drained the charge away. His trials established the fundamental distinction between electrical conductors and insulators and showed that electrical virtue can be communicated at a distance."
+  dateNote: "Experiments begun in 1729 and published in the Philosophical Transactions in 1731."
+  particle: "Q→"
+  color: "#b5651d"
+  sources:
+    - label: "Gray · Several Experiments Concerning Electricity (1731)"
+      url: "https://doi.org/10.1098/rstl.1731.0005"
+      locator: "Philosophical Transactions of the Royal Society, Vol. 37, No. 417 (1731), pp. 18–44 (reporting 1729–1730 trials)"
+
+- id: voltaic-pile
+  year: 1800
+  title: "Invention of the Voltaic Pile"
+  discoverer: "Alessandro Volta"
+  scientist_ids: [volta]
+  details: "Prompted by his debate with Luigi Galvani over animal electricity, Volta stacked alternating disks of zinc and copper separated by brine-soaked cloth or pasteboard to build the first electric battery. Announced in a March 1800 letter to Sir Joseph Banks, the voltaic pile supplied the first steady, continuous electric current, opening the fields of electrochemistry and electrodynamics."
+  particle: "V±"
+  color: "#c87d28"
+  sources:
+    - label: "Volta · On the Electricity Excited by the Mere Contact of Conducting Substances (1800)"
+      url: "https://doi.org/10.1098/rstl.1800.0018"
+      locator: "Philosophical Transactions of the Royal Society, Vol. 90 (1800), pp. 403–431 (letter dated 20 March 1800)"
+
+- id: rowland-convection-current
+  year: 1876
+  title: "Rowland's Convection-Current Experiment"
+  discoverer: "Henry Augustus Rowland"
+  scientist_ids: [rowland]
+  theorist_ids: [maxwell]
+  details: "Working in Hermann von Helmholtz's Berlin laboratory, Rowland rotated a gilded ebonite disk carrying static electric charge and observed the deflection of a sensitive astatic magnetic needle nearby. The experiment directly confirmed Maxwell's prediction that moving electrostatic charge (a convection current) produces a magnetic field equivalent to a conduction current."
+  dateNote: "Performed in Hermann von Helmholtz's Berlin laboratory in 1876; full paper published in 1878."
+  particle: "qv"
+  color: "#3b8c7e"
+  sources:
+    - label: "Rowland · On the Magnetic Effect of Electric Convection (1878)"
+      url: "https://doi.org/10.2475/ajs.s3-15.85.30"
+      locator: "American Journal of Science, Series 3, Vol. 15, No. 85 (January 1878), pp. 30–38 (reporting 1876 Berlin experiments)"
+
+- id: hall-effect
+  year: 1879
+  title: "Discovery of the Hall Effect"
+  discoverer: "Edwin H. Hall"
+  scientist_ids: [hall]
+  details: "As a graduate student working under Henry Rowland at Johns Hopkins University, Edwin Hall placed a thin gold leaf carrying electric current in a strong perpendicular magnetic field and detected a small transverse voltage across the strip. The Hall effect showed that the magnetic force acts directly on the moving charge carriers themselves rather than solely on the conducting wire, later allowing measurement of carrier sign and density."
+  particle: "Vₕ"
+  color: "#c97b32"
+  sources:
+    - label: "Hall · On a New Action of the Magnet on Electric Currents (1879)"
+      url: "https://doi.org/10.2307/2369245"
+      locator: "American Journal of Mathematics, Vol. 2, No. 3 (September 1879), pp. 287–292"
+
+- id: photoelectric-effect-hertz
+  year: 1887
+  title: "Observation of the Photoelectric Effect"
+  discoverer: "Heinrich Hertz"
+  scientist_ids: [hertz]
+  details: "During his 1887 spark-gap experiments on electromagnetic waves, Hertz noticed that ultraviolet light falling on the negative electrode of a receiver spark gap allowed sparks to jump more readily across a wider gap. Though Hertz did not formulate a quantum explanation, his discovery—expanded by Wilhelm Hallwachs and Philipp Lenard—supplied the experimental anomaly that Einstein explained with light quanta in 1905."
+  particle: "UV"
+  color: "#6f5299"
+  sources:
+    - label: "Hertz · Einfluss des ultravioletten Lichtes auf die electrische Entladung (1887)"
+      url: "https://doi.org/10.1002/andp.18872670827"
+      locator: "Annalen der Physik, Vol. 267 (Ser. 3, Vol. 31), No. 8 (1887), pp. 983–1000"
+
+- id: roentgen-current
+  year: 1888
+  title: "Discovery of the Röntgen Current"
+  discoverer: "Wilhelm Conrad Röntgen"
+  scientist_ids: [roentgen]
+  theorist_ids: [maxwell, lorentz]
+  details: "Röntgen rotated an uncharged glass or ebonite dielectric disk inside a uniform electric field between stationary capacitor plates and detected a tiny magnetic field using a sensitive needle. This 'Röntgen current' confirmed that moving bound polarization charges generate magnetism, testing Maxwellian electrodynamics of moving dielectrics and helping guide Lorentz's electrodynamics of moving bodies."
+  particle: "Jᵣ"
+  color: "#4e6d8c"
+  sources:
+    - label: "Röntgen · Electrodynamische Kraft eines bewegten Dielectricums (1888)"
+      url: "https://doi.org/10.1002/andp.18882711003"
+      locator: "Annalen der Physik, Vol. 271 (Ser. 3, Vol. 35), No. 10 (1888), pp. 264–270"
+
+- id: discovery-of-x-rays
+  year: 1895
+  title: "Discovery of X-Rays"
+  discoverer: "Wilhelm Conrad Röntgen"
+  scientist_ids: [roentgen]
+  details: "On 8 November 1895 in Würzburg, Röntgen noticed a barium platinocyanide screen fluorescing near a covered cathode-ray tube and systematically investigated the penetrating new radiation, naming it X-rays. His December 1895 report—accompanied by radiographs including his wife Bertha's hand—transformed medical diagnostics, sparked searches for related radiations such as radioactivity, and won the first Nobel Prize in Physics in 1901."
+  particle: "X"
+  color: "#3d5a80"
+  sources:
+    - label: "Röntgen · On a New Kind of Rays (Nature translation, 1896)"
+      url: "https://doi.org/10.1038/053274b0"
+      locator: "Nature, Vol. 53, No. 1369 (23 January 1896), pp. 274–276; translated from Sitzungsberichte der Würzburger Physik.-medic. Gesellschaft (28 December 1895)"
+
+- id: zeeman-effect
+  year: 1896
+  title: "Discovery of the Zeeman Effect"
+  discoverer: "Pieter Zeeman"
+  scientist_ids: [pieter_zeeman]
+  theorist_ids: [lorentz]
+  details: "In Leiden in 1896, Zeeman placed a sodium flame between the poles of a strong electromagnet and observed broadening—and soon discrete splitting and polarization—of its spectral emission lines. Hendrik Lorentz immediately modeled the normal triplet using oscillating charged particles inside atoms, allowing the charge-to-mass ratio of the radiating electrons to be estimated before Thomson's cathode-ray measurement and earning Zeeman and Lorentz the 1902 Nobel Prize in Physics."
+  particle: "Δλ"
+  color: "#d4882a"
+  sources:
+    - label: "Zeeman · On the Influence of Magnetism on the Nature of the Light Emitted by a Substance (1897)"
+      url: "https://doi.org/10.1080/14786449708620985"
+      locator: "Philosophical Magazine, Series 5, Vol. 43, No. 262 (March 1897), pp. 226–239 (communicated to the Royal Netherlands Academy in October–November 1896)"
+
+- id: kerr-electro-optic-effect
+  year: 1875
+  title: "Discovery of the Kerr Electro-Optic and Magneto-Optic Effects"
+  discoverer: "John Kerr"
+  details: "In 1875, Scottish physicist John Kerr discovered that an isotropic dielectric such as glass becomes doubly refracting in a strong electric field, with birefringence proportional to the square of the field strength. In 1877 he further showed that linearly polarized light undergoes a rotation of polarization upon reflection from a magnetized iron pole, extending Faraday's magneto-optical link between electromagnetism and light."
+  dateNote: "Electro-optic birefringence published in 1875; magneto-optic reflection effect published in 1877."
+  particle: "EO"
+  color: "#8f5d84"
+  sources:
+    - label: "Kerr · A New Relation Between Electricity and Light (1875)"
+      url: "https://doi.org/10.1080/14786447508641302"
+      locator: "Philosophical Magazine, Series 4, Vol. 50, No. 332 (1875), pp. 337–348"
+    - label: "Kerr · Rotation of the Plane of Polarization by Reflection from a Magnet (1877)"
+      url: "https://doi.org/10.1080/14786447708639245"
+      locator: "Philosophical Magazine, Series 5, Vol. 3, No. 19 (May 1877), pp. 321–343"
+
+- id: transatlantic-wireless-signal
+  year: 1901
+  title: "First Transatlantic Wireless Signal"
+  discoverer: "Guglielmo Marconi and assistants"
+  theorist_ids: [hertz, maxwell]
+  details: "On 12 December 1901, Guglielmo Marconi and George Kemp at Signal Hill in St. John's, Newfoundland, reported receiving the three-dot Morse code letter 'S' transmitted from Poldhu in Cornwall, England, across more than 3,000 kilometers of ocean. Although the unrecorded 1901 reception sparked contemporary debate—later settled by verifiable shipboard transatlantic messages in 1902—it galvanized long-distance radio engineering and raised the puzzle of how waves bent around Earth's curvature."
+  particle: "···"
+  color: "#2c6e91"
+  sources:
+    - label: "Marconi · Nobel Lecture: Wireless Telegraphic Communication (1909)"
+      url: "https://www.nobelprize.org/prizes/physics/1909/marconi/lecture/"
+      locator: "Nobel Lecture delivered 11 December 1909; account of the December 1901 Poldhu–Newfoundland tests"
+    - label: "Marconi · Effect of Daylight upon Propagation of Electromagnetic Impulses (1902)"
+      url: "https://doi.org/10.1098/rspl.1902.0035"
+      locator: "Proceedings of the Royal Society of London, Vol. 70, No. 459 (1902), pp. 344–347"
+
+- id: heaviside-kennelly-layer
+  year: 1902
+  title: "Prediction of the Ionospheric Reflecting Layer"
+  discoverer: "Oliver Heaviside and Arthur E. Kennelly"
+  scientist_ids: [heaviside]
+  details: "To explain how Marconi's radio signals traveled far beyond the optical horizon, Arthur E. Kennelly (March 1902) and Oliver Heaviside (December 1902) independently proposed that an electrically conducting layer in the upper atmosphere reflects radio waves back toward Earth. Now recognized as the E region of the ionosphere (the Kennelly–Heaviside layer), its physical existence was directly confirmed in 1924–1925 by Edward Appleton and Miles Barnett."
+  particle: "ION"
+  color: "#3a86a8"
+  sources:
+    - label: "Appleton & Barnett · Direct Evidence for Downward Atmospheric Reflection (1925)"
+      url: "https://doi.org/10.1098/rspa.1925.0149"
+      locator: "Proceedings of the Royal Society A, Vol. 109, No. 752 (1925), pp. 621–641 (experimental confirmation of the 1902 Kennelly–Heaviside hypothesis)"
+    - label: "Appleton · Nobel Lecture: The Ionosphere (1947)"
+      url: "https://www.nobelprize.org/prizes/physics/1947/appleton/lecture/"
+      locator: "Nobel Lecture, 12 December 1947; review of Kennelly's and Heaviside's 1902 proposals"

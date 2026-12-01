@@ -128,3 +128,69 @@
   attendee_ids: [dicke, feynman, sciama]
   details: "The conference examined experimental tests of general relativity, gravitational radiation, cosmology, and the quantization of gravity. Feynman's arguments there helped clarify that gravitational waves carry physically measurable energy."
   particle: GR
+
+- id: baltimore-lectures-1884
+  year: 1884
+  title: "Kelvin's Baltimore Lectures"
+  location: "Johns Hopkins University, Baltimore, Maryland, USA"
+  historical_map:
+    year: "1880"
+    url: "https://www.loc.gov/item/2020587068/"
+  attendee_ids: [kelvin, michelson, morley, rowland]
+  details: "Delivered by Sir William Thomson (Lord Kelvin) from 1 to 17 October 1884 at Johns Hopkins University at the invitation of Henry Rowland and Daniel Coit Gilman, these twenty lectures on molecular dynamics and the wave theory of light drew twenty-one regular physicists whom Kelvin called his 'coefficients'. Among them were Albert A. Michelson and Edward W. Morley, whose discussions with Kelvin and Rowland helped inspire their landmark 1887 aether-drift experiment."
+  particle: "BL"
+
+- id: baas-bath-1888
+  year: 1888
+  title: "British Association Meeting at Bath"
+  location: "Bath, Somerset, England"
+  historical_map:
+    year: "1888"
+    url: "https://commons.wikimedia.org/wiki/File:221_of_'Handbook_to_Bath'_(11291356513).jpg"
+  attendee_ids: [george_fitzgerald, lodge, kelvin, rowland]
+  details: "Held from 5 to 12 September 1888, the 58th annual meeting of the British Association for the Advancement of Science became a watershed for Maxwellian electromagnetism. As President of Section A, George Francis FitzGerald hailed Heinrich Hertz's newly published experiments on electromagnetic waves, while Oliver Lodge, Lord Kelvin, and Henry Rowland took part in lively debates on lightning conductors, wave propagation along wires, and electrical standards."
+  particle: "BA"
+
+- id: icm-paris-1900
+  year: 1900
+  title: "Second International Congress of Mathematicians"
+  location: "Sorbonne, Paris, France"
+  historical_map:
+    year: "1900"
+    url: "https://gallica.bnf.fr/ark:/12148/btv1b53302829m"
+  attendee_ids: [hilbert, poincare, hermann_minkowski, levi_civita]
+  details: "Held at the Sorbonne from 6 to 12 August 1900 during the Paris Exposition Universelle under the presidency of Henri Poincaré, the Second International Congress of Mathematicians convened mathematicians from across Europe and North America. On 8 August, David Hilbert delivered his celebrated address posing twenty-three unsolved problems that shaped twentieth-century mathematics, with Hermann Minkowski and Tullio Levi-Civita serving among the congress secretaries."
+  particle: "23"
+
+- id: st-louis-congress-1904
+  year: 1904
+  title: "International Congress of Arts and Science"
+  location: "Louisiana Purchase Exposition, St. Louis, Missouri, USA"
+  historical_map:
+    year: "1904"
+    url: "https://www.loc.gov/item/99466762/"
+  attendee_ids: [poincare, rutherford, millikan]
+  details: "Convened from 19 to 25 September 1904 during the St. Louis World's Fair, the congress surveyed the unity and frontiers of science at the turn of the century. In a landmark address on 24 September, Henri Poincaré analyzed the crisis in classical mechanics and articulated the principle of relativity, while Ernest Rutherford surveyed the rapidly developing physics of radioactivity and Robert A. Millikan served as secretary of Section A (Physics of Matter)."
+  particle: "SL"
+
+- id: gdna-cologne-1908
+  year: 1908
+  title: "80th Assembly of German Natural Scientists and Physicians"
+  location: "Cologne, Germany"
+  historical_map:
+    year: "1907"
+    url: "https://www.zeno.org/Meyers-1905/I/Wm11276b"
+  attendee_ids: [hermann_minkowski, planck]
+  details: "Held in Cologne from 20 to 26 September 1908, the 80th Versammlung Deutscher Naturforscher und Ärzte became a turning point in the reception of special relativity. On 21 September, Hermann Minkowski delivered his celebrated lecture 'Raum und Zeit' ('Space and Time'), recasting relativity as four-dimensional spacetime, while Alfred Bucherer presented β-ray measurements favoring the Lorentz–Einstein electron formula in sessions discussed by Max Planck and Minkowski."
+  particle: "4D"
+
+- id: mount-wilson-1927
+  year: 1927
+  title: "Conference on the Michelson–Morley Experiment"
+  location: "Mount Wilson Observatory, Pasadena, California, USA"
+  historical_map:
+    year: "1928"
+    url: "https://www.pastmaps.com/map/altadena-los-angeles-county-ca-usgs-topo-1928"
+  attendee_ids: [michelson, lorentz, miller, millikan]
+  details: "Held on 4–5 February 1927 at the Mount Wilson Observatory in Pasadena, this symposium examined Dayton C. Miller's claim of a positive aether-drift signal alongside new null results from Roy J. Kennedy and historical reflections from Albert A. Michelson, Hendrik A. Lorentz, and Robert A. Millikan. Published in The Astrophysical Journal in 1928, the proceedings highlighted Lorentz's acknowledgment that his local time had been a working hypothesis superseded by Einstein's special relativity."
+  particle: "MW"

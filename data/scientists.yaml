@@ -196,6 +196,11 @@ huygens:
       year: 1690
       title: "Traité de la Lumière"
       abstract: "Developed the wave theory of light, proposing Huygens' principle."
+    - id: "huygens-work-03"
+      year: 1690
+      title: "Discours de la Cause de la Pesanteur"
+      abstract: "Published alongside Traité de la Lumière in 1690, proposed a mechanical vortex-ether account of terrestrial gravity, calculated Earth's rotational oblateness, and critically examined Newton's universal gravitation."
+      source: "https://gallica.bnf.fr/ark:/12148/btv1b86069987"
 
 newton:
   name: "Isaac Newton"
@@ -340,6 +345,11 @@ euler:
       year: 1748
       title: "Introductio in analysin infinitorum"
       abstract: "Laid the foundations of mathematical analysis, introducing concepts like Euler's formula and identity."
+    - id: "euler-work-03"
+      year: 1757
+      title: "Principes généraux du mouvement des fluides"
+      abstract: "Composed in 1755 and published in 1757, formulated the continuum partial differential equations governing the motion of inviscid compressible and incompressible fluids, now known as the Euler equations."
+      source: "https://scholarlycommons.pacific.edu/euler-works/226/"
 
 lesage:
   name: "Georges-Louis Le Sage"
@@ -553,6 +563,21 @@ gauss:
       year: 1801
       title: "Disquisitiones Arithmeticae"
       abstract: "A groundbreaking work in number theory, introducing concepts like modular arithmetic and quadratic reciprocity."
+    - id: "gauss-work-01"
+      year: 1828
+      title: "Disquisitiones generales circa superficies curvas"
+      abstract: "Presented in 1827 and published in 1828, founded modern differential geometry by proving the Theorema Egregium that Gaussian curvature is an intrinsic property of a surface independent of its ambient embedding."
+      source: "https://archive.org/details/disquisitionesg00gausgoog"
+    - id: "gauss-work-02"
+      year: 1833
+      title: "Intensitas vis magneticae terrestris ad mensuram absolutam revocata"
+      abstract: "Presented in 1832 and published in 1833, introduced absolute measurement of geomagnetic intensity in terms of mechanical units of length, mass, and time."
+      source: "https://resolver.sub.uni-goettingen.de/purl?PPN236006339"
+    - id: "gauss-work-03"
+      year: 1840
+      title: "Allgemeine Lehrsätze in Beziehung auf die im verkehrten Verhältnisse des Quadrats der Entfernung wirkenden Anziehungs- und Abstossungs-Kräfte"
+      abstract: "Systematized potential theory for inverse-square forces, establishing Gauss's flux theorem, mean-value properties of harmonic potentials, and energy principles for electrostatic and gravitational distributions."
+      source: "https://archive.org/details/allgemeinelehrs02gausgoog"
 
 oersted:
   name: "Hans Christian Ørsted"
@@ -597,11 +622,21 @@ fresnel:
       association: "Engineering student"
       coat: "images/institutions/ecole-des-ponts-paristech.png"
   publications:
+    - id: "fresnel-work-01"
+      year: 1818
+      title: "Lettre de M. Fresnel à M. Arago, sur l'influence du mouvement terrestre dans quelques phénomènes d'optique"
+      abstract: "Derived the partial ether-drag coefficient 1 − 1/n² for light in moving transparent media to reconcile Arago's refraction observations with stellar aberration."
+      source: "https://gallica.bnf.fr/ark:/12148/bpt6k30331z"
     - id: fresnel-work-00
       legacyKey: publication:fresnel:0
       year: 1819
       title: "Mémoire sur la diffraction de la lumière"
       abstract: "Developed the wave theory of light, explaining diffraction and interference phenomena."
+    - id: "fresnel-work-02"
+      year: 1827
+      title: "Mémoire sur la double réfraction"
+      abstract: "Presented in 1821–1822 and published in 1827, established the transverse-wave theory of crystal optics and derived Fresnel's wave surface for double refraction in biaxial crystals."
+      source: "https://fr.wikisource.org/wiki/M%C3%A9moires_de_l%27Acad%C3%A9mie_des_sciences,_Tome_7"
 
 ohm:
   name: "Georg Simon Ohm"
@@ -679,7 +714,6 @@ faraday:
       - label: Faraday · Experimental Researches, First Series
         url: https://doi.org/10.1098/rstl.1832.0006
         locator: 'Philosophical Transactions 122 (1832), pp. 125–162, §§1–16: induction of electric currents'
-
     - id: faraday-work-01
       legacyKey: publication:faraday:1
       year: 1846
@@ -692,6 +726,12 @@ faraday:
       - label: Faraday · Experimental Researches, Nineteenth Series
         url: https://doi.org/10.1098/rstl.1846.0001
         locator: 'Philosophical Transactions 136 (1846), pp. 1–20, §§2146–2165: magnetization of light'
+    - id: "faraday-work-02"
+      year: 1846
+      title: "Thoughts on Ray-vibrations"
+      abstract: "Speculated that light and radiant heat might consist of transverse vibrations propagating directly along electric and magnetic lines of force rather than in a separate mechanical ether."
+      doi: "10.1080/14786444608645431"
+      source: "https://doi.org/10.1080/14786444608645431"
 
 neumann_franz:
   name: "Franz Ernst Neumann"
@@ -805,11 +845,22 @@ maxwell:
       association: "Professor of natural philosophy"
       coat: "images/institutions/kings-college-london.png"
   publications:
+    - id: "maxwell-work-02"
+      year: 1856
+      title: "On Faraday's Lines of Force"
+      abstract: "Read in 1855–1856 and published in 1856, translated Faraday's geometric lines of electric and magnetic force into continuum-fluid analogies and vector differential relations."
+      source: "https://en.wikisource.org/wiki/On_Faraday%27s_Lines_of_Force"
     - id: maxwell-work-00
       legacyKey: publication:maxwell:0
       year: 1861
       title: "On Physical Lines of Force"
       abstract: "Introduced displacement current."
+    - id: "maxwell-work-03"
+      year: 1865
+      title: "A Dynamical Theory of the Electromagnetic Field"
+      abstract: "Derived the electromagnetic field equations without relying on a specific mechanical vortex model and showed that electromagnetic disturbances propagate as transverse waves at the speed of light."
+      doi: "10.1098/rstl.1865.0008"
+      source: "https://doi.org/10.1098/rstl.1865.0008"
     - id: maxwell-work-01
       legacyKey: publication:maxwell:1
       year: 1873
@@ -823,6 +874,11 @@ maxwell:
       - label: Maxwell · Treatise, Volume II
         url: https://en.wikisource.org/wiki/A_Treatise_on_Electricity_and_Magnetism/Part_IV/Chapter_XX
         locator: 'Part IV, Chapter XX: Electromagnetic Theory of Light, especially §§781–783'
+    - id: "maxwell-work-04"
+      year: 1878
+      title: "Ether"
+      abstract: "Published in the ninth edition of the Encyclopædia Britannica, reviewed the physical requirements of a luminiferous and electromagnetic medium and suggested that optical observations might probe motion relative to the ether."
+      source: "https://en.wikisource.org/wiki/Encyclop%C3%A6dia_Britannica,_Ninth_Edition/Ether_(2.)"
 
 van_der_waals:
   name: "Johannes Diderik van der Waals"
@@ -903,6 +959,17 @@ heaviside:
       year: 1885
       title: "Electromagnetic Induction and its Propagation"
       abstract: "Reformulated Maxwell's equations."
+    - id: "heaviside-work-02"
+      year: 1889
+      title: "On the Electromagnetic Effects due to the Motion of Electrification through a Dielectric"
+      abstract: "Derived the exact electromagnetic field of a uniformly moving point charge, revealing the longitudinal flattening of its field lines (the Heaviside ellipsoid) that helped inspire FitzGerald's length-contraction hypothesis."
+      doi: "10.1080/14786448908628362"
+      source: "https://doi.org/10.1080/14786448908628362"
+    - id: "heaviside-work-03"
+      year: 1893
+      title: "Electromagnetic Theory, Vol. 1"
+      abstract: "Consolidated Heaviside's vector formulation of Maxwell's equations, rationalized electromagnetic units, vector algebra, and theory of plane electromagnetic waves and distortionless transmission lines."
+      source: "https://archive.org/details/bub_gb_9ukEAAAAYAAJ"
     - id: heaviside-work-01
       legacyKey: publication:heaviside:1
       year: 1902
@@ -931,6 +998,11 @@ lorentz:
       year: 1892
       title: "La Théorie électromagnétique de Maxwell..."
       abstract: "Developed Lorentz transformation equations."
+    - id: "lorentz-work-02"
+      year: 1895
+      title: "Versuch einer Theorie der electrischen und optischen Erscheinungen in bewegten Körpern"
+      abstract: "Formulated electron theory in a stationary ether, introducing local time, the Lorentz force, a derivation of Fresnel drag, and length contraction to explain optical and electrodynamic experiments in moving bodies."
+      source: "https://archive.org/details/versucheinerthe00loregoog"
     - id: lorentz-work-01
       legacyKey: publication:lorentz:1
       year: 1904
@@ -957,6 +1029,12 @@ thomson:
       association: "Student, fellow, professor and master"
       coat: "images/institutions/trinity-college-cambridge.png"
   publications:
+    - id: "thomson-work-01"
+      year: 1881
+      title: "On the Electric and Magnetic Effects produced by the Motion of Electrified Bodies"
+      abstract: "Showed that a moving charged sphere carries an effective additional inertia arising from its own electromagnetic field, introducing the concept of electromagnetic mass."
+      doi: "10.1080/14786448108627008"
+      source: "https://doi.org/10.1080/14786448108627008"
     - id: thomson-work-00
       legacyKey: publication:thomson:0
       year: 1897
@@ -1133,6 +1211,11 @@ einstein:
       year: 1915
       title: "Die Feldgleichungen der Gravitation"
       abstract: "Presented general relativity."
+    - id: "einstein-work-03"
+      year: 1920
+      title: "Äther und Relativitätstheorie"
+      abstract: "In his 1920 Leiden inaugural address, argued that while special relativity eliminated the mechanical luminiferous ether, general relativity endows spacetime itself with physical metrical properties."
+      source: "https://einsteinpapers.press.princeton.edu/vol7-trans/176"
 
 noether:
   name: "Emmy Noether"
@@ -1468,11 +1551,23 @@ dirac:
       year: 1928
       title: "The Quantum Theory of the Electron"
       abstract: "Introduced the Dirac equation, predicted antimatter."
+    - id: "dirac-work-02"
+      year: 1931
+      title: "Quantised Singularities in the Electromagnetic Field"
+      abstract: "Showed that quantum mechanics permits isolated magnetic monopoles whose existence would explain the quantization of electric charge, and explicitly predicted the anti-electron (positron)."
+      doi: "10.1098/rspa.1931.0130"
+      source: "https://doi.org/10.1098/rspa.1931.0130"
     - id: dirac-work-01
       legacyKey: publication:dirac:1
       year: 1937
       title: "The Cosmological Constants"
       abstract: "Proposed the Large Number Hypothesis, suggesting a relationship between fundamental constants and the age of the universe."
+    - id: "dirac-work-03"
+      year: 1951
+      title: "Is there an Æther?"
+      abstract: "Argued that relativistic quantum electrodynamics and a quantum-mechanical vacuum state are compatible with a non-classical, Lorentz-invariant velocity-field conception of an aether."
+      doi: "10.1038/168906a0"
+      source: "https://doi.org/10.1038/168906a0"
 
 anderson:
   name: "Carl David Anderson"
@@ -1903,12 +1998,17 @@ hertz:
         url: https://archive.org/details/electricwavesbe00hertgoog
         locator: 'English translation first published 1893: author’s Introduction, pp. 1–28; Chapter VIII, pp.
           124–134 (1888 paper); distinguish author’s text from Kelvin’s foreword'
-
     - id: hertz-work-02
       legacyKey: publication:hertz:2
       year: 1889
       title: "Ueber Strahlen electrischer Kraft"
       abstract: "Showed that electric waves could be reflected, refracted, and polarized like light, strengthening Maxwell's electromagnetic theory of light."
+    - id: "hertz-work-03"
+      year: 1890
+      title: "Ueber die Grundgleichungen der Electrodynamik für bewegte Körper"
+      abstract: "Extended Maxwell's equations to moving material media under the assumption of a completely dragged ether, creating a clear theoretical benchmark against which Lorentz's electron theory and relativity were tested."
+      doi: "10.1002/andp.18902771102"
+      source: "https://doi.org/10.1002/andp.18902771102"
 
 descartes:
   name: "René Descartes"
@@ -2014,6 +2114,29 @@ kelvin:
       year: 1852
       title: "On a Universal Tendency in Nature to the Dissipation of Mechanical Energy"
       abstract: "Described the irreversible degradation of mechanical energy into less useful forms, establishing energy dissipation as a universal tendency."
+    - id: "kelvin-work-03"
+      year: 1855
+      title: "On the Theory of the Electric Telegraph"
+      abstract: "Communicated to the Royal Society in May 1855 (bound volume dated 1856), modeled electrical signal propagation in insulated submarine cables as a diffusion process and derived the law of squares governing signal retardation."
+      doi: "10.1098/rspl.1854.0093"
+      source: "https://doi.org/10.1098/rspl.1854.0093"
+    - id: "kelvin-work-04"
+      year: 1867
+      title: "On Vortex Atoms"
+      abstract: "Proposed that chemical atoms are permanent, knotted vortex rings in a frictionless continuous ether, inspiring early mathematical knot theory and continuum models of matter."
+      doi: "10.1017/S0370164600045430"
+      source: "https://doi.org/10.1017/S0370164600045430"
+    - id: "kelvin-work-05"
+      year: 1901
+      title: "Nineteenth Century Clouds over the Dynamical Theory of Heat and Light"
+      abstract: "Based on his 1900 Royal Institution lecture and published in 1901, highlighted two unresolved anomalies in classical physics—Earth's motion through the luminiferous ether and failures of energy equipartition—that foreshadowed relativity and quantum theory."
+      doi: "10.1080/14786440109462664"
+      source: "https://doi.org/10.1080/14786440109462664"
+    - id: "kelvin-work-06"
+      year: 1904
+      title: "Baltimore Lectures on Molecular Dynamics and the Wave Theory of Light"
+      abstract: "Expanded from his 1884 Johns Hopkins lectures and published in 1904, surveyed elastic-solid models of the luminiferous ether, optical dispersion, and crystal optics at the height of nineteenth-century mechanical physics."
+      source: "https://archive.org/details/baltimorelecture00kelviala"
 
 feynman:
   name: "Richard Feynman"
@@ -2168,6 +2291,11 @@ george_green:
       year: 1828
       title: "An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism"
       abstract: "Introduced Green's theorem, Green's functions, and the potential methods that unified many electrostatic and gravitational calculations."
+    - id: "george_green-work-01"
+      year: 1839
+      title: "On the Laws of the Reflexion and Refraction of Light at the Common Surface of two non-crystallized Media"
+      abstract: "Read in 1837 and published in 1839, applied the principle of virtual work and an elastic-potential energy function to derive boundary conditions and Fresnel's laws for optical reflection and refraction."
+      source: "https://archive.org/details/mathematicalpape00greerich"
 
 joseph_henry:
   name: "Joseph Henry"
@@ -3091,6 +3219,11 @@ stokes:
       year: 1845
       title: "On the Aberration of Light"
       abstract: "Proposed an explanation of stellar aberration using a luminiferous aether carried along near Earth, an influential historical alternative to a stationary aether."
+    - id: "stokes-work-02"
+      year: 1845
+      title: "On the Theories of the Internal Friction of Fluids in Motion, and of the Equilibrium and Motion of Elastic Solids"
+      abstract: "Derived the continuum equations of viscous fluid motion and isotropic elasticity from stress–strain-rate hypotheses, establishing the modern form of the Navier–Stokes equations."
+      source: "https://www.biodiversitylibrary.org/item/49441"
     - id: stokes-work-01
       legacyKey: publication:stokes:1
       year: 1852
@@ -4780,3 +4913,771 @@ bayes:
       abstract: "Communicated posthumously by Richard Price, solved an inverse-probability problem for a binomial parameter and introduced the conditional-probability reasoning behind Bayes' theorem."
       doi: "10.1098/rstl.1763.0053"
       source: "https://doi.org/10.1098/rstl.1763.0053"
+
+maccullagh:
+  name: "James MacCullagh"
+  summary: "An Irish mathematician and mathematical physicist whose rotational-elasticity model of crystalline optics produced equations structurally equivalent to Maxwell's field equations and anticipated the vector curl."
+  color: "#3b6978"
+  notability: 2
+  photo: "images/maccullagh.jpg"
+  cartoon: "images/cartoons/maccullagh.png"
+  nationality: "Irish"
+  birth: "1809"
+  death: "1847-10-24"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/James_MacCullagh"
+  academic_affiliations:
+    - institution: "Trinity College Dublin"
+      association: "Student, Fellow, Erasmus Smith's Professor of Mathematics (1835–1843), and Professor of Natural and Experimental Philosophy (1843–1847)"
+      coat: "images/institutions/trinity-college-dublin.png"
+  publications:
+    - id: "maccullagh-work-00"
+      year: 1838
+      title: "On the Laws of Crystalline Reflexion and Refraction"
+      abstract: "Formulated geometrical and algebraic laws governing the reflection and refraction of polarized light at the boundary of birefringent crystals."
+      source: "https://www.jstor.org/stable/30078974"
+    - id: "maccullagh-work-01"
+      year: 1848
+      title: "An Essay towards a Dynamical Theory of Crystalline Reflexion and Refraction"
+      abstract: "Derived the equations of crystal optics from a rotationally elastic luminiferous ether whose potential energy depended on the curl of displacement, foreshadowing the mathematical structure of Maxwell's equations."
+      source: "https://www.jstor.org/stable/30078998"
+
+arago:
+  name: "François Arago"
+  summary: "A French physicist, astronomer, and statesman whose experiments on polarized-light interference, starlight aberration, and electromagnetism helped establish the transverse wave theory of light and electromagnetic induction."
+  color: "#b85d3b"
+  notability: 2
+  photo: "images/arago.jpg"
+  cartoon: "images/cartoons/arago.png"
+  nationality: "French"
+  birth: "1786-02-26"
+  death: "1853-10-02"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Fran%C3%A7ois_Arago"
+  academic_affiliations:
+    - institution: "École Polytechnique"
+      association: "Student (1803–1805) and professor of analytical geometry and geodesy (1809–1830)"
+      coat: "images/institutions/ecole-polytechnique.jpg"
+    - institution: "Paris Observatory"
+      association: "Secretary, astronomer, lecturer, and director of the Observatoire de Paris"
+  publications:
+    - id: "arago-work-00"
+      year: 1819
+      title: "Mémoire sur l'action que les rayons de lumière polarisée exercent les uns sur les autres"
+      abstract: "Demonstrated with Augustin Fresnel that orthogonally polarized light beams do not interfere, providing decisive experimental evidence that light waves are transverse."
+      source: "https://gallica.bnf.fr/ark:/12148/bpt6k6570892b"
+    - id: "arago-work-01"
+      year: 1820
+      title: "Expériences relatives à l'aimantation du fer et de l'acier par l'action du courant voltaïque"
+      abstract: "Showed that an electric current flowing through a wire or coil magnetizes iron and steel, laying experimental groundwork for the electromagnet."
+      source: "https://gallica.bnf.fr/ark:/12148/bpt6k6571012v/f99.item"
+    - id: "arago-work-02"
+      year: 1853
+      title: "Mémoire sur la vitesse de la lumière"
+      abstract: "Published his 1810 prism measurements showing that Earth's orbital motion produces no detectable change in the refraction of starlight, the null result that prompted Fresnel's partial aether-drag theory."
+      source: "https://gallica.bnf.fr/ark:/12148/bpt6k2993z"
+
+lorenz_ludvig:
+  name: "Ludvig Valentin Lorenz"
+  summary: "A Danish physicist and mathematician who independently formulated an electromagnetic theory of light using retarded potentials and the Lorenz gauge, derived the Lorenz–Lorentz refraction relation, and solved light scattering by a sphere."
+  color: "#2f6f62"
+  notability: 2
+  photo: "images/lorenz_ludvig.jpg"
+  cartoon: "images/cartoons/lorenz_ludvig.png"
+  nationality: "Danish"
+  birth: "1829-01-18"
+  death: "1891-06-09"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Ludvig_Lorenz"
+  academic_affiliations:
+    - institution: "Polytechnic College, Copenhagen"
+      association: "Student and candidate in applied chemistry (1852)"
+    - institution: "University of Copenhagen"
+      association: "Student of physics and mathematics"
+      coat: "images/institutions/university-of-copenhagen.png"
+    - institution: "Royal Danish Military Academy"
+      association: "Teacher and professor of physics at the Military High School (1866–1887)"
+  publications:
+    - id: "lorenz_ludvig-work-00"
+      year: 1867
+      title: "Ueber die Identität der Schwingungen des Lichts mit den elektrischen Strömen"
+      abstract: "Formulated an electromagnetic theory of light independently of Maxwell using retarded potentials and introduced the gauge condition now known as the Lorenz gauge."
+      doi: "10.1002/andp.18672070606"
+      source: "https://doi.org/10.1002/andp.18672070606"
+    - id: "lorenz_ludvig-work-01"
+      year: 1880
+      title: "Ueber die Refractionsconstante"
+      abstract: "Derived and experimentally tested the relation connecting a transparent medium's refractive index to its density, independently paralleling Hendrik Lorentz's formula as the Lorenz–Lorentz equation."
+      doi: "10.1002/andp.18802470905"
+      source: "https://doi.org/10.1002/andp.18802470905"
+    - id: "lorenz_ludvig-work-02"
+      year: 1890
+      title: "Lysbevægelsen i og uden for en af plane Lysbølger belyst Kugle"
+      abstract: "Solved the electromagnetic boundary-value problem for plane light waves scattered by a homogeneous dielectric sphere, inaugurating what became Lorenz–Mie scattering theory."
+      source: "https://archive.org/details/oeuvresscientifi01lore"
+
+abraham:
+  name: "Max Abraham"
+  summary: "A German theoretical physicist who developed the rigid-sphere model of electromagnetic electron mass, formulated the Abraham electromagnetic momentum density in media, and authored a standard treatise on classical electrodynamics."
+  color: "#7d4e57"
+  notability: 2
+  photo: "images/abraham.jpg"
+  cartoon: "images/cartoons/abraham.png"
+  nationality: "German"
+  birth: "1875-03-26"
+  death: "1922-11-16"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Max_Abraham"
+  academic_affiliations:
+    - institution: "Humboldt University of Berlin"
+      association: "Student, doctorate under Max Planck (1897), and research assistant"
+      coat: "images/institutions/humboldt-university-of-berlin.png"
+    - institution: "University of Göttingen"
+      association: "Privatdozent in theoretical physics (1900–1909)"
+      coat: "images/institutions/university-of-gottingen.svg"
+    - institution: "Politecnico di Milano"
+      association: "Professor of rational mechanics at the Istituto Tecnico Superiore (1909–1914)"
+    - institution: "Technische Hochschule Stuttgart"
+      association: "Substitute professor of theoretical physics (1915–1921)"
+  publications:
+    - id: "abraham-work-00"
+      year: 1902
+      title: "Dynamik des Elektrons"
+      abstract: "Proposed a rigid spherical electron model and calculated velocity-dependent longitudinal and transverse electromagnetic masses from field momentum."
+      source: "https://gdz.sub.uni-goettingen.de/id/PPN252457811_1902"
+    - id: "abraham-work-01"
+      year: 1903
+      title: "Prinzipien der Dynamik des Elektrons"
+      abstract: "Developed a comprehensive field-theoretic dynamics of a rigid spherical electron as a primary rival to Lorentz's deformable electron in interpreting high-velocity cathode- and beta-ray experiments."
+      doi: "10.1002/andp.19023150105"
+      source: "https://doi.org/10.1002/andp.19023150105"
+    - id: "abraham-work-02"
+      year: 1909
+      title: "Zur Elektrodynamik bewegter Körper"
+      abstract: "Formulated a symmetric electromagnetic energy-momentum tensor for moving dielectric media, introducing the Abraham momentum density at the center of the Abraham–Minkowski controversy."
+      doi: "10.1007/BF03018208"
+      source: "https://doi.org/10.1007/BF03018208"
+
+sagnac:
+  name: "Georges Sagnac"
+  summary: "A French physicist who discovered X-ray fluorescence and secondary X-ray emission, and demonstrated the Sagnac effect of counter-propagating light in a rotating interferometer that underlies modern optical gyroscopes."
+  color: "#4a7c85"
+  notability: 2
+  photo: "images/default.png"
+  cartoon: "images/cartoons/default.png"
+  nationality: "French"
+  birth: "1869-10-14"
+  death: "1928-02-26"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Georges_Sagnac"
+  academic_affiliations:
+    - institution: "École Normale Supérieure"
+      association: "Student of physical sciences (1889–1893)"
+      coat: "images/institutions/ecole-normale-superieure.png"
+    - institution: "University of Lille"
+      association: "Maître de conférences in physics (1900–1904)"
+    - institution: "University of Paris"
+      association: "Laboratory assistant, doctorate in physical sciences (1900), and lecturer and professor at the Sorbonne"
+      coat: "images/institutions/university-of-paris.png"
+  publications:
+    - id: "sagnac-work-00"
+      year: 1899
+      title: "Transformations des rayons X par la matière"
+      abstract: "Investigated how X-rays striking matter generate less-penetrating secondary radiation and emitted electrons, establishing the phenomenon of X-ray fluorescence."
+      doi: "10.1051/jphystap:01899008006500"
+      source: "https://hal.science/jpa-00240419"
+    - id: "sagnac-work-01"
+      year: 1913
+      title: "L'éther lumineux démontré par l'effet du vent relatif d'éther dans un interféromètre en rotation uniforme"
+      abstract: "Measured a rotation-proportional interference fringe shift between counter-propagating light beams around a closed loop, discovering the Sagnac effect while interpreting it as evidence for a stationary luminiferous aether."
+      source: "https://gallica.bnf.fr/ark:/12148/bpt6k31103/f708"
+    - id: "sagnac-work-02"
+      year: 1914
+      title: "Effet tourbillonnaire optique. La circulation de l'éther lumineux dans un interférographe tournant"
+      abstract: "Presented the full experimental analysis and quantitative law of the rotating-interferometer fringe shift, establishing the optical effect now used in ring-laser and fiber-optic gyroscopes."
+      doi: "10.1051/jphystap:019140040017700"
+      source: "https://doi.org/10.1051/jphystap:019140040017700"
+
+weyl:
+  name: "Hermann Weyl"
+  summary: "A German-American mathematician and theoretical physicist who introduced gauge invariance, unified group representation theory with quantum mechanics, and advanced differential geometry and general relativity."
+  color: "#5a639c"
+  notability: 2
+  photo: "images/weyl.jpg"
+  cartoon: "images/cartoons/weyl.png"
+  nationality: "German-American"
+  birth: "1885-11-09"
+  death: "1955-12-08"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Hermann_Weyl"
+  academic_affiliations:
+    - institution: "Ludwig Maximilian University of Munich"
+      association: "Student of mathematics and physics"
+      coat: "images/institutions/ludwig-maximilian-university-of-munich.png"
+    - institution: "University of Göttingen"
+      association: "Student, doctorate, Privatdozent, and later professor of mathematics"
+      coat: "images/institutions/university-of-gottingen.svg"
+    - institution: "ETH Zurich"
+      association: "Professor of mathematics"
+      coat: "images/institutions/eth-zurich.png"
+    - institution: "Institute for Advanced Study"
+      association: "Professor of mathematics"
+      coat: "images/institutions/institute-for-advanced-study.png"
+  publications:
+    - id: "weyl-work-00"
+      year: 1918
+      title: "Gravitation und Elektrizität"
+      abstract: "Proposed a geometric unification of gravity and electromagnetism by generalizing Riemannian geometry with local scale invariance, introducing the concept of gauge symmetry."
+      source: "https://www.biodiversitylibrary.org/item/126468#page/537/"
+    - id: "weyl-work-01"
+      year: 1928
+      title: "Gruppentheorie und Quantenmechanik"
+      abstract: "Systematically applied group theory and representation theory to quantum mechanics, linking physical symmetries, angular momentum, and selection rules to algebraic structure."
+      source: "https://archive.org/details/gruppentheorieun0000weyl"
+    - id: "weyl-work-02"
+      year: 1929
+      title: "Elektron und Gravitation. I"
+      abstract: "Reformulated gauge invariance as local phase symmetry of the Dirac electron wave function coupled to electromagnetism and introduced the tetrad formalism for spinors in curved spacetime."
+      doi: "10.1007/BF01339504"
+      source: "https://doi.org/10.1007/BF01339504"
+
+gray_stephen:
+  name: "Stephen Gray"
+  summary: "An English experimentalist and astronomer who discovered electrical conduction, distinguished conductors from insulators, demonstrated electrostatic induction, and won the Royal Society's first two Copley Medals."
+  color: "#9e6b43"
+  notability: 2
+  photo: "images/default.png"
+  cartoon: "images/cartoons/default.png"
+  nationality: "English"
+  birth: "c. 1666"
+  death: "1736"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Stephen_Gray_(scientist)"
+  publications:
+    - id: "gray_stephen-work-00"
+      year: 1720
+      title: "An Account of Some New Electrical Experiments"
+      abstract: "Reported systematic friction experiments showing that feathers, hair, silk, and other non-traditional materials could be electrified and exhibit electrical attraction and repulsion."
+      doi: "10.1098/rstl.1720.0025"
+      source: "https://doi.org/10.1098/rstl.1720.0025"
+    - id: "gray_stephen-work-01"
+      year: 1731
+      title: "A Letter to Cromwell Mortimer, M. D. Secr. R. S. Containing Several Experiments concerning Electricity"
+      abstract: "Demonstrated that electricity can be conducted over long distances through packthread and other materials, distinguishing electrical conductors from insulators and describing electrostatic induction."
+      doi: "10.1098/rstl.1731.0005"
+      source: "https://doi.org/10.1098/rstl.1731.0005"
+    - id: "gray_stephen-work-02"
+      year: 1732
+      title: "Two Letters from Mr. Stephen Gray, F. R. S. to C. Mortimer, M. D. Secr. R. S. Containing Farther Accounts of His Experiments concerning Electricity"
+      abstract: "Extended his conduction and induction experiments to resinous and suspended bodies, showing that insulated objects retain charge for long periods and transmit electrical attraction across air gaps."
+      doi: "10.1098/rstl.1731.0067"
+      source: "https://doi.org/10.1098/rstl.1731.0067"
+
+galvani:
+  name: "Luigi Galvani"
+  summary: "An Italian physician, anatomist, and physicist whose frog-muscle experiments revealed bioelectrical phenomena, sparked the landmark debate with Alessandro Volta, and founded electrophysiology."
+  color: "#5f7d4e"
+  notability: 2
+  photo: "images/galvani.jpg"
+  cartoon: "images/cartoons/galvani.png"
+  nationality: "Italian"
+  birth: "1737-09-09"
+  death: "1798-12-04"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Luigi_Galvani"
+  academic_affiliations:
+    - institution: "University of Bologna"
+      association: "Student, doctor of medicine and philosophy, and lecturer and professor of anatomy"
+      coat: "images/institutions/university-of-bologna.png"
+    - institution: "Institute of Sciences of Bologna"
+      association: "Professor of obstetrics and president of the Academy of Sciences"
+  publications:
+    - id: "galvani-work-00"
+      year: 1791
+      title: "De viribus electricitatis in motu musculari commentarius"
+      abstract: "Documented muscular contractions in dissected frogs triggered by electrical discharges and metallic arcs, proposing the concept of intrinsic animal electricity and initiating bioelectricity."
+      source: "https://archive.org/details/AloysiiGalvaniD00Galv"
+    - id: "galvani-work-01"
+      year: 1794
+      title: "Dell'uso e dell'attività dell'arco conduttore nelle contrazioni de' muscoli"
+      abstract: "Published anonymously in response to Alessandro Volta's contact-electricity critique, demonstrated frog muscle contractions produced without metals by direct nerve-to-muscle contact."
+      source: "https://archive.org/details/bub_gb_U3jbNbTImTEC"
+    - id: "galvani-work-02"
+      year: 1797
+      title: "Memorie sulla elettricità animale al celebre abate Lazzaro Spallanzani"
+      abstract: "Presented his mature experimental defense of intrinsic animal electricity, reporting metal-free nerve-to-nerve contractions and comparing frog physiology with electric fish."
+      source: "https://wellcomecollection.org/works/w74m7w6h"
+
+roentgen:
+  name: "Wilhelm Conrad Röntgen"
+  summary: "A German experimental physicist who discovered X-rays, detected the electrodynamic Röntgen current in moving dielectrics, and received the first Nobel Prize in Physics in 1901."
+  color: "#3f6b8a"
+  notability: 1
+  photo: "images/roentgen.jpg"
+  cartoon: "images/cartoons/roentgen.png"
+  nationality: "German"
+  birth: "1845-03-27"
+  death: "1923-02-10"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Wilhelm_R%C3%B6ntgen"
+  academic_affiliations:
+    - institution: "ETH Zurich"
+      association: "Student of mechanical engineering"
+      coat: "images/institutions/eth-zurich.png"
+    - institution: "University of Zurich"
+      association: "Doctorate in physics"
+      coat: "images/institutions/university-of-zurich.png"
+    - institution: "University of Strasbourg"
+      association: "Lecturer and extraordinary professor of physics"
+      coat: "images/institutions/university-of-strasbourg.svg"
+    - institution: "University of Giessen"
+      association: "Professor of physics and director of the Physics Institute"
+    - institution: "University of Würzburg"
+      association: "Assistant in physics, later professor of physics and rector"
+      coat: "images/institutions/university-of-wurzburg.png"
+    - institution: "Ludwig Maximilian University of Munich"
+      association: "Professor of physics and director of the Physical Institute"
+      coat: "images/institutions/ludwig-maximilian-university-of-munich.png"
+  publications:
+    - id: "roentgen-work-00"
+      year: 1888
+      title: "Ueber die durch Bewegung eines im homogenen electrischen Felde befindlichen Dielectricums hervorgerufene electrodynamische Kraft"
+      abstract: "Detected the magnetic field generated by a polarized dielectric rotating in a uniform electric field, experimentally confirming the Röntgen current predicted by Maxwellian electrodynamics."
+      doi: "10.1002/andp.18882711003"
+      source: "https://doi.org/10.1002/andp.18882711003"
+    - id: "roentgen-work-01"
+      year: 1895
+      title: "Ueber eine neue Art von Strahlen (Vorläufige Mittheilung)"
+      abstract: "Announced the discovery of penetrating X-rays emitted from discharge tubes, characterizing their rectilinear propagation, differential absorption by matter, and ability to radiograph bone."
+      source: "https://de.wikisource.org/wiki/Ueber_eine_neue_Art_von_Strahlen_(Vorl%C3%A4ufige_Mittheilung)"
+
+rowland:
+  name: "Henry Augustus Rowland"
+  summary: "An American experimental physicist who demonstrated the magnetic effect of moving electric charges, invented precision concave diffraction gratings, and helped establish graduate physics research in the United States."
+  color: "#8c5e3c"
+  notability: 2
+  photo: "images/rowland.jpg"
+  cartoon: "images/cartoons/rowland.png"
+  nationality: "American"
+  birth: "1848-11-27"
+  death: "1901-04-16"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Henry_Augustus_Rowland"
+  academic_affiliations:
+    - institution: "Rensselaer Polytechnic Institute"
+      association: "Civil engineering student, instructor, and assistant professor of physics"
+    - institution: "College of Wooster"
+      association: "Instructor in natural science (then the University of Wooster)"
+      coat: "images/institutions/college-of-wooster.png"
+    - institution: "Johns Hopkins University"
+      association: "First professor of physics"
+      coat: "images/institutions/johns-hopkins-university.png"
+  publications:
+    - id: "rowland-work-00"
+      year: 1878
+      title: "On the Magnetic Effect of Electric Convection"
+      abstract: "Demonstrated with a rapidly rotating electrified disk that convected electrostatic charge produces a magnetic field equivalent to a conduction current, confirming a key prediction of Maxwell's theory."
+      doi: "10.2475/ajs.s3-15.85.30"
+      source: "https://doi.org/10.2475/ajs.s3-15.85.30"
+    - id: "rowland-work-01"
+      year: 1880
+      title: "On the Mechanical Equivalent of Heat, with Subsidiary Researches on the Variation of the Mercurial from the Air Thermometer, and on the Variation of the Specific Heat of Water"
+      abstract: "Determined the mechanical equivalent of heat with unprecedented precision while quantifying the temperature dependence of water's specific heat and calibrating mercury against air thermometers."
+      doi: "10.2307/25138563"
+      source: "https://doi.org/10.2307/25138563"
+    - id: "rowland-work-02"
+      year: 1883
+      title: "On Concave Gratings for Optical Purposes"
+      abstract: "Formulated the optical theory and self-focusing Rowland circle geometry of spherically concave diffraction gratings, transforming high-resolution solar and laboratory spectroscopy."
+      doi: "10.1080/14786448308627419"
+      source: "https://doi.org/10.1080/14786448308627419"
+
+crookes:
+  name: "William Crookes"
+  summary: "An English chemist and physicist who discovered the element thallium by spectroscopy, invented the Crookes radiometer, and pioneered high-vacuum cathode-ray tube experiments that laid the groundwork for electron and X-ray physics."
+  color: "#6e5a8c"
+  notability: 2
+  photo: "images/crookes.jpg"
+  cartoon: "images/cartoons/crookes.png"
+  nationality: "English"
+  birth: "1832-06-17"
+  death: "1919-04-04"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/William_Crookes"
+  academic_affiliations:
+    - institution: "Royal College of Chemistry"
+      association: "Student and assistant in chemistry under August Wilhelm von Hofmann"
+  publications:
+    - id: "crookes-work-00"
+      year: 1861
+      title: "On the Existence of a New Element, probably of the Sulphur Group"
+      abstract: "Reported a bright green spectral line in selenium-bearing factory residues and announced the discovery of a new chemical element that Crookes named thallium."
+      doi: "10.1080/14786446108643058"
+      source: "https://doi.org/10.1080/14786446108643058"
+    - id: "crookes-work-01"
+      year: 1874
+      title: "On Attraction and Repulsion Resulting from Radiation"
+      abstract: "Demonstrated that light and radiant heat drive mechanical motion of blackened surfaces in evacuated glass vessels, leading to the Crookes radiometer and studies of rarefied gas dynamics."
+      doi: "10.1098/rstl.1874.0015"
+      source: "https://doi.org/10.1098/rstl.1874.0015"
+    - id: "crookes-work-02"
+      year: 1879
+      title: "On the Illumination of Lines of Molecular Pressure, and the Trajectory of Molecules"
+      abstract: "Investigated electrical discharges in high-vacuum glass tubes, showing that cathode rays cast sharp shadows, induce fluorescence, and deflect in magnetic fields as what Crookes termed radiant matter."
+      doi: "10.1098/rstl.1879.0065"
+      source: "https://doi.org/10.1098/rstl.1879.0065"
+
+riemann:
+  name: "Bernhard Riemann"
+  summary: "A German mathematician whose concepts of curved n-dimensional manifolds, Riemann surfaces, and the zeta function transformed differential geometry, complex analysis, number theory, and relativistic physics."
+  color: "#2e6b7e"
+  notability: 1
+  photo: "images/riemann.jpg"
+  cartoon: "images/cartoons/riemann.png"
+  nationality: "German"
+  birth: "1826-09-17"
+  death: "1866-07-20"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Bernhard_Riemann"
+  academic_affiliations:
+    - institution: "University of Göttingen"
+      association: "Student, doctorate, Privatdozent, and professor of mathematics"
+      coat: "images/institutions/university-of-gottingen.svg"
+    - institution: "Humboldt University of Berlin"
+      association: "Student of mathematics at the University of Berlin (1847–1849)"
+      coat: "images/institutions/humboldt-university-of-berlin.png"
+  publications:
+    - id: "riemann-work-00"
+      year: 1859
+      title: "Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse"
+      abstract: "Extended the zeta function to the complex plane, linked prime-number distribution to its zeros, and formulated the Riemann hypothesis."
+      source: "https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Zeta/"
+    - id: "riemann-work-01"
+      year: 1867
+      title: "Ein Beitrag zur Elektrodynamik"
+      abstract: "Published posthumously from an 1858 manuscript, proposed that electromagnetic potentials propagate at the finite speed of light according to a wave equation anticipating retarded potentials."
+      source: "https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Electrodyn/"
+    - id: "riemann-work-02"
+      year: 1868
+      title: "Ueber die Hypothesen, welche der Geometrie zu Grunde liegen"
+      abstract: "Published posthumously from his 1854 Göttingen habilitation lecture, defined n-dimensional curved manifolds and intrinsic curvature, creating the Riemannian geometry later used in general relativity."
+      source: "https://eudml.org/doc/135760"
+
+cauchy:
+  name: "Augustin-Louis Cauchy"
+  summary: "A French mathematician and physicist who placed calculus and real and complex analysis on rigorous foundations, introduced the stress tensor of continuum elasticity, and developed mathematical wave theories of light dispersion."
+  color: "#8b4f6b"
+  notability: 1
+  photo: "images/cauchy.jpg"
+  cartoon: "images/cartoons/cauchy.png"
+  nationality: "French"
+  birth: "1789-08-21"
+  death: "1857-05-23"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Augustin-Louis_Cauchy"
+  academic_affiliations:
+    - institution: "École Polytechnique"
+      association: "Student and professor of analysis and mechanics"
+      coat: "images/institutions/ecole-polytechnique.jpg"
+    - institution: "École des Ponts ParisTech"
+      association: "Engineering student at the École nationale des ponts et chaussées"
+      coat: "images/institutions/ecole-des-ponts-paristech.png"
+    - institution: "University of Paris"
+      association: "Professor at the Faculté des Sciences de Paris and later chair of mathematical astronomy"
+      coat: "images/institutions/university-of-paris.png"
+    - institution: "Collège de France"
+      association: "Lecturer and deputy professor of mathematical physics"
+      coat: "images/institutions/college-de-france.png"
+    - institution: "University of Turin"
+      association: "Professor of mathematical physics (1831–1833)"
+  publications:
+    - id: "cauchy-work-00"
+      year: 1821
+      title: "Cours d'analyse de l'École royale polytechnique. Première partie : Analyse algébrique"
+      abstract: "Established modern analytical rigor by defining limits, continuity, and the convergence of infinite series, including the Cauchy convergence criterion."
+      source: "https://archive.org/details/coursdanalysedel00cauc"
+    - id: "cauchy-work-01"
+      year: 1827
+      title: "Sur la pression ou tension dans un corps solide"
+      abstract: "Formulated the internal stress tensor and equations of equilibrium for deformable solids in Exercices de mathématiques, founding modern continuum elasticity."
+      source: "https://gallica.bnf.fr/ark:/12148/bpt6k202129x"
+    - id: "cauchy-work-02"
+      year: 1836
+      title: "Mémoire sur la dispersion de la lumière"
+      abstract: "Modeled light dispersion using an elastic-solid luminiferous aether with discrete molecular spacing and derived Cauchy's dispersion formula relating refractive index to wavelength."
+      source: "https://archive.org/details/mmoiresurladisp01caucgoog"
+
+gibbs:
+  name: "Josiah Willard Gibbs"
+  summary: "An American theoretical physicist, chemist, and mathematician who founded chemical thermodynamics and modern statistical mechanics and developed vector analysis."
+  color: "#3c7a67"
+  notability: 1
+  photo: "images/gibbs.jpg"
+  cartoon: "images/cartoons/gibbs.png"
+  nationality: "American"
+  birth: "1839-02-11"
+  death: "1903-04-28"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Josiah_Willard_Gibbs"
+  academic_affiliations:
+    - institution: "Yale University"
+      association: "Student, Ph.D. in engineering, tutor, and professor of mathematical physics"
+      coat: "images/institutions/yale-university.png"
+    - institution: "University of Paris"
+      association: "Postdoctoral auditor of mathematics lectures at the Sorbonne (1866–1867)"
+      coat: "images/institutions/university-of-paris.png"
+    - institution: "Collège de France"
+      association: "Postdoctoral auditor of mathematics lectures (1866–1867)"
+      coat: "images/institutions/college-de-france.png"
+    - institution: "Humboldt University of Berlin"
+      association: "Postdoctoral student of mathematics and physics at the University of Berlin (1867–1868)"
+      coat: "images/institutions/humboldt-university-of-berlin.png"
+    - institution: "Heidelberg University"
+      association: "Postdoctoral student of physics and chemistry (1868–1869)"
+      coat: "images/institutions/heidelberg-university.png"
+  publications:
+    - id: "gibbs-work-00"
+      year: 1876
+      title: "On the Equilibrium of Heterogeneous Substances"
+      abstract: "Published in two parts (1876–1878), established chemical thermodynamics by introducing chemical potential, free energy, and the Gibbs phase rule for multi-phase equilibria."
+      doi: "10.5479/sil.421748.39088007099781"
+      source: "https://archive.org/details/Onequilibriumhe00GibbA"
+    - id: "gibbs-work-01"
+      year: 1881
+      title: "Elements of Vector Analysis"
+      abstract: "Privately printed for Yale students (1881–1884), introduced the modern dot- and cross-product notation and dyadic calculus that replaced quaternions in mathematical physics."
+      doi: "10.5479/sil.325602.39088000942730"
+      source: "https://archive.org/details/elementsvectora00gibb"
+    - id: "gibbs-work-02"
+      year: 1902
+      title: "Elementary Principles in Statistical Mechanics"
+      abstract: "Formulated the general ensemble framework of statistical mechanics, linking microscopic Hamiltonian phase-space distributions to macroscopic thermodynamic laws."
+      doi: "10.1017/CBO9780511686948"
+      source: "https://archive.org/details/elementaryprinci00gibbrich"
+
+grassmann:
+  name: "Hermann Grassmann"
+  summary: "A German mathematician, physicist, and linguist who created exterior algebra and the foundations of modern linear algebra and n-dimensional vector spaces, while also making landmark contributions to Indo-European philology."
+  color: "#7a6845"
+  notability: 2
+  photo: "images/grassmann.jpg"
+  cartoon: "images/cartoons/grassmann.png"
+  nationality: "German"
+  birth: "1809-04-15"
+  death: "1877-09-26"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Hermann_Grassmann"
+  academic_affiliations:
+    - institution: "Humboldt University of Berlin"
+      association: "Student of theology, philology, and philosophy at the University of Berlin (1827–1830)"
+      coat: "images/institutions/humboldt-university-of-berlin.png"
+  publications:
+    - id: "grassmann-work-00"
+      year: 1844
+      title: "Die lineale Ausdehnungslehre, ein neuer Zweig der Mathematik"
+      abstract: "Introduced abstract n-dimensional linear spaces, linear independence, and the exterior (wedge) product, laying the groundwork for modern linear and multilinear algebra."
+      source: "https://archive.org/details/dielienealeausde00grasgoog"
+    - id: "grassmann-work-01"
+      year: 1862
+      title: "Die Ausdehnungslehre. Vollständig und in strenger Form bearbeitet"
+      abstract: "Rebuilt his theory of extension in a rigorous algebraic style with inner and outer products, linear transformations, and applications to geometry and differential equations."
+      source: "https://catalog.hathitrust.org/Record/001142564"
+
+clifford:
+  name: "William Kingdon Clifford"
+  summary: "An English mathematician and philosopher who unified Grassmann's exterior algebra with quaternions to create geometric (Clifford) algebra and anticipated curved-space theories of matter and gravitation."
+  color: "#94545d"
+  notability: 2
+  photo: "images/clifford.jpg"
+  cartoon: "images/cartoons/clifford.png"
+  nationality: "English"
+  birth: "1845-05-04"
+  death: "1879-03-03"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/William_Kingdon_Clifford"
+  academic_affiliations:
+    - institution: "King's College London"
+      association: "Student of literature, mathematics, and science"
+      coat: "images/institutions/kings-college-london.png"
+    - institution: "Trinity College, Cambridge"
+      association: "Student and fellow"
+      coat: "images/institutions/trinity-college-cambridge.png"
+    - institution: "University College London"
+      association: "Professor of applied mathematics"
+      coat: "images/institutions/university-college-london.png"
+  publications:
+    - id: "clifford-work-00"
+      year: 1876
+      title: "On the Space-Theory of Matter"
+      abstract: "Communicated in 1870 and published in 1876, proposed that matter and its motion consist of small-scale variations in the curvature of space propagating like waves, anticipating geometric theories of gravitation."
+      source: "https://archive.org/details/proceedingscamb06socigoog"
+    - id: "clifford-work-01"
+      year: 1878
+      title: "Applications of Grassmann's Extensive Algebra"
+      abstract: "Unified Grassmann's exterior algebra with Hamilton's quaternions into a general associative geometric algebra now known as Clifford algebra."
+      doi: "10.2307/2369379"
+      source: "https://www.jstor.org/stable/2369379"
+
+ricci_curbastro:
+  name: "Gregorio Ricci-Curbastro"
+  summary: "An Italian mathematician who created the absolute differential calculus (tensor calculus), providing the coordinate-invariant mathematical language later adopted by Albert Einstein for general relativity."
+  color: "#4e705c"
+  notability: 2
+  photo: "images/ricci_curbastro.jpg"
+  cartoon: "images/cartoons/ricci_curbastro.png"
+  nationality: "Italian"
+  birth: "1853-01-12"
+  death: "1925-08-06"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Gregorio_Ricci-Curbastro"
+  academic_affiliations:
+    - institution: "Sapienza University of Rome"
+      association: "Student of mathematics and philosophy"
+      coat: "images/institutions/sapienza-university-of-rome.svg"
+    - institution: "University of Bologna"
+      association: "Student of mathematics"
+      coat: "images/institutions/university-of-bologna.png"
+    - institution: "University of Pisa"
+      association: "Student, doctorate in physical and mathematical sciences, and assistant"
+      coat: "images/institutions/university-of-pisa.jpg"
+    - institution: "Scuola Normale Superiore di Pisa"
+      association: "Student"
+    - institution: "Technical University of Munich"
+      association: "Visiting postgraduate student under Felix Klein"
+    - institution: "University of Padua"
+      association: "Professor of mathematical physics and algebra"
+      coat: "images/institutions/university-of-padua.jpg"
+  publications:
+    - id: "ricci_curbastro-work-00"
+      year: 1892
+      title: "Résumé de quelques travaux sur les systèmes variables de fonctions associés à une forme différentielle quadratique"
+      abstract: "Synthesized his covariant differentiation methods into a systematic absolute differential calculus invariant under arbitrary coordinate transformations."
+      source: "https://gallica.bnf.fr/ark:/12148/bpt6k4862513/f272.item"
+    - id: "ricci_curbastro-work-01"
+      year: 1900
+      title: "Méthodes de calcul différentiel absolu et leurs applications"
+      abstract: "Co-authored with Tullio Levi-Civita, presented a comprehensive exposition of tensor calculus and its applications to geometry and mathematical physics that later underpinned general relativity."
+      doi: "10.1007/BF01454201"
+      source: "https://doi.org/10.1007/BF01454201"
+
+levi_civita:
+  name: "Tullio Levi-Civita"
+  summary: "An Italian mathematician who co-developed tensor calculus with Gregorio Ricci-Curbastro, introduced parallel transport and the Levi-Civita connection in differential geometry, and advanced celestial mechanics and general relativity."
+  color: "#586d8f"
+  notability: 2
+  photo: "images/levi_civita.jpg"
+  cartoon: "images/cartoons/levi_civita.png"
+  nationality: "Italian"
+  birth: "1873-03-29"
+  death: "1941-12-29"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Tullio_Levi-Civita"
+  academic_affiliations:
+    - institution: "University of Padua"
+      association: "Student, doctorate, and professor of rational mechanics"
+      coat: "images/institutions/university-of-padua.jpg"
+    - institution: "University of Pavia"
+      association: "Lecturer at the teachers' college of the Faculty of Science"
+      coat: "images/institutions/university-of-pavia.png"
+    - institution: "Sapienza University of Rome"
+      association: "Professor of higher analysis and rational mechanics"
+      coat: "images/institutions/sapienza-university-of-rome.svg"
+  publications:
+    - id: "levi_civita-work-00"
+      year: 1900
+      title: "Méthodes de calcul différentiel absolu et leurs applications"
+      abstract: "Co-authored with Gregorio Ricci-Curbastro, systematized absolute differential calculus and demonstrated its power in differential geometry, mechanics, and mathematical physics."
+      doi: "10.1007/BF01454201"
+      source: "https://doi.org/10.1007/BF01454201"
+    - id: "levi_civita-work-01"
+      year: 1917
+      title: "Nozione di parallelismo in una varietà qualunque e conseguente specificazione geometrica della curvatura riemanniana"
+      abstract: "Introduced parallel transport of vectors along curves on a Riemannian manifold, establishing the Levi-Civita connection and giving Riemannian curvature a direct geometric interpretation."
+      doi: "10.1007/BF03014898"
+      source: "https://doi.org/10.1007/BF03014898"
+
+hilbert:
+  name: "David Hilbert"
+  summary: "A German mathematician whose axiomatization of geometry, twenty-three Paris problems, functional-analysis methods, and variational formulation of general relativity shaped twentieth-century mathematics and physics."
+  color: "#496580"
+  notability: 1
+  photo: "images/hilbert.jpg"
+  cartoon: "images/cartoons/hilbert.png"
+  nationality: "German"
+  birth: "1862-01-23"
+  death: "1943-02-14"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/David_Hilbert"
+  academic_affiliations:
+    - institution: "University of Königsberg"
+      association: "Student, doctorate, Privatdozent, and professor of mathematics"
+      coat: "images/institutions/university-of-konigsberg.png"
+    - institution: "Heidelberg University"
+      association: "Visiting semester student"
+      coat: "images/institutions/heidelberg-university.png"
+    - institution: "University of Göttingen"
+      association: "Professor of mathematics"
+      coat: "images/institutions/university-of-gottingen.svg"
+  publications:
+    - id: "hilbert-work-00"
+      year: 1899
+      title: "Grundlagen der Geometrie"
+      abstract: "Rebuilt Euclidean geometry on a rigorous modern system of twenty axioms and analyzed their consistency and independence."
+      source: "https://archive.org/details/grundlagendergeo00hilb"
+    - id: "hilbert-work-01"
+      year: 1900
+      title: "Mathematische Probleme"
+      abstract: "Published his 1900 Paris International Congress address posing twenty-three open problems that guided twentieth-century mathematics and mathematical physics."
+      source: "https://resolver.sub.uni-goettingen.de/purl?PPN252457811_1900"
+    - id: "hilbert-work-02"
+      year: 1915
+      title: "Die Grundlagen der Physik (Erste Mitteilung)"
+      abstract: "Derived the gravitational field equations of general relativity from a generally covariant variational principle now known as the Einstein–Hilbert action."
+      source: "https://resolver.sub.uni-goettingen.de/purl?PPN252457811_1915"
+
+dalembert:
+  name: "Jean le Rond d'Alembert"
+  summary: "A French mathematician, physicist, and Enlightenment encyclopedist who formulated d'Alembert's principle in dynamics, derived the one-dimensional wave equation, and pioneered partial differential equations."
+  color: "#8c6d46"
+  notability: 2
+  photo: "images/dalembert.jpg"
+  cartoon: "images/cartoons/dalembert.png"
+  nationality: "French"
+  birth: "1717-11-16"
+  death: "1783-10-29"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Jean_le_Rond_d%27Alembert"
+  academic_affiliations:
+    - institution: "Collège des Quatre-Nations"
+      association: "Student of philosophy, arts, and law (baccalauréat en arts)"
+  publications:
+    - id: "dalembert-work-00"
+      year: 1743
+      title: "Traité de dynamique"
+      abstract: "Formulated d'Alembert's principle, reducing problems of dynamical motion in constrained systems to equations of static equilibrium."
+      source: "https://archive.org/details/traitdedynamiqu00dalgoog"
+    - id: "dalembert-work-01"
+      year: 1749
+      title: "Recherches sur la courbe que forme une corde tenduë mise en vibration"
+      abstract: "Presented for the 1747 Berlin Academy volume and published in 1749, derived the one-dimensional wave equation for a vibrating string and obtained its general travelling-wave solution."
+      source: "https://archive.org/details/berlin-histoire-1747-pub1749_images"
