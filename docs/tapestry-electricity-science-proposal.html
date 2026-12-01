@@ -23,6 +23,9 @@
   --indigo:#324a6e;
   --good:#365d50;
   --warn:#8f5d1e;
+  --on-accent:#fff;
+  --on-good:#fff;
+  --on-madder:#fff;
   --display:Georgia,"Times New Roman",serif;
   --body:"Segoe UI",system-ui,-apple-system,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
@@ -45,19 +48,22 @@
     --indigo:#9ab3db;
     --good:#9bc4ad;
     --warn:#e5b96f;
+    --on-accent:#14110d;
+    --on-good:#14110d;
+    --on-madder:#14110d;
   }
 }
 :root[data-theme="light"]{
   color-scheme:light;
   --paper:#f3ede1;--surface:#fbf8f2;--linen:#ede3cf;--ink:#2a241c;--muted:#5c5245;--line:#c9bba2;
   --accent:#2f4a7a;--soft:#e6e9ef;--thread:#744534;--madder:#93402e;--ochre:#a47132;--sage:#466957;
-  --indigo:#324a6e;--good:#365d50;--warn:#8f5d1e;
+  --indigo:#324a6e;--good:#365d50;--warn:#8f5d1e;--on-accent:#fff;--on-good:#fff;--on-madder:#fff;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
   --paper:#14110d;--surface:#1d1914;--linen:#262119;--ink:#efe7d8;--muted:#c3b8a5;--line:#4d4235;
   --accent:#9db4e0;--soft:#26303f;--thread:#d7a38b;--madder:#e5947d;--ochre:#dfaf6b;--sage:#92bda4;
-  --indigo:#9ab3db;--good:#9bc4ad;--warn:#e5b96f;
+  --indigo:#9ab3db;--good:#9bc4ad;--warn:#e5b96f;--on-accent:#14110d;--on-good:#14110d;--on-madder:#14110d;
 }
 *{box-sizing:border-box}
 body{margin:0;font:15.5px/1.62 var(--body);background:var(--paper);color:var(--ink)}
@@ -81,7 +87,7 @@ button{
   border:1px solid var(--line);border-radius:4px;padding:.4rem .75rem;cursor:pointer;
 }
 button:hover{background:var(--soft)}
-button[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .wrap{max-width:1180px;margin:0 auto;padding:2rem 1.25rem 4rem}
 .hero{border-bottom:2px solid var(--thread);padding-bottom:1.5rem;margin-bottom:2rem}
 .lead{font-size:1.08rem;max-width:70ch;color:var(--ink)}
@@ -135,9 +141,9 @@ svg{display:block;width:100%;height:auto}
   display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;
   padding:.15rem .5rem;border-radius:3px;margin-bottom:.45rem;font-weight:600;
 }
-.badge.rec{background:var(--good);color:#fff}
+.badge.rec{background:var(--good);color:var(--on-good)}
 .badge.alt{background:var(--linen);color:var(--muted);border:1px solid var(--line)}
-.badge.risk{background:var(--madder);color:#fff}
+.badge.risk{background:var(--madder);color:var(--on-madder)}
 table{width:100%;border-collapse:collapse;font-size:.86rem;margin-top:.75rem;background:var(--surface);border:1px solid var(--line)}
 th,td{text-align:left;vertical-align:top;padding:.65rem .75rem;border-bottom:1px solid var(--line)}
 thead th{background:var(--linen);font-family:var(--display)}
@@ -241,10 +247,10 @@ thead th{background:var(--linen);font-family:var(--display)}
       <p>Switch between <strong>Bars</strong>, <strong>Landscape</strong>, and <strong>Bayeux Tapestry</strong> to inspect how the four proposed periods sit alongside existing events, folds, and the currently empty <code>modern-0</code> (1870–1914) panel.</p>
     </div>
 
-    <div class="mode-tabs" role="tablist" aria-label="Context mode mockups">
-      <button type="button" role="tab" aria-pressed="true" data-mode="bars">Bars Mode (Chronology &amp; Overlap)</button>
-      <button type="button" role="tab" aria-pressed="false" data-mode="landscape">Landscape Mode (5-Facet Strips &amp; Folds)</button>
-      <button type="button" role="tab" aria-pressed="false" data-mode="tapestry">Bayeux Tapestry (Linear Story Panels)</button>
+    <div class="mode-tabs" role="group" aria-label="Context mode mockups">
+      <button type="button" aria-pressed="true" data-mode="bars">Bars Mode (Chronology &amp; Overlap)</button>
+      <button type="button" aria-pressed="false" data-mode="landscape">Landscape Mode (5-Facet Strips &amp; Folds)</button>
+      <button type="button" aria-pressed="false" data-mode="tapestry">Bayeux Tapestry (Linear Story Panels)</button>
     </div>
 
     <!-- BARS MOCKUP -->

@@ -1215,7 +1215,7 @@ einstein:
       year: 1920
       title: "Äther und Relativitätstheorie"
       abstract: "In his 1920 Leiden inaugural address, argued that while special relativity eliminated the mechanical luminiferous ether, general relativity endows spacetime itself with physical metrical properties."
-      source: "https://einsteinpapers.press.princeton.edu/vol7-trans/176"
+      source: "https://mathshistory.st-andrews.ac.uk/Extras/Einstein_ether/"
 
 noether:
   name: "Emmy Noether"
@@ -5174,7 +5174,7 @@ gray_stephen:
       doi: "10.1098/rstl.1731.0005"
       source: "https://doi.org/10.1098/rstl.1731.0005"
     - id: "gray_stephen-work-02"
-      year: 1732
+      year: 1733
       title: "Two Letters from Mr. Stephen Gray, F. R. S. to C. Mortimer, M. D. Secr. R. S. Containing Farther Accounts of His Experiments concerning Electricity"
       abstract: "Extended his conduction and induction experiments to resinous and suspended bodies, showing that insulated objects retain charge for long periods and transmit electrical attraction across air gaps."
       doi: "10.1098/rstl.1731.0067"
@@ -5214,7 +5214,7 @@ galvani:
       year: 1797
       title: "Memorie sulla elettricità animale al celebre abate Lazzaro Spallanzani"
       abstract: "Presented his mature experimental defense of intrinsic animal electricity, reporting metal-free nerve-to-nerve contractions and comparing frog physiology with electric fish."
-      source: "https://wellcomecollection.org/works/w74m7w6h"
+      source: "https://wellcomecollection.org/works/gj6crun4"
 
 roentgen:
   name: "Wilhelm Conrad Röntgen"
@@ -5582,8 +5582,8 @@ levi_civita:
   summary: "An Italian mathematician who co-developed tensor calculus with Gregorio Ricci-Curbastro, introduced parallel transport and the Levi-Civita connection in differential geometry, and advanced celestial mechanics and general relativity."
   color: "#586d8f"
   notability: 2
-  photo: "images/levi_civita.jpg"
-  cartoon: "images/cartoons/levi_civita.png"
+  photo: "images/default.png"
+  cartoon: "images/cartoons/default.png"
   nationality: "Italian"
   birth: "1873-03-29"
   death: "1941-12-29"

@@ -192,8 +192,8 @@
     url: https://doi.org/10.1002/andp.19053221004
     locator: Annalen der Physik 322 (1905), pp. 891–892
   - label: Einstein · Äther und Relativitätstheorie (1920)
-    url: https://einsteinpapers.press.princeton.edu/vol7-trans/176
-    locator: Collected Papers of Albert Einstein, Vol. 7, Doc. 38 (Leiden address, 1920)
+    url: https://mathshistory.st-andrews.ac.uk/Extras/Einstein_ether/
+    locator: Leiden address delivered 5 May 1920 (University of St Andrews MacTutor transcription)
 - id: einstein-1920-to-dirac-1951
   kind: conceptual-bridge
   from: publication:einstein-work-03
@@ -201,8 +201,8 @@
   claim: Both Einstein's metrical spacetime and Dirac's relativistic quantum-vacuum velocity field illustrate how twentieth-century physics replaced mechanical aethers with structured relativistic continua.
   sources:
   - label: Einstein · Äther und Relativitätstheorie (1920)
-    url: https://einsteinpapers.press.princeton.edu/vol7-trans/176
-    locator: Leiden inaugural address (1920), concluding remarks on non-mechanical ether
+    url: https://mathshistory.st-andrews.ac.uk/Extras/Einstein_ether/
+    locator: Leiden inaugural address (5 May 1920), concluding remarks on non-mechanical ether (University of St Andrews MacTutor transcription)
   - label: Dirac · Is there an Æther? (1951)
     url: https://doi.org/10.1038/168906a0
     locator: Nature 168 (24 November 1951), pp. 906–907

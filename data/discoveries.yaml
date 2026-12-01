@@ -712,7 +712,7 @@
   title: "First Transatlantic Wireless Signal"
   discoverer: "Guglielmo Marconi and assistants"
   theorist_ids: [hertz, maxwell]
-  details: "On 12 December 1901, Guglielmo Marconi and George Kemp at Signal Hill in St. John's, Newfoundland, reported receiving the three-dot Morse code letter 'S' transmitted from Poldhu in Cornwall, England, across more than 3,000 kilometers of ocean. Although the unrecorded 1901 reception sparked contemporary debate—later settled by verifiable shipboard transatlantic messages in 1902—it galvanized long-distance radio engineering and raised the puzzle of how waves bent around Earth's curvature."
+  details: "On 12 December 1901, Guglielmo Marconi and George Kemp at Signal Hill in St. John's, Newfoundland, reported receiving the three-dot Morse code letter 'S' transmitted from Poldhu in Cornwall, England, across more than 3,000 kilometers of ocean. Although what was heard during the unrecorded 1901 test remained disputed—even after verifiable shipboard transatlantic tests in 1902 separately demonstrated long-distance reception—the announcement galvanized long-distance radio engineering and raised the puzzle of how waves bent around Earth's curvature."
   particle: "···"
   color: "#2c6e91"
   sources:

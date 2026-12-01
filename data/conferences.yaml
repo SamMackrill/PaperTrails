@@ -159,7 +159,7 @@
     year: "1900"
     url: "https://gallica.bnf.fr/ark:/12148/btv1b53302829m"
   attendee_ids: [hilbert, poincare, hermann_minkowski, levi_civita]
-  details: "Held at the Sorbonne from 6 to 12 August 1900 during the Paris Exposition Universelle under the presidency of Henri Poincaré, the Second International Congress of Mathematicians convened mathematicians from across Europe and North America. On 8 August, David Hilbert delivered his celebrated address posing twenty-three unsolved problems that shaped twentieth-century mathematics, with Hermann Minkowski and Tullio Levi-Civita serving among the congress secretaries."
+  details: "Held at the Sorbonne from 6 to 12 August 1900 during the Paris Exposition Universelle under the presidency of Henri Poincaré, the Second International Congress of Mathematicians convened mathematicians from across Europe and North America. On 8 August, David Hilbert delivered his celebrated address presenting ten unsolved problems, later expanded to twenty-three in the complete published text that shaped twentieth-century mathematics, with Hermann Minkowski and Tullio Levi-Civita serving among the congress secretaries."
   particle: "23"
 
 - id: st-louis-congress-1904

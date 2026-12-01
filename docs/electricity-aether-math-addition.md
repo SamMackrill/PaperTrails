@@ -15,10 +15,10 @@ This record documents the verified additions across `data/scientists.yaml`, `dat
 
 ## Portrait & Cartoon Status
 
-- **18 verified historical portraits** downloaded from public-domain / CC BY 4.0 archival sources, visually inspected, and square-cropped into `images/<id>.jpg` with 192 px WebP thumbnails in `images/thumbs/<id>.webp`.
-- **2 scientists truthfully using shared defaults** (`images/default.png` + `images/cartoons/default.png`): **Stephen Gray** (`gray_stephen`, no authentic contemporary likeness exists) and **Georges Sagnac** (`sagnac`, no standalone verified PD/open-licence portrait found).
-- **18 Wry Engraver cartoons generated, finished, visually verified, and validated `PASS`** (`1024×1024` RGBA PNGs + 192 px WebP thumbnails): `abraham`, `arago`, `cauchy`, `clifford`, `crookes`, `dalembert`, `galvani`, `gibbs`, `grassmann`, `hilbert`, `levi_civita`, `lorenz_ludvig`, `maccullagh`, `ricci_curbastro`, `riemann`, `roentgen`, `rowland`, `weyl`.
-- **0 temporary cartoon placeholders remaining.** Every portrait-bearing scientist added in this expansion has both a verified historical photograph (`images/<id>.jpg`) and a matching validated Wry Engraver cartoon (`images/cartoons/<id>.png`), with only `gray_stephen` and `sagnac` truthfully using `default.png`.
+- **17 verified historical portraits** downloaded from public-domain / CC BY 4.0 archival sources, visually inspected, and square-cropped into `images/<id>.jpg` with 192 px WebP thumbnails in `images/thumbs/<id>.webp`.
+- **3 scientists truthfully using shared defaults** (`images/default.png` + `images/cartoons/default.png`): **Stephen Gray** (`gray_stephen`, no authentic contemporary likeness exists), **Georges Sagnac** (`sagnac`, no standalone verified PD/open-licence portrait found), and **Tullio Levi-Civita** (`levi_civita`, available Commons photographs list unknown photographers without publication dates establishing verified public-domain reuse rights).
+- **17 Wry Engraver cartoons generated, finished, visually verified, and validated `PASS`** (`1024×1024` RGBA PNGs + 192 px WebP thumbnails): `abraham`, `arago`, `cauchy`, `clifford`, `crookes`, `dalembert`, `galvani`, `gibbs`, `grassmann`, `hilbert`, `lorenz_ludvig`, `maccullagh`, `ricci_curbastro`, `riemann`, `roentgen`, `rowland`, `weyl`.
+- **0 temporary cartoon placeholders remaining.** Every portrait-bearing scientist added in this expansion has both a verified historical photograph (`images/<id>.jpg`) and a matching validated Wry Engraver cartoon (`images/cartoons/<id>.png`), with `gray_stephen`, `sagnac`, and `levi_civita` truthfully using `default.png`.
 
 ## Scientist Profiles & Archival Provenance
 
@@ -82,7 +82,7 @@ This record documents the verified additions across `data/scientists.yaml`, `dat
 - **Publications:**
   - **1720** *An Account of Some New Electrical Experiments* — [record](https://doi.org/10.1098/rstl.1720.0025)
   - **1731** *A Letter to Cromwell Mortimer, M. D. Secr. R. S. Containing Several Experiments concerning Electricity* — [record](https://doi.org/10.1098/rstl.1731.0005)
-  - **1732** *Two Letters from Mr. Stephen Gray, F. R. S. to C. Mortimer, M. D. Secr. R. S. Containing Farther Accounts of His Experiments concerning Electricity* — [record](https://doi.org/10.1098/rstl.1731.0067)
+  - **1733** *Two Letters from Mr. Stephen Gray, F. R. S. to C. Mortimer, M. D. Secr. R. S. Containing Farther Accounts of His Experiments concerning Electricity* — [record](https://doi.org/10.1098/rstl.1731.0067)
 
 ### Luigi Galvani (`galvani`)
 - **Life dates / Nationality:** `1737-09-09` – `1798-12-04` | Italian | Color `#5f7d4e` | Notability `2`
@@ -91,7 +91,7 @@ This record documents the verified additions across `data/scientists.yaml`, `dat
 - **Publications:**
   - **1791** *De viribus electricitatis in motu musculari commentarius* — [record](https://archive.org/details/AloysiiGalvaniD00Galv)
   - **1794** *Dell'uso e dell'attività dell'arco conduttore nelle contrazioni de' muscoli* — [record](https://archive.org/details/bub_gb_U3jbNbTImTEC)
-  - **1797** *Memorie sulla elettricità animale al celebre abate Lazzaro Spallanzani* — [record](https://wellcomecollection.org/works/w74m7w6h)
+  - **1797** *Memorie sulla elettricità animale al celebre abate Lazzaro Spallanzani* — [record](https://wellcomecollection.org/works/gj6crun4)
 
 ### Wilhelm Conrad Röntgen (`roentgen`)
 - **Life dates / Nationality:** `1845-03-27` – `1923-02-10` | German | Color `#3f6b8a` | Notability `1`
@@ -179,9 +179,9 @@ This record documents the verified additions across `data/scientists.yaml`, `dat
 
 ### Tullio Levi-Civita (`levi_civita`)
 - **Life dates / Nationality:** `1873-03-29` – `1941-12-29` | Italian | Color `#586d8f` | Notability `2`
-- **Photo:** `images/levi_civita.jpg` | **Cartoon:** Validated Wry Engraver (`images/cartoons/levi_civita.png`)
+- **Photo:** `images/default.png` | **Cartoon:** Truthful neutral default (`images/cartoons/default.png`)
 - **Biographical sources:** https://en.wikipedia.org/wiki/Tullio_Levi-Civita, https://mathshistory.st-andrews.ac.uk/Biographies/Levi-Civita/, https://www.britannica.com/biography/Tullio-Levi-Civita
-- **Portrait source:** [File:Tullio Levi Civita, ante 1941 - Accademia delle Scienze di Torino 0094.jpg](https://commons.wikimedia.org/wiki/File:Tullio_Levi_Civita,_ante_1941_-_Accademia_delle_Scienze_di_Torino_0094.jpg) (Public domain (verify exact Commons extmetadata license template on download; fallback PD-old option: File:Levi-Civita 1930.jpeg))
+- **Portrait note:** Uses shared neutral defaults because the Accademia delle Scienze di Torino Commons record (`File:Tullio Levi Civita, ante 1941 - Accademia delle Scienze di Torino 0094.jpg`) and other Commons photographs list unknown photographers without a publication date establishing public-domain status in Italy on the URAA date.
 - **Publications:**
   - **1900** *Méthodes de calcul différentiel absolu et leurs applications* — [record](https://doi.org/10.1007/BF01454201)
   - **1917** *Nozione di parallelismo in una varietà qualunque e conseguente specificazione geometrica della curvatura riemanniana* — [record](https://doi.org/10.1007/BF03014898)
