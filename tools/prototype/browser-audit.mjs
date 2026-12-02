@@ -228,8 +228,9 @@ try {
       if (!visible) await until(`(()=>{const node=document.querySelector('.scientist-node[data-item-key="scientist:${id}"]'),viewport=document.querySelector('#timeline-container');const r=node.getBoundingClientRect(),v=viewport.getBoundingClientRect();return r.right>v.left&&r.left<v.right})()`);
     }
   }
-  console.log('Audit: photography border selection');
+  console.log('Audit: milestone border selection');
   for (const [id, from, to, title, source] of [
+    ['founding-scientific-academies', 1650, 1675, 'Founding of Scientific Academies', 'royalsociety.org'],
     ['first-camera-photograph', 1815, 1835, 'First Surviving Camera Photograph', 'www.hrc.utexas.edu'],
     ['kodachrome-colour-film', 1925, 1940, 'Kodachrome Colour Film Introduced', 'www.kodak.com']
   ]) {
@@ -242,14 +243,14 @@ try {
     await until(`document.querySelector('#detail-title')?.textContent === ${JSON.stringify(title)}`);
     assert.ok(await evaluate(`[...document.querySelectorAll('#detail-panel a')].some(a=>new URL(a.href).hostname===${JSON.stringify(source)})`), `${id}: border selection opens its sourced milestone`);
   }
-  await send('Network.setBlockedURLs', { urls: ['*landscape-b-early.png', '*landscape-b-revolutions.png', '*landscape-b-modern.png', '*landscape-b-context-chapters.png', '*landscape-b-winter-eras.png'] });
+  await send('Network.setBlockedURLs', { urls: ['*landscape-b-early.png', '*landscape-b-revolutions.png', '*landscape-b-modern.png', '*landscape-b-context-chapters.png', '*landscape-b-winter-eras.png', '*landscape-b-context-science.png'] });
   await navigate('/?fallback=1#context=landscape');
   await until('document.querySelectorAll(".tapestry-scene[data-art-rendered=true]").length > 0 && [...document.querySelectorAll(".tapestry-scene[data-art-rendered=true]")].every(e => e.dataset.artFallback === "original")');
-  assert.equal(await evaluate('document.querySelectorAll(".tapestry-thread").length'), 25);
+  assert.equal(await evaluate('document.querySelectorAll(".tapestry-thread").length'), 28);
   await until('document.querySelector(".tapestry-ribbon")?.dataset.artReady === "true"');
   assert.equal(await evaluate('document.querySelectorAll(".tapestry-ribbon").length'), 1);
   assert.equal(await evaluate('document.querySelector(".tapestry-ribbon").parentElement.id'), 'timeline');
-  assert.equal(await evaluate('document.querySelectorAll(".tapestry-scene[data-art-rendered=true]").length'), 25);
+  assert.equal(await evaluate('document.querySelectorAll(".tapestry-scene[data-art-rendered=true]").length'), 28);
   assert.ok(await evaluate('[...document.querySelectorAll(".tapestry-cloth-face")].length > 21 && [...document.querySelectorAll(".tapestry-cloth-face")].every(face => face.style.backgroundImage && face.querySelector("svg").style.display === "none")'));
   await send('Network.setBlockedURLs', { urls: [] });
   // Canvas textures and SVG source material are separate recovery paths. Force
@@ -339,7 +340,7 @@ try {
     assert.equal(await evaluate('document.querySelector("#tapestryToggle").dataset.contextMode'), mode);
     assert.equal(await evaluate(`document.querySelector('.timeline-frame').style.getPropertyValue('--context-top')`), sharedContextTop);
     assert.equal(await evaluate('Boolean(document.querySelector(".tapestry-ribbon"))'), mode !== 'bars');
-    if (mode === 'bars') assert.equal(await evaluate('document.querySelectorAll(".event-band").length'), 25);
+    if (mode === 'bars') assert.equal(await evaluate('document.querySelectorAll(".event-band").length'), 28);
   }
   await navigate('/?style-audit=complete#context=landscape');
   await evaluate('document.querySelector("#trail-select").value="understanding-charge";document.querySelector("#trail-select").dispatchEvent(new Event("change"));');

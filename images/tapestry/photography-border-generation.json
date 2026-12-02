@@ -52,5 +52,30 @@
     "sourceHash": "2233fe40fd63ed03a033b42c1e9c35d8260cc8d63f698d02142c72b287137ac1",
     "runtimeHash": "1d67809bb47773d471450bd852b99c4baff9acce51a70dae8e88e7cf0175d4de",
     "promptHash": "63dcde0533d61c5e5e28b4f5a353fb995dcfe39a6f4264833c5ccdb77238df53"
+  },
+  "seventeenth-1": {
+    "method": "Built-in image_gen",
+    "generatedAt": "2026-12-02",
+    "transparent": true,
+    "prompt": "Use case: historical-scene. Production raster artwork for the scientific border of Paper Trails' continuous Bayeux-style embroidered tapestry (replacing seventeenth-1 for Founding of Scientific Academies, 1660-1666). Coarse laid-and-couched coloured wool yarn stitch texture matching scientific-borders-camera-1827.png, scientific-borders-seventeenth-threads.png, and style-reference-original-bayeux.png, on a genuine transparent RGBA canvas (1376x459) with continuous madder-rust top and bottom stitch rails and zero text or numbers. Left: chunky Bayeux leaf sprig, diagonal striped bar, wooden screw printing press, and simplified flat-stitched open Philosophical Transactions folio (circle and triangle diagrams). Center focal motif: chunky wool-stitched 17th-century glass-bell brass vacuum air-pump beside a gilt-ochre royal mace and rolled charter scroll with round madder-rust wax seal. Right: slate-indigo and ochre stitched celestial globe, brass astronomical quadrant, and chunky brown/ochre refracting telescope angled toward stitched ochre stars, ending with a diagonal striped bar and Bayeux sprig.",
+    "sourceFile": "images/tapestry/scientific-borders-academies-1660.png",
+    "runtimeFile": "images/tapestry/scientific-borders-academies-1660.webp",
+    "references": [
+      {
+        "file": "images/tapestry/scientific-borders-camera-1827.png",
+        "hash": "0ee21c7b871b7c50036849f7604b1bc1186064b0c616d1902edb77a88f6be9d7"
+      },
+      {
+        "file": "images/tapestry/scientific-borders-seventeenth-threads.png",
+        "hash": "01a85b2437dbf0b7e05589e4792a09cf587ff5a7dbd2a7aeb79e95a9f80ac3b7"
+      },
+      {
+        "file": "images/tapestry/style-reference-original-bayeux.png",
+        "hash": "83e5d640ee6b8b4a8e5f2f96394398f8ca8cfb553fcbd10b0183c375b983a8ea"
+      }
+    ],
+    "sourceHash": "a2e8510ede288d38765e09f869e14baf74094c0d47edd597f5988525abacb66d",
+    "runtimeHash": "ae8b345f532f7a01879f6b819031db48ff3a391016f1a0cde551f20654445936",
+    "promptHash": "0de70ff58ae9248424c28e034a7e9ddf58014870b814584a9f48d4953e026a2b"
   }
 }

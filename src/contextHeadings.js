@@ -27,7 +27,10 @@ export const latinHeadings = new Map([
   ['Industrial Revolution in Britain', 'MACHINAE ET OFFICINAE'],
   ['Transatlantic slave trade', 'SERVITVS ATLANTICA'],
   ['Haitian Revolution', 'LIBERTAS HAITIAE'],
-  ['Electric telegraph networks', 'NVNTII PER FILA']
+  ['Electric telegraph networks', 'NVNTII PER FILA'],
+  ['Electrical & Metric Standardization', 'MENSVRAE ELECTRICAE'],
+  ['Electrification & War of the Currents', 'AETAS ELECTRICITATIS'],
+  ['Wireless Telegraphy & Radio Era', 'NVNTII SINE FILIS']
 ]);
 
 export function contextHeading(event, style = 'landscape', continuing = false) {

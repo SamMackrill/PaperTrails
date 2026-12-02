@@ -1,4 +1,4 @@
-import { getItemKey, resolveItem, conferences, discoveries, scientistRelations, scientists, significantEvents, trails } from './dataLoader.js?v=pass2-story-v2';
+import { getItemKey, resolveItem, conferences, discoveries, scientistRelations, scientists, significantEvents, trails } from './dataLoader.js?v=pass2-tapestry-refresh-v1';
 import { contextDate } from './contextModel.js?v=pass2-chapters-v2';
 import { createPortrait, getPortraitSource } from './portraits.js?v=3';
 import { getScientistAnchor } from './scientistAnchor.js?v=1';

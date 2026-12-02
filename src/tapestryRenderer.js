@@ -2,12 +2,12 @@ import { layoutContextLabels } from './contextLabels.js?v=pass2-labels-v5';
 import { recordKey } from './itemIdentity.js';
 import { config } from './config.js?v=16';
 import { layoutPleats, projectClothX, clothCells } from './clothPleats.js?v=pass2-chapters-v2';
-import { rasterizeCloth } from './clothRaster.js?v=pass2-height-joins-v1';
-import { composePictures, continuePictures, quietLandscape, quietPictures, joinWidth } from './clothComposition.js?v=pass2-height-joins-v1';
+import { rasterizeCloth } from './clothRaster.js?v=pass2-tapestry-refresh-v1';
+import { composePictures, continuePictures, quietLandscape, quietPictures, joinWidth } from './clothComposition.js?v=pass2-tapestry-refresh-v1';
 import { contextDate } from './contextModel.js?v=pass2-chapters-v2';
-import { contextHeading } from './contextHeadings.js?v=pass2-cloth-recovery-v1';
+import { contextHeading } from './contextHeadings.js?v=pass2-tapestry-refresh-v1';
 import { yearToX } from './timeScale.js?v=3';
-import { renderStory, updateStory, disposeStory } from './storyRenderer.js?v=pass2-photography-v1';
+import { renderStory, updateStory, disposeStory } from './storyRenderer.js?v=pass2-tapestry-refresh-v1';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const BRAID_PITCH = 5;

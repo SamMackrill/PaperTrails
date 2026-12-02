@@ -1,8 +1,8 @@
 import { getActiveTrail, trailIncludes, trailScientistIds } from './trailState.js?v=pass2-06d';
 import { config } from './config.js?v=16';
-import { getItemKey, resolveItem, scientists, discoveries, conferences, significantEvents, getRelatedItems } from './dataLoader.js?v=pass2-story-v2';
-import { groupKey, openItem } from './modalManager.js?v=pass2-scientist-anchors-v1';
-import { renderTapestry, updateTapestryCaptions, disposeTapestry } from './tapestryRenderer.js?v=pass2-photography-v1';
+import { getItemKey, resolveItem, scientists, discoveries, conferences, significantEvents, getRelatedItems } from './dataLoader.js?v=pass2-tapestry-refresh-v1';
+import { groupKey, openItem } from './modalManager.js?v=pass2-tapestry-refresh-v1';
+import { renderTapestry, updateTapestryCaptions, disposeTapestry } from './tapestryRenderer.js?v=pass2-tapestry-refresh-v1';
 import { getContextMode } from './contextMode.js?v=pass2-tapestry-default-v1';
 import { getScaleSegments, yearToX } from './timeScale.js?v=3';
 import { createPortrait } from './portraits.js?v=3';

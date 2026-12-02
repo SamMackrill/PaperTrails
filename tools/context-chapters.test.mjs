@@ -13,8 +13,8 @@ const events = yaml.load(readFileSync(new URL('../data/significantevents.yaml', 
 test('new context chapters have evidence, bounded ordered dates and resolvable art', () => {
   validateContextChapters(events);
   const additions = events.filter(event => event.chapters);
-  assert.equal(additions.length, 4);
-  assert.equal(additions.reduce((sum, event) => sum + event.chapters.length, 0), 9);
+  assert.equal(additions.length, 7);
+  assert.equal(additions.reduce((sum, event) => sum + event.chapters.length, 0), 14);
   for (const event of additions) for (const chapter of event.chapters) assert.ok(tapestryScenes.has(chapter.scene));
   assert.match(contextDate(additions[0]), /^c\. /);
   assert.match(contextDate(additions[1]), /estimates window/);
@@ -33,7 +33,7 @@ test('each event or chapter is painted once within its interval without stretchi
   for (const width of [12480, 46080, 61440]) {
     const { items } = layoutTapestry(events, width);
     const pictures = composePictures(items, 128);
-    assert.equal(pictures.length, 21 + 9);
+    assert.equal(pictures.length, 21 + 14);
     assert.equal(new Set(pictures.map(picture => picture.key)).size, pictures.length);
     for (const picture of pictures) {
       assert.ok(picture.anchor >= 0 && picture.right <= picture.end);

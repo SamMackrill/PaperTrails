@@ -1,6 +1,12 @@
-// Two complete replacement ribbons. Existing atlas pixels remain untouched;
+// Complete replacement border ribbons. Existing atlas pixels remain untouched;
 // each new strip is used once and unfolds with the same chronological cloth.
 export const photographyBorderRevisions = {
+  'seventeenth-1': {
+    file: 'images/tapestry/scientific-borders-academies-1660.webp',
+    width: 1376, height: 459, top: 127, bottom: 331,
+    milestoneId: 'founding-scientific-academies', year: 1660,
+    motif: [545, 860], centre: 700
+  },
   'nineteenth-1': {
     file: 'images/tapestry/scientific-borders-camera-1827.webp',
     width: 2172, height: 724, top: 289, bottom: 438,

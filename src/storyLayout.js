@@ -1,6 +1,6 @@
 import { config } from './config.js?v=16';
 import { yearToX } from './timeScale.js?v=3';
-import { storyPanels, storyAtlases } from './storyPanels.js?v=pass2-photography-v1';
+import { storyPanels, storyAtlases } from './storyPanels.js?v=pass2-tapestry-refresh-v1';
 import { allocatePleatCascade, unfoldProgress } from './clothDynamics.js?v=pass2-cloth-dynamics-v1';
 const FRONT = 160;
 const RETURN = 240;

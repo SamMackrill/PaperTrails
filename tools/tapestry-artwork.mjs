@@ -12,7 +12,7 @@ const events = () => yaml.load(read('data/significantevents.yaml').toString());
 const hash = value => createHash('sha256').update(value).digest('hex');
 const recordFile = 'images/tapestry/generation-records.json';
 const records = () => existsSync(resolve(root, recordFile)) ? JSON.parse(read(recordFile)) : {};
-const names = ['early', 'revolutions', 'modern', 'context-chapters', 'winter-eras'];
+const names = ['early', 'revolutions', 'modern', 'context-chapters', 'winter-eras', 'context-science'];
 const cropHash = atlas => hash(JSON.stringify({ width: atlas.width, height: atlas.height, rows: atlas.rows }));
 
 function subjects(index) {

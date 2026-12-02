@@ -99,6 +99,31 @@ tapestryScenes.set('atlantic-resistance', { ...tapestryScenes.get('atlantic-resi
 tapestryScenes.set('telegraph-experiments', { ...tapestryScenes.get('telegraph-networks'), facetRange: [0, 3] });
 tapestryScenes.set('telegraph-cable', { ...tapestryScenes.get('telegraph-networks'), facetRange: [3, 5] });
 
+const scienceAtlas = { file: 'images/tapestry/landscape-b-context-science.png', width: 1376, height: 475,
+  rows: [[2,150], [163,312], [326,474]]
+    .map(([top, bottom]) => [top, bottom, Array.from({ length: 6 }, (_, i) => i * 1376 / 5)]) };
+const scienceScenes = [
+  ['electrical-standardization', 0, ['Spinning resistance coil', 'Mirror galvanometer and balance', '1875 Metre Convention', '1881 Paris Electrical Congress', 'BIPM Sèvres prototypes']],
+  ['electrification-currents', 1, ['Arc streetlamp and dynamo', 'DC generating station', 'AC transformers and motor', '1893 Chicago exhibition', 'Niagara hydroelectric grid']],
+  ['wireless-era', 2, ['Spark-gap coil and aerial', 'Coastal masts and kite', 'Ionospheric wave arc', 'Maritime wireless station', 'Vacuum-tube radio receiver']]
+];
+for (const [key, row, facets] of scienceScenes) tapestryScenes.set(key, {
+  customAtlas: scienceAtlas,
+  fallbackAtlas: originalTapestryAtlases[2],
+  row,
+  facets
+});
+tapestryScenes.set('electrification-dc', { ...tapestryScenes.get('electrification-currents'), facetRange: [0, 2],
+  facets: ['Arc streetlamp and dynamo', 'DC generating station'] });
+tapestryScenes.set('electrification-ac', { ...tapestryScenes.get('electrification-currents'), facetRange: [2, 5],
+  facets: ['AC transformers and motor', '1893 Chicago exhibition', 'Niagara hydroelectric grid'] });
+tapestryScenes.set('wireless-spark', { ...tapestryScenes.get('wireless-era'), facetRange: [0, 3],
+  facets: ['Spark-gap coil and aerial', 'Coastal masts and kite', 'Ionospheric wave arc'] });
+tapestryScenes.set('wireless-radio', { ...tapestryScenes.get('wireless-era'), facetRange: [3, 5],
+  facets: ['Maritime wireless station', 'Vacuum-tube radio receiver'] });
+tapestryScenes.delete('electrification-currents');
+tapestryScenes.delete('wireless-era');
+
 // Reuse requires an explicitly compatible era. No undated source migrates into
 // later gaps. These are editorial art ranges, not new historical event dates.
 for (const [key, range] of [
@@ -106,7 +131,10 @@ for (const [key, range] of [
   ['industry-water', [1760,1777]], ['industry-steam', [1777,1812]],
   ['industry-community', [1812,1830]], ['atlantic-communities', [1501,1650]],
   ['atlantic-resistance', [1650,1780]], ['atlantic-abolition', [1780,1866]],
-  ['telegraph-experiments', [1830,1850]], ['telegraph-cable', [1850,1866]]
+  ['telegraph-experiments', [1830,1850]], ['telegraph-cable', [1850,1866]],
+  ['electrical-standardization', [1861,1889]], ['electrification-dc', [1878,1888]],
+  ['electrification-ac', [1888,1900]], ['wireless-spark', [1895,1914]],
+  ['wireless-radio', [1914,1925]]
 ]) tapestryScenes.get(key).continuationRange = range;
 
 const winterAtlas = { file: 'images/tapestry/landscape-b-winter-eras.png', width: 1855, height: 848,
@@ -134,26 +162,28 @@ for (const scene of tapestryScenes.values()) if (scene.customAtlas) {
 // animal border; measured cuts separate motifs without borrowing the next row.
 // Five authored action groups remain the source of each fixed cloth facet.
 export const bayeuxAtlases = [
-  { sheet: 'early', bounds: [[0,120],[120,263],[263,400],[400,533],[533,651],[651,767],[767,887]] },
-  { sheet: 'revolutions', bounds: [[0,127],[127,261],[261,397],[397,534],[534,657],[657,768],[768,887]] },
-  { sheet: 'modern', bounds: [[0,150],[150,271],[271,411],[411,538],[538,661],[661,797],[797,887]] },
-  { sheet: 'context-chapters', bounds: [[0,132],[132,275],[275,410],[410,548],[548,683],[683,800],[800,887]] },
-  { sheet: 'winter-eras', bounds: [[0,188],[188,371],[371,553],[553,732],[732,887]] }
-].map(({ sheet, bounds }) => ({ file: `images/tapestry/bayeux-${sheet}.webp`, width: 1774, height: 887,
+  { sheet: 'early', width: 1774, height: 887, bounds: [[0,120],[120,263],[263,400],[400,533],[533,651],[651,767],[767,887]] },
+  { sheet: 'revolutions', width: 1774, height: 887, bounds: [[0,127],[127,261],[261,397],[397,534],[534,657],[657,768],[768,887]] },
+  { sheet: 'modern', width: 1774, height: 887, bounds: [[0,150],[150,271],[271,411],[411,538],[538,661],[661,797],[797,887]] },
+  { sheet: 'context-chapters', width: 1774, height: 887, bounds: [[0,132],[132,275],[275,410],[410,548],[548,683],[683,800],[800,887]] },
+  { sheet: 'winter-eras', width: 1774, height: 887, bounds: [[0,188],[188,371],[371,553],[553,732],[732,887]] },
+  { sheet: 'context-science', width: 1376, height: 768, bounds: [[0,230],[230,475],[475,768]] }
+].map(({ sheet, width, height, bounds }) => ({ file: `images/tapestry/bayeux-${sheet}.webp`, width, height,
   rows: bounds.map(([top, bottom]) => [top, bottom,
-    Array.from({ length: 6 }, (_, i) => i * 1774 / 5)]) }));
+    Array.from({ length: 6 }, (_, i) => i * width / 5)]) }));
 
 // Both styles share scene identities and chronological footprints. Landscape
 // retains its existing sources and crops; Tapestry uses the approved redraws.
 export const artworkStyles = {
   landscape: { reference: 'images/tapestry/style-reference-landscape.png',
-    atlases: [...tapestryAtlases, chapterAtlas, winterAtlas] },
+    atlases: [...tapestryAtlases, chapterAtlas, winterAtlas, scienceAtlas] },
   tapestry: { reference: 'images/tapestry/style-reference-bayeux.png',
     atlases: bayeuxAtlases }
 };
 
 export function getPanoramaStrip(scene, original = false, style = 'landscape') {
-  const customIndex = scene.customAtlas === chapterAtlas ? 3 : 4;
+  const customIndex = scene.customAtlas === chapterAtlas ? 3
+    : scene.customAtlas === winterAtlas ? 4 : 5;
   // A failed Bayeux WebP retries its own PNG master, keeping the subject,
   // era and measured crop. Landscape keeps its established fallback sources.
   const atlas = style === 'tapestry'

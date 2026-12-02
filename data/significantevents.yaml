@@ -315,3 +315,96 @@
       endYear: 1866
       scene: telegraph-cable
       details: "Cable-laying and receiving stations illustrate the move towards the permanent Atlantic connection of 1866."
+
+- id: event-electrical-standardization
+  title: "Electrical & Metric Standardization"
+  shortTitle: "Standards"
+  startYear: 1861
+  endYear: 1889
+  approximate: true
+  scope: "Selected British, French and international metrological agreements"
+  color: "#46697a"
+  details: "Growing telegraph and electrical industries required reproducible units shared across borders. The British Association's 1861 Committee on Electrical Standards linked practical electrical units to the CGS system; the 1875 Metre Convention founded the BIPM; the 1881 Paris International Electrical Congress adopted the ohm, volt and ampere; and the 1st CGPM sanctioned the platinum-iridium metre and kilogram prototypes in 1889."
+  dateNote: "1861 marks the British Association Electrical Standards Committee; 1889 marks the 1st CGPM's sanction of the international metre and kilogram prototypes."
+  sources:
+    - label: "NIST / Bureau of Standards — Frank A. Wolff, The So-Called International Electrical Units (1904)"
+      url: "https://nvlpubs.nist.gov/nistpubs/bulletin/01/bulv1n1p37.pdf"
+      locator: "Bulletin of the Bureau of Standards, Vol. 1, No. 1 (1904): 1861 BAAS Committee on Electrical Standards and 1881 Paris International Electrical Congress (ohm, volt, ampere)."
+    - label: "BIPM — The Metre Convention"
+      url: "https://www.bipm.org/en/metre-convention"
+      locator: "Treaty signed in Paris on 20 May 1875 by 17 nations, establishing the BIPM, CGPM and CIPM."
+    - label: "BIPM — History of the SI"
+      url: "https://www.bipm.org/en/history-si"
+      locator: "1875 Metre Convention and 1st CGPM in 1889 sanctioning the international platinum-iridium prototypes of the metre and kilogram."
+  chapters:
+    - id: units-and-prototypes
+      title: "Electrical units and metric prototypes"
+      startYear: 1861
+      endYear: 1889
+      scene: electrical-standardization
+      details: "Spinning resistance coils, mirror galvanometers, congress delegates and sealed platinum-iridium prototypes represent the international standardisation of measurement."
+
+- id: event-electrification-currents
+  title: "Electrification & War of the Currents"
+  shortTitle: "Electric"
+  startYear: 1878
+  endYear: 1900
+  approximate: true
+  scope: "Selected European and North American power systems"
+  color: "#9c612d"
+  details: "Carbon-arc street lighting and incandescent central stations such as Edison's 1882 Pearl Street plant brought urban electric power into service. Competing direct-current and polyphase alternating-current systems—showcased at the 1893 Chicago World's Fair and scaled up at the 1895–1896 Niagara Falls hydroelectric plant—established long-distance electric power grids by 1900."
+  dateNote: "1878 marks early arc and incandescent commercial systems; 1888 divides early DC stations from polyphase AC transmission; 1900 is an approximate closing boundary after Niagara Falls demonstrated large-scale AC power."
+  sources:
+    - label: "Library of Congress — Life of Thomas Alva Edison"
+      url: "https://www.loc.gov/collections/edison-company-motion-pictures-and-sound-recordings/articles-and-essays/biography/life-of-thomas-alva-edison/"
+      locator: "Incandescent lamp system (1878–1879) and the 1882 Pearl Street central electric generating station in New York."
+    - label: "Library of Congress — About George Westinghouse"
+      url: "https://www.loc.gov/collections/films-of-westinghouse-works-1904/articles-and-essays/about-george-westinghouse/"
+      locator: "Alternating-current distribution, Tesla polyphase patents, the 1893 World's Columbian Exposition in Chicago, and Niagara Falls hydroelectric generation."
+  chapters:
+    - id: arc-and-dc-stations
+      title: "Arc lamps and DC stations"
+      startYear: 1878
+      endYear: 1888
+      scene: electrification-dc
+      details: "Carbon-arc streetlamps, steam-driven dynamos and early direct-current generating stations brought electric lighting to city streets."
+    - id: polyphase-ac-grids
+      title: "Polyphase AC grids"
+      startYear: 1888
+      endYear: 1900
+      scene: electrification-ac
+      details: "Transformers, induction motors, the 1893 Chicago exhibition and Niagara hydroelectric lines established long-distance alternating-current power."
+
+- id: event-wireless-radio
+  title: "Wireless Telegraphy & Radio Era"
+  shortTitle: "Wireless"
+  startYear: 1895
+  endYear: 1925
+  approximate: true
+  scope: "Selected Atlantic, European and North American wireless developments"
+  color: "#6d5178"
+  details: "Building on Hertzian waves and coherer detectors, wireless telegraphy moved from laboratory sparks in the mid-1890s to maritime rescue and Marconi's 1901 transatlantic signal. Kennelly and Heaviside's 1902 prediction of an ionospheric reflecting layer—confirmed in 1924–1925—and the arrival of vacuum-tube amplifiers transformed point-to-point wireless into continuous-wave radio broadcasting."
+  dateNote: "1895 marks early practical wireless transmission trials; 1914 divides spark-gap wireless telegraphy from wartime and postwar vacuum-tube broadcasting; 1925 marks experimental confirmation of the ionosphere and widespread radio."
+  sources:
+    - label: "Marconi — Nobel Lecture: Wireless Telegraphic Communication (1909)"
+      url: "https://www.nobelprize.org/prizes/physics/1909/marconi/lecture/"
+      locator: "Nobel Lecture delivered 11 December 1909: early Hertzian-wave trials, coherers, maritime installations and the December 1901 transatlantic test."
+    - label: "Appleton — Nobel Lecture: The Ionosphere (1947)"
+      url: "https://www.nobelprize.org/prizes/physics/1947/appleton/lecture/"
+      locator: "Nobel Lecture, 12 December 1947: 1902 Kennelly–Heaviside layer proposals and 1924–1925 experimental confirmation."
+    - label: "Science Museum — Titanic, Marconi and the Wireless Telegraph"
+      url: "https://www.sciencemuseum.org.uk/objects-and-stories/titanic-marconi-and-the-wireless-telegraph"
+      locator: "Development of maritime wireless telegraphy and expansion of early radio communication."
+  chapters:
+    - id: spark-gap-wireless
+      title: "Spark-gap and transatlantic wireless"
+      startYear: 1895
+      endYear: 1914
+      scene: wireless-spark
+      details: "Spark-gap coils, coastal kite aerials and ionospheric wave arcs carried wireless telegraphy across oceans."
+    - id: vacuum-tube-broadcasting
+      title: "Maritime wireless and vacuum-tube radio"
+      startYear: 1914
+      endYear: 1925
+      scene: wireless-radio
+      details: "Shipboard radio rooms and early vacuum-tube parlour receivers transformed wireless telegraphy into broadcast radio."
