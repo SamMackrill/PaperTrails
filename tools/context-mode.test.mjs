@@ -33,12 +33,12 @@ test('shared links preserve all three modes and still read legacy links', () => 
 });
 
 test('both drawing briefs cover the same events and runtime assets are current', () => {
-  assert.deepEqual(validateArtwork(), { styles: ['landscape', 'tapestry'], events: 25, plans: 10 });
+  assert.deepEqual(validateArtwork(), { styles: ['landscape', 'tapestry'], events: 28, plans: 12 });
   const plans = drawingPlans();
-  assert.equal(plans.length, 10);
-  for (let index = 0; index < 5; index++) {
-    assert.equal(plans[index].subjectsHash, plans[index + 5].subjectsHash);
-    assert.notEqual(plans[index].output, plans[index + 5].output);
+  assert.equal(plans.length, 12);
+  for (let index = 0; index < 6; index++) {
+    assert.equal(plans[index].subjectsHash, plans[index + 6].subjectsHash);
+    assert.notEqual(plans[index].output, plans[index + 6].output);
   }
 });
 

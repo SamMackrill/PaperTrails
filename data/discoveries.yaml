@@ -738,3 +738,22 @@
     - label: "Appleton · Nobel Lecture: The Ionosphere (1947)"
       url: "https://www.nobelprize.org/prizes/physics/1947/appleton/lecture/"
       locator: "Nobel Lecture, 12 December 1947; review of Kennelly's and Heaviside's 1902 proposals"
+
+- id: founding-scientific-academies
+  year: 1660
+  title: "Founding of Scientific Academies"
+  discoverer: "Royal Society of London and Académie royale des sciences"
+  details: "Following Christopher Wren's lecture at Gresham College on 28 November 1660, natural philosophers in London founded the Royal Society (chartered in 1662 with the motto Nullius in verba), and Secretary Henry Oldenburg launched Philosophical Transactions in March 1665 as the world's first scientific journal. In Paris, Jean-Baptiste Colbert convened the Académie royale des sciences on 22 December 1666, institutionalising experimental reporting, state patronage, and published peer correspondence."
+  dateNote: "Dated to the Royal Society's founding meeting on 28 November 1660; Philosophical Transactions began in March 1665 and the Académie royale des sciences first met in December 1666."
+  particle: "ACAD"
+  color: "#5a6e58"
+  sources:
+    - label: "The Royal Society — History of the Royal Society"
+      url: "https://royalsociety.org/about-us/who-we-are/history"
+      locator: "Founding meeting on 28 November 1660 at Gresham College, 1662 First Royal Charter, and motto Nullius in verba."
+    - label: "The Royal Society — History of Philosophical Transactions"
+      url: "https://royalsociety.org/journals/publishing/history-philosophical-transactions/"
+      locator: "Launch of Philosophical Transactions on 6 March 1665 by Henry Oldenburg as the world's first scientific journal."
+    - label: "Linda Hall Library — Académie des sciences"
+      url: "https://www.lindahall.org/about/news/scientist-of-the-day/academie-des-sciences"
+      locator: "First joint meeting on 22 December 1666 convened by Jean-Baptiste Colbert in the King's Library, Paris."

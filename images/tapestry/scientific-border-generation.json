@@ -3,7 +3,7 @@
   "generatedAt": "2026-10-02",
   "userApproved": false,
   "notes": "Six authored atlases store forty-eight distinct ribbons. Every retained source region is used once across twelve chronological sections; top and bottom differ. Descriptions reflect inspected artwork. Science diagrams are symbolic embroidery, not calibrated technical schematics or assertions that a named scientist personally used every pictured device. Related earlier publications can supply the scientific background of later apparatus; the border introduces no new dated events. Exact prompts and both supplied references are maintained separately. Pixel hashes record the inspected RGB crop data; source and geometry hashes detect changes. Visual review must still assess repeated compositions and accuracy. A second set of six continuation atlases supplies 48 additional distinct ribbons. Four different whole ribbons now run end-to-end on each side of each chronological section. Frame sizing fits native source aspect ratios into the shared context height; no horizontal spacer is permitted. The early continuation has a small lodestone correction; the uncorrected edit target and exact correction prompt are retained. Active masters contain transparent threadwork on a shared linen backing. All 96 native ribbon regions remain distinct. Two complete top ribbons are replaced by separately generated photography sources: Niépce’s 1827 camera photograph and the 1935 Kodachrome launch. Original atlas bytes and all other ribbons are unchanged; new source hashes, measured crops and exact prompts are recorded in photography-border-generation.json.",
-  "geometryHash": "54ca8a15a8bcf8467af658ff3e18bb0d1c6539b54c1a0f77a112950050be7ad0",
+  "geometryHash": "4580ebf37b96e4a9922decd2ff9950401c7c4aae72c4881e2af70eb1169fc8c7",
   "sources": {
     "early": {
       "original": "exec-aa3f7a45-701d-447d-b2eb-8ab49993f6b9.png",
@@ -588,20 +588,19 @@
         1600,
         1650
       ],
-      "description": "Proportional compass, balance and cratered Moon",
-      "relatedScientists": [
-        "galileo"
-      ],
-      "relatedPublications": [
-        "galileo-work-00",
-        "galileo-work-01",
-        "galileo-work-02"
-      ],
+      "description": "A wooden screw printing press and open Philosophical Transactions folio, a glass-bell vacuum air-pump beside a ceremonial royal mace and sealed charter scroll, and a celestial globe, quadrant and refracting telescope.",
+      "relatedScientists": [],
+      "relatedPublications": [],
       "relatedEvents": [],
       "primaryReferences": [
-        "https://www.museogalileo.it/en/galileo/instruments-en.html"
+        "https://royalsociety.org/about-us/who-we-are/history",
+        "https://royalsociety.org/journals/publishing/history-philosophical-transactions/",
+        "https://www.lindahall.org/about/news/scientist-of-the-day/academie-des-sciences"
       ],
-      "pixelHash": "3869a4c6054d974d6883ec752f998ec9301906646ca1400d18d2817ae2c1b9d8"
+      "pixelHash": "e6133b02c5f8f21e8c2a2e9dedbc912029568c49f1e0d1b50ac34283cea669dc",
+      "relatedDiscoveries": [
+        "founding-scientific-academies"
+      ]
     },
     {
       "id": "seventeenth-2",
