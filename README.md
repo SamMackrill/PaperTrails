@@ -107,35 +107,23 @@ example_id:
 
 Scientists normally appear at their earliest listed publication. A profile without listed papers uses its earliest explicitly linked discovery or conference for timeline positioning, profile navigation and shared URLs. Keep `publications: []` when no own authored work is verified; never invent a paper or attribute another person's work to create an anchor. Life dates accept verified ISO dates, year-only dates and `c. YYYY` approximate years; approximate years remain qualified in the profile and lifespan, with no invented exact age.
 
-Fifty-three affiliation rows deliberately omit `coat` and display the neutral icon:
+Fifteen affiliation rows deliberately omit `coat` and display the neutral icon:
 
+- **Académie royale des sciences** — no verified, openly licensed historical emblem is available for du Fay's research association; the neutral icon avoids substituting an unlicensed modern identity.
+- **Carnegie Institute of Technology** — Stern's affiliation uses the neutral icon because no verified, openly licensed compact emblem is recorded.
+- **Chapman University** — Aharonov's affiliation uses the neutral icon because Chapman's media guidelines prohibit logo use (including the window icon) without prior permission.
+- **Collegio Romano** — Clavius's affiliation uses the neutral icon because no verified independent historical emblem is recorded, and it does not substitute the successor Pontifical Gregorian University arms.
+- **École normale supérieure de Cachan** — Aspect's affiliation uses the neutral icon because no verified, openly licensed emblem is recorded; Cachan does not reuse the separate Paris ENS emblem.
+- **Institute of Sciences of Bologna** — Galvani's affiliation uses the neutral icon because no verified, openly licensed historical emblem is recorded, and it does not reuse the separate University of Bologna seal.
 - **Manchester Academy** — the historical dissenting academy where John Dalton taught has no distinct, reliably documented surviving mark. The modern Manchester music venue and the arms of a successor college are not equivalent.
-- **Académie royale des sciences** — no repository-compatible historical emblem was added for du Fay's research association; the neutral icon avoids substituting the modern Académie des sciences identity.
+- **Mining and Forestry Academy, Schemnitz** — Doppler's affiliation uses the neutral icon because no verified distinct historical emblem is available in open archives.
+- **Radium Institute, Paris** — Irène Joliot-Curie's affiliation uses the neutral icon because no verified independent emblem is recorded; neither the separate University of Paris emblem nor the later merged Institut Curie mark is substituted.
+- **Rockefeller University** — Pais's affiliation uses the neutral icon because no verified, openly licensed compact emblem is recorded.
+- **Royal College of Chemistry** — Crookes's affiliation uses the neutral icon because no verified distinct historical emblem is recorded, and it does not substitute the later Imperial College London arms.
 - **Royal Engineering School of Mézières** — archival sources document the school, but no distinct school emblem suitable for reuse was found. The later Corps royal du génie insignia is not substituted.
 - **Royal Institution** — its [copyright notice](https://www.rigb.org/copyright) says the institution's marks and logos may not be reproduced without prior permission.
 - **SISSA** — the school publishes an official logo and seal, but [requires the Director's authorization for external use](https://www2.sissa.it/media-and-press/researchers-and-sissa-staff).
-- **Jagiellonian University** — no repository-compatible historical or official emblem was added for this entry; the neutral icon avoids substituting later or unofficial artwork.
-- **University of Ferrara** — no repository-compatible historical or official emblem was added for this entry; the neutral icon avoids substituting later or unofficial artwork.
-- **University of Leuven** — no repository-compatible historical or official emblem was added for this entry; the neutral icon avoids substituting later or unofficial artwork.
-- **University of Jena** — no repository-compatible historical emblem was added for Leibniz's period of study; the neutral icon avoids substituting the modern university identity.
-- **University of Altdorf** — the university closed in 1809, and no distinct repository-compatible historical emblem was added for Leibniz's doctorate.
-- **University of Texas at Austin** — the Wheeler row deliberately retains the neutral icon because no repository-compatible emblem is recorded for the affiliation.
-- **New York University** — the Breit row deliberately retains the neutral icon because no repository-compatible emblem is recorded for the affiliation.
-- **University of Wisconsin–Madison** — the Breit row deliberately retains the neutral icon because no repository-compatible emblem is recorded for the affiliation.
-- **University of Genoa**, **University of Palermo**, and **University of Turin** — Cannizzaro's Genoa and Palermo affiliations, Avogadro's Turin affiliation, and Cauchy's 1831–1833 Turin chair use neutral icons because no verified local emblems are recorded.
-- **Oberlin College** — Millikan's student and instructor affiliation uses the neutral icon because no verified local emblem is recorded.
-- **University of Breslau**, **University of Rostock**, and **Carnegie Institute of Technology** — Stern's affiliations use neutral icons because no verified local emblems are recorded for these institutions.
-- **University of Frankfurt** — both Stern and Gerlach use neutral icons because no verified local emblem is recorded.
-- **Technion – Israel Institute of Technology**, **Tel Aviv University**, and **Chapman University** — Aharonov's affiliations use neutral icons because no verified local emblems are recorded.
-- **École normale supérieure de Cachan** and **Institut d'Optique Graduate School** — Aspect's affiliations and Roger's experimental-team affiliation use neutral icons because no verified local emblems are recorded; Cachan is distinct from the Paris ENS.
-- **Radium Institute, Paris**, **Utrecht University**, and **Rockefeller University** — the Joliot-Curie and Pais affiliations use neutral icons because no verified local emblems are recorded.
-- **Trinity College, Oxford**, **University of Coimbra**, and **Collegio Romano** — Derham's and Clavius's affiliations use neutral icons because no verified local emblems are recorded; Oxford's college does not reuse the Cambridge or Dublin Trinity emblems.
-- **University of Perugia** — Lilius's documented medicine lectureship uses the neutral icon because no verified local emblem is recorded.
-- **Graz University of Technology** — Tesla's student affiliation uses the neutral icon because no verified local emblem is recorded; the separate University of Graz emblem does not represent this institution.
-- **Vienna Polytechnic Institute**, **Prague Polytechnic Institute**, and **Mining and Forestry Academy, Schemnitz** — Doppler's affiliations use neutral icons because no verified local emblems are recorded; the separate University of Vienna and Charles University emblems do not represent the polytechnic institutes.
-- **Paris Observatory**, **Polytechnic College, Copenhagen**, **Royal Danish Military Academy**, **Politecnico di Milano**, **Technische Hochschule Stuttgart**, and **University of Lille** — Arago's, Ludvig Lorenz's, Abraham's, and Sagnac's affiliations use neutral icons because no verified local emblems are recorded (and Copenhagen's Polytechnic College is distinct from the University of Copenhagen).
-- **Institute of Sciences of Bologna**, **University of Giessen**, **Rensselaer Polytechnic Institute**, and **Royal College of Chemistry** — Galvani's, Röntgen's, Rowland's, and Crookes's affiliations use neutral icons because no verified local emblems are recorded (and neither the historical Institute of Sciences of Bologna nor the Royal College of Chemistry reuses successor emblems).
-- **Scuola Normale Superiore di Pisa**, **Technical University of Munich**, and **Collège des Quatre-Nations** — Ricci-Curbastro's and d'Alembert's affiliations use neutral icons because no verified local emblems are recorded; the Technical University of Munich does not reuse the LMU Munich emblem, and Collège des Quatre-Nations does not substitute the wider University of Paris seal.
+- **University of Palermo** — Cannizzaro's affiliation uses the neutral icon because no verified, openly licensed emblem for the Università degli Studi di Palermo is recorded.
 
 The full asset provenance, licence information, and institutional-use caveats are recorded in [`images/institutions/ATTRIBUTION.md`](images/institutions/ATTRIBUTION.md).
 
