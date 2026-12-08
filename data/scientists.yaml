@@ -5681,3 +5681,38 @@ dalembert:
       title: "Recherches sur la courbe que forme une corde tenduë mise en vibration"
       abstract: "Presented for the 1747 Berlin Academy volume and published in 1749, derived the one-dimensional wave equation for a vibrating string and obtained its general travelling-wave solution."
       source: "https://archive.org/details/berlin-histoire-1747-pub1749_images"
+
+bessel:
+  name: "Friedrich Wilhelm Bessel"
+  summary: "A German astronomer, mathematician, and geodesist who achieved the first reliable measurement of stellar parallax, established modern precision astrometry, and systematized the Bessel functions."
+  color: "#3b6e8c"
+  notability: 2
+  photo: "images/bessel.jpg"
+  cartoon: "images/cartoons/bessel.png"
+  nationality: "German"
+  birth: "1784-07-22"
+  death: "1846-03-17"
+  links:
+    - label: "Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Friedrich_Wilhelm_Bessel"
+  academic_affiliations:
+    - institution: "University of Königsberg"
+      association: "Professor of astronomy and director of the Königsberg Observatory"
+      coat: "images/institutions/university-of-konigsberg.png"
+  publications:
+    - id: "bessel-work-00"
+      year: 1818
+      title: "Fundamenta astronomiae pro anno MDCCLV deducta ex observationibus viri incomparabilis James Bradley in Specula Astronomica Grenovicensi per annos 1750–1762 institutis"
+      abstract: "Reduced James Bradley's Greenwich meridian observations into a precision catalogue of over three thousand stars and established systematic corrections for refraction, aberration, precession, and nutation."
+      source: "https://www.digitale-sammlungen.de/en/view/bsb10934407"
+    - id: "bessel-work-01"
+      year: 1826
+      title: "Untersuchung des Theils der planetarischen Störungen, welcher aus der Bewegung der Sonne entsteht"
+      abstract: "Presented to the Berlin Academy in 1824 and published in 1826, systematically analyzed and tabulated the cylindrical functions now known as Bessel functions to solve planetary perturbation integrals."
+      source: "https://archive.org/details/bub_gb_Un4EAAAAYAAJ"
+    - id: "bessel-work-02"
+      year: 1838
+      title: "Bestimmung der Entfernung des 61sten Sterns des Schwans"
+      abstract: "Reported the first reliable measurement of stellar parallax using heliometer observations of 61 Cygni in Astronomische Nachrichten (dated December 1838 in the 1839 volume), establishing the scale of interstellar distances."
+      doi: "10.1002/asna.18390160502"
+      source: "https://ui.adsabs.harvard.edu/abs/1838AN.....16...65B/abstract"
