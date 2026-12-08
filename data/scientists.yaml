@@ -45,6 +45,7 @@ copernicus:
   academic_affiliations:
     - institution: "Jagiellonian University"
       association: "Student of liberal arts, mathematics and astronomy"
+      coat: "images/institutions/jagiellonian-university.svg"
     - institution: "University of Bologna"
       association: "Student of canon law and astronomy"
       coat: "images/institutions/university-of-bologna.png"
@@ -53,6 +54,7 @@ copernicus:
       coat: "images/institutions/university-of-padua.jpg"
     - institution: "University of Ferrara"
       association: "Doctorate in canon law"
+      coat: "images/institutions/university-of-ferrara.png"
   publications:
     - id: copernicus-work-00
       legacyKey: publication:copernicus:0
@@ -76,6 +78,7 @@ vesalius:
   academic_affiliations:
     - institution: "University of Leuven"
       association: "Student of arts and medicine"
+      coat: "images/institutions/university-of-leuven.svg"
     - institution: "University of Paris"
       association: "Medical student"
       coat: "images/institutions/university-of-paris.png"
@@ -269,6 +272,7 @@ du_fay:
   academic_affiliations:
     - institution: "Académie royale des sciences"
       association: "Associate chemist, pensioner and twice director"
+      coat: "images/institutions/academie-royale-des-sciences.svg"
   publications:
     - id: du_fay-work-00
       legacyKey: publication:du_fay:0
@@ -2963,6 +2967,7 @@ wheeler:
       coat: "images/institutions/princeton-university.png"
     - institution: "University of Texas at Austin"
       association: "Director of the Center for Theoretical Physics"
+      coat: "images/institutions/university-of-texas-at-austin.png"
   publications:
     - id: wheeler-work-00
       legacyKey: publication:wheeler:0
@@ -2998,8 +3003,10 @@ breit:
       coat: "images/institutions/johns-hopkins-university.png"
     - institution: "New York University"
       association: "Professor of physics"
+      coat: "images/institutions/new-york-university.svg"
     - institution: "University of Wisconsin–Madison"
       association: "Professor of physics"
+      coat: "images/institutions/university-of-wisconsin-madison.svg"
     - institution: "Yale University"
       association: "Professor of physics"
       coat: "images/institutions/yale-university.png"
@@ -3072,8 +3079,10 @@ leibniz:
       coat: "images/institutions/leipzig-university.png"
     - institution: "University of Jena"
       association: "Student of mathematics"
+      coat: "images/institutions/university-of-jena.png"
     - institution: "University of Altdorf"
       association: "Doctorate in law"
+      coat: "images/institutions/university-of-altdorf.jpg"
   publications:
     - id: leibniz-work-00
       legacyKey: publication:leibniz:0
@@ -3909,8 +3918,10 @@ cannizzaro:
   academic_affiliations:
     - institution: "University of Genoa"
       association: "Professor of chemistry"
+      coat: "images/institutions/university-of-genoa.png"
     - institution: "University of Palermo"
       association: "Professor of chemistry and rector"
+      coat: "images/institutions/university-of-palermo.ico"
     - institution: "Sapienza University of Rome"
       association: "Professor of chemistry"
       coat: "images/institutions/sapienza-university-of-rome.svg"
@@ -4004,6 +4015,7 @@ avogadro:
   academic_affiliations:
     - institution: "University of Turin"
       association: "Professor of mathematical physics"
+      coat: "images/institutions/university-of-turin.png"
   publications:
     - id: avogadro-work-00
       legacyKey: publication:avogadro:0
@@ -4062,6 +4074,7 @@ millikan:
   academic_affiliations:
     - institution: "Oberlin College"
       association: "Student, master's degree in physics and instructor"
+      coat: "images/institutions/oberlin-college.png"
     - institution: "Columbia University"
       association: "Doctorate in physics"
       coat: "images/institutions/columbia-university.png"
@@ -4105,18 +4118,22 @@ stern:
   academic_affiliations:
     - institution: "University of Breslau"
       association: "Doctorate in physical chemistry"
+      coat: "images/institutions/university-of-breslau.jpg"
     - institution: "ETH Zurich"
       association: "Privatdozent in physical chemistry"
       coat: "images/institutions/eth-zurich.png"
     - institution: "University of Frankfurt"
       association: "Privatdozent in theoretical physics"
+      coat: "images/institutions/university-of-frankfurt.png"
     - institution: "University of Rostock"
       association: "Associate professor of theoretical physics"
+      coat: "images/institutions/university-of-rostock.png"
     - institution: "University of Hamburg"
       association: "Professor of physical chemistry and laboratory director"
       coat: "images/institutions/university-of-hamburg.svg"
     - institution: "Carnegie Institute of Technology"
       association: "Research professor of physics"
+      coat: "images/institutions/carnegie-institute-of-technology.ico"
   publications:
     - id: stern-work-00
       legacyKey: publication:stern:0
@@ -4154,6 +4171,7 @@ gerlach:
       coat: "images/institutions/university-of-tubingen.svg"
     - institution: "University of Frankfurt"
       association: "Research assistant and professor of experimental physics"
+      coat: "images/institutions/university-of-frankfurt.png"
     - institution: "Ludwig Maximilian University of Munich"
       association: "Professor of experimental physics and rector"
       coat: "images/institutions/ludwig-maximilian-university-of-munich.png"
@@ -4194,13 +4212,16 @@ aharonov:
   academic_affiliations:
     - institution: "Technion – Israel Institute of Technology"
       association: "Bachelor of Science"
+      coat: "images/institutions/technion-israel-institute-of-technology.svg"
     - institution: "University of Bristol"
       association: "Doctorate under David Bohm"
       coat: "images/institutions/university-of-bristol.png"
     - institution: "Tel Aviv University"
       association: "Professor emeritus"
+      coat: "images/institutions/tel-aviv-university.png"
     - institution: "Chapman University"
       association: "Professor of natural philosophy and director of the Institute for Quantum Studies"
+      coat: "images/institutions/chapman-university.ico"
   publications:
     - id: aharonov-work-00
       legacyKey: publication:aharonov:0
@@ -4235,8 +4256,10 @@ aspect:
   academic_affiliations:
     - institution: "École normale supérieure de Cachan"
       association: "Student and physics graduate"
+      coat: "images/institutions/ecole-normale-superieure-de-cachan.ico"
     - institution: "Institut d'Optique Graduate School"
       association: "Professor and founder of the atomic optics group"
+      coat: "images/institutions/institut-d-optique-graduate-school.svg"
     - institution: "École Polytechnique"
       association: "Professor"
       coat: "images/institutions/ecole-polytechnique.jpg"
@@ -4395,11 +4418,13 @@ pais:
       coat: "images/institutions/university-of-amsterdam.png"
     - institution: "Utrecht University"
       association: "Graduate student, doctorate and research assistant"
+      coat: "images/institutions/utrecht-university.png"
     - institution: "Institute for Advanced Study"
       association: "Member and professor"
       coat: "images/institutions/institute-for-advanced-study.png"
     - institution: "Rockefeller University"
       association: "Professor of theoretical physics"
+      coat: "images/institutions/rockefeller-university.png"
   publications:
     - id: pais-work-00
       legacyKey: publication:pais:0
@@ -4472,6 +4497,7 @@ derham:
   academic_affiliations:
     - institution: "Trinity College, Oxford"
       association: "Student and Bachelor of Arts"
+      coat: "images/institutions/trinity-college-oxford.svg"
   publications:
     - id: derham-work-00
       legacyKey: publication:derham:0
@@ -4539,6 +4565,7 @@ clavius:
   academic_affiliations:
     - institution: "University of Coimbra"
       association: "Student"
+      coat: "images/institutions/university-of-coimbra.svg"
     - institution: "Collegio Romano"
       association: "Student and professor of mathematics"
   publications:
@@ -4625,6 +4652,7 @@ roger:
   academic_affiliations:
     - institution: "Institut d'Optique Graduate School"
       association: "Engineer in the Bell-test experimental team"
+      coat: "images/institutions/institut-d-optique-graduate-school.svg"
   publications:
     - id: roger-work-00
       legacyKey: publication:roger:0
@@ -4659,6 +4687,7 @@ lilius:
   academic_affiliations:
     - institution: "University of Perugia"
       association: "Lecturer in medicine"
+      coat: "images/institutions/university-of-perugia.svg"
   publications: []
 
 tesla:
@@ -4677,6 +4706,7 @@ tesla:
   academic_affiliations:
     - institution: "Graz University of Technology"
       association: "Student of technical sciences; left without a degree"
+      coat: "images/institutions/graz-university-of-technology.svg"
     - institution: "Charles University"
       association: "Attended lectures in natural philosophy in 1880; no degree"
       coat: "images/institutions/charles-university.png"
@@ -4714,8 +4744,10 @@ doppler:
   academic_affiliations:
     - institution: "Vienna Polytechnic Institute"
       association: "Student, assistant in higher mathematics, and later professor of practical geometry"
+      coat: "images/institutions/vienna-polytechnic-institute.svg"
     - institution: "Prague Polytechnic Institute"
       association: "Associate professor and professor of elementary mathematics and practical geometry"
+      coat: "images/institutions/prague-polytechnic-institute.svg"
     - institution: "Mining and Forestry Academy, Schemnitz"
       association: "Professor of mathematics, physics, and mechanics"
     - institution: "University of Vienna"
@@ -4962,6 +4994,7 @@ arago:
       coat: "images/institutions/ecole-polytechnique.jpg"
     - institution: "Paris Observatory"
       association: "Secretary, astronomer, lecturer, and director of the Observatoire de Paris"
+      coat: "images/institutions/paris-observatory.png"
   publications:
     - id: "arago-work-00"
       year: 1819
@@ -4995,11 +5028,13 @@ lorenz_ludvig:
   academic_affiliations:
     - institution: "Polytechnic College, Copenhagen"
       association: "Student and candidate in applied chemistry (1852)"
+      coat: "images/institutions/polytechnic-college-copenhagen.svg"
     - institution: "University of Copenhagen"
       association: "Student of physics and mathematics"
       coat: "images/institutions/university-of-copenhagen.png"
     - institution: "Royal Danish Military Academy"
       association: "Teacher and professor of physics at the Military High School (1866–1887)"
+      coat: "images/institutions/royal-danish-military-academy.jpg"
   publications:
     - id: "lorenz_ludvig-work-00"
       year: 1867
@@ -5041,8 +5076,10 @@ abraham:
       coat: "images/institutions/university-of-gottingen.svg"
     - institution: "Politecnico di Milano"
       association: "Professor of rational mechanics at the Istituto Tecnico Superiore (1909–1914)"
+      coat: "images/institutions/politecnico-di-milano.ico"
     - institution: "Technische Hochschule Stuttgart"
       association: "Substitute professor of theoretical physics (1915–1921)"
+      coat: "images/institutions/technische-hochschule-stuttgart.svg"
   publications:
     - id: "abraham-work-00"
       year: 1902
@@ -5081,6 +5118,7 @@ sagnac:
       coat: "images/institutions/ecole-normale-superieure.png"
     - institution: "University of Lille"
       association: "Maître de conférences in physics (1900–1904)"
+      coat: "images/institutions/university-of-lille.svg"
     - institution: "University of Paris"
       association: "Laboratory assistant, doctorate in physical sciences (1900), and lecturer and professor at the Sorbonne"
       coat: "images/institutions/university-of-paris.png"
@@ -5199,6 +5237,7 @@ galvani:
       coat: "images/institutions/university-of-bologna.png"
     - institution: "Institute of Sciences of Bologna"
       association: "Professor of obstetrics and president of the Academy of Sciences"
+      coat: "images/institutions/institute-of-sciences-of-bologna.png"
   publications:
     - id: "galvani-work-00"
       year: 1791
@@ -5241,6 +5280,7 @@ roentgen:
       coat: "images/institutions/university-of-strasbourg.svg"
     - institution: "University of Giessen"
       association: "Professor of physics and director of the Physics Institute"
+      coat: "images/institutions/university-of-giessen.png"
     - institution: "University of Würzburg"
       association: "Assistant in physics, later professor of physics and rector"
       coat: "images/institutions/university-of-wurzburg.png"
@@ -5276,6 +5316,7 @@ rowland:
   academic_affiliations:
     - institution: "Rensselaer Polytechnic Institute"
       association: "Civil engineering student, instructor, and assistant professor of physics"
+      coat: "images/institutions/rensselaer-polytechnic-institute.png"
     - institution: "College of Wooster"
       association: "Instructor in natural science (then the University of Wooster)"
       coat: "images/institutions/college-of-wooster.png"
@@ -5403,6 +5444,7 @@ cauchy:
       coat: "images/institutions/college-de-france.png"
     - institution: "University of Turin"
       association: "Professor of mathematical physics (1831–1833)"
+      coat: "images/institutions/university-of-turin.png"
   publications:
     - id: "cauchy-work-00"
       year: 1821
@@ -5559,8 +5601,10 @@ ricci_curbastro:
       coat: "images/institutions/university-of-pisa.jpg"
     - institution: "Scuola Normale Superiore di Pisa"
       association: "Student"
+      coat: "images/institutions/scuola-normale-superiore-di-pisa.svg"
     - institution: "Technical University of Munich"
       association: "Visiting postgraduate student under Felix Klein"
+      coat: "images/institutions/technical-university-of-munich.png"
     - institution: "University of Padua"
       association: "Professor of mathematical physics and algebra"
       coat: "images/institutions/university-of-padua.jpg"
@@ -5670,6 +5714,7 @@ dalembert:
   academic_affiliations:
     - institution: "Collège des Quatre-Nations"
       association: "Student of philosophy, arts, and law (baccalauréat en arts)"
+      coat: "images/institutions/college-des-quatre-nations.png"
   publications:
     - id: "dalembert-work-00"
       year: 1743
