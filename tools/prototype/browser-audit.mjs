@@ -10,7 +10,11 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { assertStorySnapshot, storySnapshotExpression } from './context-audit.mjs';
 import { decodePngPixels } from '../png-pixels.mjs';
-const root = resolve(process.argv[2] || fileURLToPath(new URL('../../', import.meta.url)));
+const sourceRoot = fileURLToPath(new URL('../../', import.meta.url));
+const root = resolve(process.argv[2] || sourceRoot);
+// These test fixtures live in the checkout even when testing a runtime-only
+// package. Their scripts, styles, data and images still come from the package.
+const fixtures = new Set(['/tools/prototype/institution-emblems.html', '/tools/prototype/border-audit.js']);
 const yaml = createRequire(import.meta.url)(resolve(root, 'vendor/js-yaml.min.js'));
 const expectedStoryKeys = yaml.load(await readFile(join(root, 'data/significantevents.yaml'), 'utf8'))
   .map(event => `event:${event.id}`).concat('publication:halley-work-00', 'discovery:discovery-13');
@@ -25,11 +29,13 @@ if (!browser) throw new Error('Set PAPERTRAILS_BROWSER to a Chromium executable'
 const server = createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-    const target = resolve(root, `.${pathname.endsWith('/') ? `${pathname}index.html` : pathname}`);
-    const rel = relative(root, target);
+    const base = fixtures.has(pathname) ? sourceRoot : root;
+    const target = resolve(base, `.${pathname.endsWith('/') ? `${pathname}index.html` : pathname}`);
+    const rel = relative(base, target);
     if (rel.startsWith('..') || rel.includes(':')) { response.writeHead(403).end(); return; }
-    const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.yaml': 'text/yaml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' }[extname(target)] || 'application/octet-stream';
-    response.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-store' }); response.end(await readFile(target));
+    const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.yaml': 'text/yaml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml' }[extname(target)] || 'application/octet-stream';
+    const contents = await readFile(target);
+    response.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-store' }); response.end(contents);
   } catch { response.writeHead(404).end(); }
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
@@ -149,6 +155,37 @@ try {
   // A decoded image can still be blank, e.g. white ink on white or an SVG
   // sprite without a selected symbol. Sample inside the badge's border.
   console.log('Audit: academic seals');
+  const scientists = yaml.load(await readFile(join(root, 'data/scientists.yaml'), 'utf8'));
+  const expectedCoats = new Set(Object.values(scientists).flatMap(person =>
+    (person.academic_affiliations ?? []).filter(a => a.coat).map(a => a.coat.split('/').pop())));
+  await navigate('/tools/prototype/institution-emblems.html', 'document.querySelector(".detail-academic-list li")');
+  await evaluate('Promise.all([...document.images].map(image => image.decode()))');
+  for (const theme of ['light', 'dark']) {
+    if (theme === 'dark') await evaluate("document.querySelector('#dark').click()");
+    const badges = await evaluate(`[...document.querySelectorAll('.detail-academic-coat-image')].map(badge => {
+      const { x, y, width, height } = badge.getBoundingClientRect();
+      return { name: badge.dataset.coat, x: Math.round(x), y: Math.round(y), width, height };
+    })`);
+    assert.deepEqual(new Set(badges.map(b => b.name)), expectedCoats);
+    assert.equal(badges.length, expectedCoats.size);
+    const clip = { x: 0, y: 0, width: 1440, height: await evaluate('document.documentElement.scrollHeight'), scale: 1 };
+    const capture = await send('Page.captureScreenshot', { format: 'png', clip, captureBeyondViewport: true });
+    const png = Buffer.from(capture.data, 'base64');
+    await writeFile(join(output, `emblems-${theme}.png`), png);
+    const { pixels, channels, width } = decodePngPixels(png);
+    for (const badge of badges) {
+      const levels = [];
+      for (let y = badge.y + 3; y < badge.y + badge.height - 3; y++) {
+        for (let x = badge.x + 3; x < badge.x + badge.width - 3; x++) {
+          const p = (y * width + x) * channels;
+          levels.push(0.3 * pixels[p] + 0.6 * pixels[p + 1] + 0.1 * pixels[p + 2]);
+        }
+      }
+      // Ignore isolated pixels so a speck of ink on an empty tile fails.
+      levels.sort((a, b) => a - b);
+      assert.ok(levels.at(-31) - levels[30] > 65, `${theme}: visible detail in ${badge.name}`);
+    }
+  }
   for (const [id, institution] of [['volta', 'Pavia'], ['fatio', 'Geneva'], ['chadwick', 'Liverpool'], ['rutherford', 'Canterbury']]) {
     await navigate(`/?seal-audit=${id}#item=scientist:${id}`);
     const badge = `[...document.querySelectorAll('.detail-academic-list li')].find(li =>

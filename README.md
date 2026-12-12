@@ -36,6 +36,8 @@ python -m http.server 8000
 
 Then open <http://localhost:8000>.
 
+Open [Institution emblems](http://localhost:8000/tools/prototype/institution-emblems.html) to review every distinct academic badge used in scientist profiles. Search by institution, switch themes, or enlarge the badges to check framing. The browser audit also saves full-page `emblems-light.png` and `emblems-dark.png` screenshots.
+
 The application code, data, and YAML parser are stored in this repository, so an internet connection is not required to load the timeline. External source and map links require connectivity when opened.
 
 ## Using the timeline
