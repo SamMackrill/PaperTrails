@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Trails · Edge pull through time</title>
+<style>
+:root {--ink:#2a241c; --paper:#fbf8f2; --rule:#d6cbb7; --teal:#305e57; --quiet:#675d4e; --radius:10px}
+* {box-sizing:border-box}
+body {margin:0; font:14px/1.45 system-ui,sans-serif; background:var(--paper); color:var(--ink)}
+main {max-width:1240px; margin:28px auto; padding:0 24px}
+header,.heading,.controls,.settings,button,label,.transport,.ruler {display:flex; align-items:center; gap:10px}
+header,.heading,.controls {justify-content:space-between}
+header {border-top:2px solid var(--teal); padding:14px 0 20px; align-items:baseline}
+h1 {margin:0; font:normal clamp(27px,4vw,40px)/1.15 Georgia,serif; letter-spacing:-.035em}
+small,#period,.date, #zones {font:600 11px/1.2 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.08em}
+small {color:var(--teal)}
+button,select {font:inherit; font-weight:550; color:inherit; cursor:pointer; border:1px solid var(--rule); background:transparent; border-radius:6px; height:38px; justify-content:center; padding:0 11px}
+button:hover,select:hover {background:#85745113}
+button:disabled {opacity:.4; cursor:default}
+:focus-visible {outline:3px solid #bb602e; outline-offset:3px}
+#play {background:var(--teal);border-color:var(--teal);color:#fff;min-width:88px}
+#play:hover {background:#244b46}
+button svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#play svg {fill:currentColor}
+.stage {border-radius:var(--radius);overflow:hidden;background:radial-gradient(ellipse at 52% 47%,#564d3e,#322e28 90%);color:#fff6dd;position:relative}
+.heading {padding:14px 16px 0;font-size:12px;color:#ebe0cd}
+#period {color:#ead1a5}
+#material {position:relative;margin-top:16px}
+canvas {display:block;width:100%;aspect-ratio:4.25;filter:drop-shadow(2px 6px 5px #100b05a8);touch-action:pan-y;cursor:grab}
+canvas:active {cursor:grabbing}
+canvas:focus-visible {outline-offset:-3px}
+.date {position:absolute;top:-13px;left:50%;transform:translateX(-50%);font-size:13px;color:#ffedc9;pointer-events:none;text-shadow:0 1px 4px #000}
+.date::after {content:"";display:block;margin:4px auto 0;width:0;border:5px solid transparent;border-top-color:#ffdf9e}
+#zones {position:relative;height:32px;color:#d9cfb9;overflow:hidden}
+#zones span {position:absolute;top:0;line-height:18px;text-align:center;overflow:hidden;border-left:1px solid #c9b58880;white-space:nowrap}
+#zones span.active {color:#ffe1a6}
+#status {position:absolute;inset:35% 0 auto;padding:14px;text-align:center;background:#322e28}
+[hidden]{display:none!important}
+.ruler {margin:14px 0 16px;gap:14px}
+.ruler button {padding:0 8px}
+#scale {flex:1; min-width:0;position:relative;padding-bottom:15px}
+#years {width:100%;display:block}
+#ticks {position:absolute;left:8px;right:8px;bottom:0;height:16px;pointer-events:none}
+#ticks span {position:absolute;font:12px/16px ui-monospace,monospace;color:var(--quiet);transform:translateX(-50%)}
+#ticks span:first-child {transform:translateX(-20%)}
+#ticks span:last-child {transform:translateX(-80%)}
+input {margin:0;cursor:pointer;accent-color:var(--teal)}
+input[type=range] {flex:1;min-width:0;height:32px}
+input[type=checkbox] {width:16px;height:16px}
+.transport,.controls,.settings {flex-wrap:wrap;gap:8px}
+.transport label {padding:6px 4px;gap:6px}
+.settings {margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;gap:24px;font-size:13px}
+.settings label {flex:1;white-space:nowrap}
+.settings input {width:60px}
+.settings output {font-variant-numeric:tabular-nums;min-width:3em}
+.settings button {height:32px}
+.inline {background:transparent;color:var(--foreground);--quiet:var(--muted-foreground);--rule:var(--border)}
+.inline main {margin:0 auto;padding:0}
+.inline header {display:none}
+@media(max-width:600px){
+  main {padding:0 10px;margin:12px auto}
+  header {display:block}
+  .heading {font-size:11px;padding:10px 10px 0}
+  .heading span:nth-child(2) {font-size:10px}
+  .controls, .transport {font-size:13px; gap:6px}
+  .settings {gap:4px 12px}
+  .settings label {flex:1 1 240px}
+  .ruler {gap:6px}
+  #ticks span:nth-child(2n) {display:none}
+  #zones {font-size:10px;height:26px}
+  #zone {width:100%}
+  .date {font-size:12px}
+  canvas {aspect-ratio:2.65}
+}
+</style>
+<body>
+<main>
+<header><h1>Edge pull through time</h1><small>Paper Trails &nbsp; / &nbsp; Motion study</small></header>
+<div class="stage">
+  <div class="heading"><span id="period">Edge pull</span><span>Drag or scroll</span></div>
+  <div id="material">
+    <canvas id="cloth" tabindex="0" aria-label="Tapestry timeline. Drag, scroll or use arrow keys to travel in time."></canvas>
+    <span class="date" id="date"></span>
+  </div>
+  <div id="zones" aria-hidden="true"></div>
+  <div role="status" id="status">Preparing linen…</div>
+</div>
+<div class="ruler">
+  <button id="earlier" title="Earlier zone" aria-label="Earlier zone"><svg viewBox="0 0 20 20"><path d="M13 3L6 10L13 17"/></svg></button>
+  <div id="scale"><input type="range" id="years" aria-label="Year in focus" min="1400" value="1830"><div id="ticks"></div></div>
+  <button id="later" title="Later zone" aria-label="Later zone"><svg viewBox="0 0 20 20"><path d="M7 3L14 10L7 17"/></svg></button>
+</div>
+<div class="controls">
+  <div class="transport">
+    <button id="play"><svg viewBox="0 0 20 20"><path d="M5 3L16 10L5 17Z"/></svg><span>Play</span></button>
+    <button id="reverse" aria-label="Play backwards" title="Play backwards"><svg viewBox="0 0 20 20"><path d="M18 10H2M8 4L2 10L8 16"/></svg></button>
+    <select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+    <label><input id="loop" type="checkbox" checked>Loop</label>
+  </div>
+  <select id="zone" aria-label="Jump to time zone"></select>
+</div>
+<div class="settings">
+  <label>Cloth weight <input type="range" id="weight" min="0" max="100" value="70"><output for="weight" id="mass">70%</output></label>
+  <label>Open span <input type="range" id="span" min="15" max="120" value="55"><output for="span" id="spread">55%</output></label>
+  <button id="reset">Reset</button>
+</div>
+</main>
+<script type="module" src="./timeline.js"></script>
+</body>
+</html>

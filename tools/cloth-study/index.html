@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Trails · Unfolding the tapestry</title>
+<style>
+:root {color-scheme: light; --ink:#2a241c; --paper:#fbf8f2; --rule:#d6cbb7; --teal:#305e57; --quiet:#675d4e; --thread:#a74b30; --radius:10px}
+* {box-sizing:border-box}
+body {margin:0; font: 14px/1.45 system-ui,sans-serif; background:var(--paper); color:var(--ink)}
+main {max-width:1120px; margin:30px auto; padding:0 24px}
+header, .rail, .transport, .adjust, label, button, .notes {display:flex; align-items:center; gap:10px}
+header,.notes {justify-content:space-between}
+header {border-top:2px solid var(--teal); padding:14px 0 20px; align-items:baseline}
+h1 {margin:0; font:normal clamp(27px,4vw,40px)/1.15 Georgia,serif; letter-spacing:-.035em}
+small,.number {font:600 11px/1.2 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.10em}
+small {color:var(--teal)}
+button,select {font:inherit; font-weight:550; color:inherit; cursor:pointer; border:1px solid var(--rule); background:transparent; border-radius:6px; height:38px; justify-content:center; padding:0 12px}
+button:hover,select:hover {background:#85745113}
+:focus-visible {outline:3px solid #bb602e; outline-offset:3px}
+button[aria-pressed=true],#play {background:var(--teal); border-color:var(--teal); color:#fff}
+#play:hover,button[aria-pressed=true]:hover {background:#244b46}
+button svg {width:22px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+nav {display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px}
+nav button {padding:0 4px; height:44px; gap:8px}
+.stage {border-radius:var(--radius); overflow:hidden; background:radial-gradient(ellipse at 52% 47%,#564d3e,#322e28 90%); color:#fff6dd; position:relative; isolation:isolate}
+.stage::before {content:"";position:absolute; inset:0;z-index:-1; background-image:url("data:image/svg+xml,%3Csvg width='170' height='170' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.73' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23a)' opacity='.11' d='M0 0h170v170H0z'/%3E%3C/svg%3E")}
+canvas {display:block; width:100%; aspect-ratio:1034/346; filter:drop-shadow(2px 6px 5px #100b05a8); touch-action:pan-y; cursor:ew-resize}
+[hidden] {display:none!important}
+.stage .caption {display:flex; align-items:center; justify-content:space-between; padding:14px 18px 0; font-size:12px; color:#ebe0cd; gap:8px}
+.caption .number {color:#ead1a5}
+#status {position:absolute; inset:30% 0 auto; padding:20px; text-align:center}
+#reference {border-top:1px dashed #b6a89060}
+#current-label {padding:12px 18px 0; color:#ead1a5}
+.rail {padding:14px 0 8px;gap:14px}
+.rail .number {font-size:12px;letter-spacing:.01em; min-width:42px; text-align:right; color:var(--teal)}
+input {margin:0; cursor:pointer; accent-color:var(--teal)}
+input[type=range] {display:block; flex:1; min-width:0; height:34px}
+input[type=checkbox] {width:16px;height:16px}
+.transport {flex-wrap:wrap;gap:7px}
+.transport button {padding:0 9px}
+.transport label {padding:6px 4px;gap:6px}
+#play {min-width:92px}
+#play svg {fill:currentColor; width:16px}
+#compareLabel {margin-left:auto}
+.notes {font-size:14px; color:var(--quiet); gap:22px; margin:14px 0 4px; border-top:1px solid var(--rule); padding-top:12px}
+#description {margin:0; flex:1; min-height:3em}
+#profile {width:150px; color:var(--thread); text-align:center}
+#profile svg {width:100%; display:block}
+#profile small {color:var(--quiet);font-size:10px}
+.adjust {gap:18px; font-size:13px}
+.adjust label {flex:1}
+.adjust input {width:70px}
+.adjust output {font-variant-numeric:tabular-nums; min-width:3em}
+.adjust button {height:32px}
+body.inline {background:transparent; color:var(--foreground); --quiet:var(--muted-foreground); --teal:light-dark(#305e57,#37675e); --rule:var(--border); --thread:light-dark(#a74b30,#e8b790); color-scheme:inherit}
+.inline main {padding:0; margin:0 auto}
+.inline header {display:none}
+.inline .rail .number {color:inherit}
+@media(min-width:960px) {
+  .stage:has(#mesh:not([hidden])):has(#reference:not([hidden])) {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end;
+  }
+  #mesh:not([hidden]) + #reference {grid-area:1/2/3/3; border-top:0; border-left:1px dashed #b6a89060}
+}
+@media(max-width:600px) {
+  main {padding:0 12px;margin:12px auto}
+  header {display:block}
+  nav {gap:4px}
+  nav button {height:55px; flex-direction:column;gap:2px;font-size:12px;line-height:1.1}
+  .transport {font-size:13px}
+  .stage .caption {padding:12px 10px 4px;font-size:11px}
+  #compareLabel {margin-left:0}
+  .transport button {padding:0 6px}
+  #play {min-width:75px}
+  .notes {gap:10px;font-size:13px}
+  #profile {width:96px}
+  .adjust {gap:5px;flex-wrap:wrap}
+  .adjust label {flex:1 1 210px}
+  .rail {gap:8px;font-size:12px}
+}
+</style>
+<body>
+<main>
+  <header><h1>Unfolding the tapestry</h1><small>Paper Trails &nbsp; / &nbsp; Motion study</small></header>
+  <nav aria-label="Fold treatment">
+    <button data-mode="current" aria-pressed="false"><svg viewBox="0 0 24 20"><path d="M2 14H9V7H15V14H22"/></svg>Original</button>
+    <button data-mode="box" aria-pressed="false"><svg viewBox="0 0 24 20"><path d="M1 15H7Q11 15 6 11T6 6H18Q23 6 18 11T17 15H23"/></svg>Box pleats</button>
+    <button data-mode="soft" aria-pressed="true"><svg viewBox="0 0 24 20"><path d="M1 13Q5 1 9 11T17 11Q20 3 23 10"/></svg>Soft folds</button>
+    <button data-mode="wave" aria-pressed="false"><svg viewBox="0 0 24 20"><path d="M1 13C6 13 7 4 10 4S14 19 17 13S20 9 23 10"/></svg>Edge pull</button>
+  </nav>
+  <div class="stage">
+    <div class="caption"><span class="number" id="active">Soft folds</span><span>1400–1500 &nbsp; · &nbsp; Drag to unfold</span></div>
+    <canvas id="mesh" aria-label="Opening panel of the tapestry, folded in three dimensions"></canvas>
+    <div id="reference" hidden>
+      <div id="current-label" class="number">Original</div>
+      <canvas id="flat" aria-label="Original sliding pleats on the same panel"></canvas>
+    </div>
+    <div role="status" id="status">Preparing linen…</div>
+  </div>
+  <div class="rail"><span>Folded</span><input type="range" id="pull" aria-label="Unfold tapestry" min="0" max="1000" value="515"><span>Flat</span><output for="pull" class="number" id="position">52%</output></div>
+  <div class="transport">
+    <button id="play"><svg viewBox="0 0 20 20"><path d="M5 3L16 10L5 17Z"/></svg><span>Play</span></button>
+    <button id="reverse" title="Reverse direction" aria-label="Reverse direction"><svg viewBox="0 0 24 20"><path d="M20 10H4M10 4L4 10L10 16"/></svg></button>
+    <button id="replay" title="Replay from folded" aria-label="Replay from folded"><svg viewBox="0 0 24 20"><path d="M4 3V9H10M4 9A8 8 0 1 1 6 16"/></svg></button>
+    <select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    <label><input id="loop" type="checkbox" checked>Loop</label>
+    <label id="compareLabel"><input id="compare" type="checkbox">Compare with original</label>
+  </div>
+  <div class="notes">
+    <div id="profile">
+      <svg viewBox="0 0 160 48" role="img" aria-label="Fold cross section seen from above"><path d="M1 5H159" stroke="currentColor" opacity=".3" stroke-dasharray="3 3"/><path id="yarn" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <small>Top view</small>
+    </div>
+    <p id="description" aria-live="polite"></p>
+  </div>
+  <div class="adjust">
+    <label>Cloth weight <input type="range" id="weight" min="0" max="100" value="65"><output for="weight" id="mass">65%</output></label>
+    <button id="reset">Reset</button>
+  </div>
+</main>
+<script type="module" src="./study.js"></script>
+</body>
+</html>
