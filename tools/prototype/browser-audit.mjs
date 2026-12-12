@@ -297,8 +297,43 @@ try {
     await until('document.querySelector(".tapestry-story")?.dataset.artReady === "true"');
     assert.equal(await evaluate('document.querySelector(".tapestry-story").dataset.cloth'), 'canvas');
     assert.ok((await evaluate(storySnapshotExpression)).visibleKeys.length > 0);
+    // The first nineteenth-century ribbon has unequal gaps in its two red
+    // rails. Check actual painted pixels at this join on fully opened cloth.
+    await navigate('/?border-join=1#context=tapestry&scale=linear&from=1787&to=1806');
+    await until('document.querySelector(".tapestry-story")?.dataset.artReady === "true"');
+    await screenshot('tapestry-border-join.png');
+    const gaps = await evaluate(`(async () => {
+      const { layoutScientificBorder, scientificBorderFrame } = await import('/src/scientificBorders.js');
+      const { layoutStory } = await import('/src/storyLayout.js');
+      const canvas = document.querySelector('.tapestry-story-canvas');
+      const { cameraX, foldOpen } = canvas.parentElement.dataset;
+      if (Number(foldOpen) !== 1) throw Error('Expected flat cloth');
+      const { artHeight, borderHeight } = scientificBorderFrame(canvas.height);
+      const ribbons = layoutScientificBorder(layoutStory([], canvas.width, artHeight));
+      const seam = ribbons.find(r => r.id === 'nineteenth-0').sourceX - Number(cameraX);
+      const pixels = canvas.getContext('2d').getImageData(Math.floor(seam) - 40, 0, 80, Math.ceil(borderHeight));
+      const gaps = [];
+      for (let x = 0; x < pixels.width; x++) {
+        for (const y of [0, pixels.height - 6]) {
+          const start = (y * pixels.width + x) * 4;
+          const red = Array.from({length: 6}, (_, dy) => {
+            const i = start + dy * pixels.width * 4;
+            return pixels.data[i] - pixels.data[i + 1];
+          });
+          if (Math.max(...red) < 22) gaps.push({ x, y });
+        }
+      }
+      return gaps;
+    })()`);
+    assert.deepEqual(gaps, [], 'continuous upper and lower red threads at the border join');
   } finally {
     await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: noGL.identifier });
+  }
+  for (const [height, format] of [[126, 'png'], [255, 'webp']]) {
+    const borders = await evaluate(`import('/tools/prototype/border-audit.js').then(m => m.auditBorderJoins(${height}, '${format}'))`);
+    await writeFile(join(output, `tapestry-border-joins-${height}.png`), Buffer.from(borders.sheet, 'base64'));
+    assert.equal(borders.joins, 94);
+    assert.deepEqual(borders.gaps, [], `continuous stitching at all scientific border joins (${height}px, ${format})`);
   }
   await navigate('/');
   assert.ok(await evaluate('document.querySelectorAll(".publication").length > 100'));

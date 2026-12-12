@@ -6,7 +6,8 @@ import { rows as meshRows } from './edgePull.js?v=edge-pull-1';
 import { layoutScientificBorder, exposedScientificBorder, scientificBorderFrame, scientificBorderY } from './scientificBorders.js?v=pass2-tapestry-refresh-v1';
 import { paintLinen, paintFragmentLinen } from './linenBacking.js?v=pass2-cloth-dynamics-v1';
 import { analyzeClothFolds, clothSelvageRelief } from './clothDynamics.js?v=pass2-cloth-dynamics-v1';
-import { BOUNDARY_DIVIDER_ATLAS, boundarySpecs, fragmentEdgeFeathers, exposedFlatBoundaries, drawFeatheredPanelSlice, drawBoundaryDivider, drawBorderJoinAlignment, drawAlignedBorderSlice } from './tapestryBoundaries.js?v=pass2-boundaries-v4';
+import { BOUNDARY_DIVIDER_ATLAS, boundarySpecs, fragmentEdgeFeathers, drawFeatheredPanelSlice, drawBoundaryDivider,
+  drawBorderThreads, drawAlignedBorderSlice } from './tapestryBoundaries.js?v=woven-borders-2';
 import { contextDate } from './contextModel.js?v=pass2-chapters-v2';
 import { recordKey } from './itemIdentity.js';
 import { xToYear } from './timeScale.js?v=3';
@@ -207,13 +208,8 @@ function paintMaterial(model, ink, fragments, camera, viewport, pixelRatio, glyp
       const y = scientificBorderY(border, model);
       drawAlignedBorderSlice(ink, drawing, border, y);
     }
-  }
-  const flatJoins = exposedFlatBoundaries(fragments, boundaries);
-  // Smoothly align subtle border framing threads across flat inter-panel joins
-  // before placing the embroidered Bayeux dividers and ground-braid bridges.
-  for (const { x } of flatJoins) {
-    if (x + 60 < camera || x - 60 > camera + viewport) continue;
-    drawBorderJoinAlignment(ink, x, model.borderHeight, model.bottomBorderHeight, model.artHeight);
+    drawBorderThreads(ink, fragment, 0, model.borderHeight);
+    drawBorderThreads(ink, fragment, artTop + model.artHeight, model.bottomBorderHeight);
   }
   if (dividerAtlas) {
     for (const fragment of fragments) {
