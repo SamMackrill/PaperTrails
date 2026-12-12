@@ -1790,11 +1790,27 @@ a.detail-conference-photo-credit:focus-visible {
 }
 
 .detail-academic-coat-image {
+  /* Theme-aware SVGs need their light variant on this white backing. */
+  color-scheme: only light;
   padding: 2px;
   border: 1px solid color-mix(in srgb, var(--border-strong) 72%, transparent);
   border-radius: 5px;
   background: #fff;
   object-fit: contain;
+}
+
+/* These two marks use white ink on transparent backgrounds. */
+.detail-academic-coat-image[src$="/university-of-pavia.png"],
+.detail-academic-coat-image[src$="/university-of-geneva.svg"] {
+  background-color: #741c34;
+  padding: 1px;
+}
+
+/* Geneva's seal sits to the left of the full wordmark. */
+.detail-academic-coat-image[src$="/university-of-geneva.svg"] {
+  padding-block: 2px;
+  object-fit: cover;
+  object-position: left;
 }
 
 .detail-academic-coat-placeholder {
