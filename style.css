@@ -1782,8 +1782,8 @@ a.detail-conference-photo-credit:focus-visible {
 }
 
 .detail-academic-coat {
-  width: 30px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   box-sizing: border-box;
   filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--text-primary) 18%, transparent));
@@ -1796,21 +1796,73 @@ a.detail-conference-photo-credit:focus-visible {
   border: 1px solid color-mix(in srgb, var(--border-strong) 72%, transparent);
   border-radius: 5px;
   background: #fff;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+}
+
+.detail-academic-coat-image svg {
+  height: 100%;
+  width: auto;
+}
+
+.detail-academic-coat-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 
-/* These two marks use white ink on transparent backgrounds. */
-.detail-academic-coat-image[src$="/university-of-pavia.png"],
-.detail-academic-coat-image[src$="/university-of-geneva.svg"] {
-  background-color: #741c34;
-  padding: 1px;
+/* Keep institution names aligned when one row needs a wider wordmark. */
+.detail-academic-wordmark {
+  width: 64px;
 }
 
-/* Geneva's seal sits to the left of the full wordmark. */
-.detail-academic-coat-image[src$="/university-of-geneva.svg"] {
-  padding-block: 2px;
-  object-fit: cover;
-  object-position: left;
+.detail-academic-affiliations:has(.detail-academic-wordmark) .detail-academic-coat:not(.detail-academic-wordmark) {
+  margin-inline: 10px;
+}
+
+.detail-academic-crop {
+  position: relative;
+  overflow: hidden;
+}
+
+.detail-academic-crop img {
+  position: absolute;
+  height: auto;
+  max-width: none;
+}
+
+/* White ink needs a contrasting ground in both themes. */
+.detail-academic-coat-image[data-coat="university-of-pavia.png"],
+.detail-academic-coat-image[data-coat="university-of-geneva.svg"] {
+  background-color: #741c34;
+}
+
+.detail-academic-coat-image[data-coat="university-of-gottingen.svg"] {
+  background-color: #153954;
+}
+
+/* Deepen fine strokes while preserving the white paper in the Berlin seal. */
+.detail-academic-coat-image[data-coat="humboldt-university-of-berlin.png"] img,
+.detail-academic-coat-image[data-coat="university-of-padua.jpg"] img {
+  filter: invert(1) brightness(1.9) invert(1);
+}
+
+.detail-academic-coat-image[data-coat="ecole-des-ponts-paristech.png"] img {
+  filter: brightness(0.68);
+}
+
+.detail-academic-coat-image[data-coat="university-of-budapest.png"] img,
+.detail-academic-coat-image[data-coat="moscow-state-university.jpg"] img {
+  filter: brightness(1.45);
+}
+
+.detail-academic-coat-image[data-coat="university-of-texas-at-austin.png"] img,
+.detail-academic-coat-image[data-coat="university-of-bonn.png"] img,
+.detail-academic-coat-image[data-coat="university-of-bologna.png"] img {
+  filter: brightness(0.72) drop-shadow(0 0 currentColor);
+  color: #0006;
 }
 
 .detail-academic-coat-placeholder {

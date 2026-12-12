@@ -1,3 +1,4 @@
+import { createAcademicCoat } from './academicCoat.js?v=1';
 import { getItemKey, resolveItem, conferences, discoveries, scientistRelations, scientists, significantEvents, trails } from './dataLoader.js?v=pass2-tapestry-refresh-v1';
 import { contextDate } from './contextModel.js?v=pass2-chapters-v2';
 import { createPortrait, getPortraitSource } from './portraits.js?v=3';
@@ -483,47 +484,6 @@ export function hasUnlinkedDiscoverers(discovererText, linkedNames) {
     .replace(/\b(and|with)\b/gi, ' ')
     .split(/[\s,;&·()]+/)
     .some((word) => word.replace(/[^\p{L}]/gu, '').length > 1);
-}
-
-function createAcademicPlaceholderCoat() {
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('class', 'detail-academic-coat detail-academic-coat-placeholder');
-  svg.setAttribute('viewBox', '0 0 32 34');
-  svg.setAttribute('aria-hidden', 'true');
-
-  const building = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  building.setAttribute('class', 'detail-academic-placeholder-icon');
-  building.setAttribute('d', 'M4 12 16 5l12 7M6 14h20M8 15v11m5-11v11m6-11v11m5-11v11M5 28h22');
-  svg.appendChild(building);
-  return svg;
-}
-
-function createAcademicCoat(affiliation) {
-  if (!affiliation.coat) return createAcademicPlaceholderCoat();
-
-  // Canterbury supplies an SVG sprite with no default visible artwork.
-  if (affiliation.coat.endsWith('/university-of-canterbury.svg')) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'detail-academic-coat detail-academic-coat-image');
-    svg.setAttribute('viewBox', '0 0 130 118');
-    svg.setAttribute('aria-hidden', 'true');
-    const use = document.createElementNS(svg.namespaceURI, 'use');
-    use.setAttribute('href', affiliation.coat + '#lg-logo');
-    use.addEventListener('error', () => svg.replaceWith(createAcademicPlaceholderCoat()), { once: true });
-    svg.appendChild(use);
-    return svg;
-  }
-
-  const coat = document.createElement('img');
-  coat.className = 'detail-academic-coat detail-academic-coat-image';
-  coat.src = affiliation.coat;
-  coat.alt = '';
-  coat.setAttribute('aria-hidden', 'true');
-  coat.decoding = 'async';
-  coat.addEventListener('error', () => {
-    coat.replaceWith(createAcademicPlaceholderCoat());
-  }, { once: true });
-  return coat;
 }
 
 function createAcademicAffiliations(scientist) {
