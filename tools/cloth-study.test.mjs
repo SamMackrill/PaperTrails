@@ -2,11 +2,33 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { layoutStory } from '../src/storyLayout.js';
 import { advance, exposure, section, springState } from './cloth-study/surface.js';
-import { makeZones, materialAt, materialWidth, panelAt, panels, project, tension,
+import { makeZones, materialAt, materialWidth, panelAt, panels, playbackLoop, project, tension,
   travelRow, visibleFolds, yearAt } from './cloth-study/travel.js';
 
 const panel = layoutStory([], 960, 201).panels[0];
 const near = (a, b, tol = 1e-7) => assert.ok(Math.abs(a - b) < tol, `${a} != ${b}`);
+
+test('timeline playback counts paint time, coalesces requests and excludes idle time', () => {
+  const frames = [], elapsed = [];
+  let now = 0;
+  const request = playbackLoop(dt => {
+    elapsed.push(dt);
+    now += 12; // Paint and refresh controls before scheduling the next frame.
+    if (elapsed.length === 1) request(); // Playback reversing at an endpoint.
+    return elapsed.length < 3;
+  }, { performance: { now: () => now }, requestAnimationFrame: tick => frames.push(tick) });
+  request();
+  request();
+  for (now of [16, 32, 48]) {
+    assert.equal(frames.length, 1);
+    frames.shift()(now);
+  }
+  assert.equal(frames.length, 0);
+  now = 2000;
+  request();
+  frames.shift()(2008);
+  assert.deepEqual(elapsed, [.016, .016, .016, .008]);
+});
 
 test('timeline scrubbing uses the story camera anchors in both directions', () => {
   panels.forEach((p, i) => {

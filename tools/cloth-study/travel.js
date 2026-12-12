@@ -3,6 +3,23 @@ import { makeZones as layoutZones, tension, project, travelRow, visibleFolds } f
 export { tension, project, travelRow, visibleFolds };
 export function makeZones() { return layoutZones(panels); }
 
+// Start from the input time only when idle. While active, count the entire
+// interval between animation frames, including painting and control updates.
+export function playbackLoop(update, clock = globalThis) {
+  let last;
+  function tick(now) {
+    const dt = Math.max(0, Math.min(.065, (now - last) / 1000));
+    last = now;
+    if (update(dt)) clock.requestAnimationFrame(tick);
+    else last = undefined;
+  }
+  return function request() {
+    if (last !== undefined) return;
+    last = clock.performance.now();
+    clock.requestAnimationFrame(tick);
+  };
+}
+
 export const { panels, materialWidth } = layoutStory([], 960, 201);
 const flat = { cells: panels.map(p => ({ ...p, left: p.sourceX, width: p.sourceWidth })) };
 export const materialAt = year => storyYearX(year, flat);
