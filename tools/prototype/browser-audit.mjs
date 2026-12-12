@@ -10,7 +10,11 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { assertStorySnapshot, storySnapshotExpression } from './context-audit.mjs';
 import { decodePngPixels } from '../png-pixels.mjs';
-const root = resolve(process.argv[2] || fileURLToPath(new URL('../../', import.meta.url)));
+const sourceRoot = fileURLToPath(new URL('../../', import.meta.url));
+const root = resolve(process.argv[2] || sourceRoot);
+// These test fixtures live in the checkout even when testing a runtime-only
+// package. Their scripts, styles, data and images still come from the package.
+const fixtures = new Set(['/tools/prototype/institution-emblems.html', '/tools/prototype/border-audit.js']);
 const yaml = createRequire(import.meta.url)(resolve(root, 'vendor/js-yaml.min.js'));
 const expectedStoryKeys = yaml.load(await readFile(join(root, 'data/significantevents.yaml'), 'utf8'))
   .map(event => `event:${event.id}`).concat('publication:halley-work-00', 'discovery:discovery-13');
@@ -25,11 +29,13 @@ if (!browser) throw new Error('Set PAPERTRAILS_BROWSER to a Chromium executable'
 const server = createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-    const target = resolve(root, `.${pathname.endsWith('/') ? `${pathname}index.html` : pathname}`);
-    const rel = relative(root, target);
+    const base = fixtures.has(pathname) ? sourceRoot : root;
+    const target = resolve(base, `.${pathname.endsWith('/') ? `${pathname}index.html` : pathname}`);
+    const rel = relative(base, target);
     if (rel.startsWith('..') || rel.includes(':')) { response.writeHead(403).end(); return; }
     const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.yaml': 'text/yaml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.svg': 'image/svg+xml' }[extname(target)] || 'application/octet-stream';
-    response.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-store' }); response.end(await readFile(target));
+    const contents = await readFile(target);
+    response.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-store' }); response.end(contents);
   } catch { response.writeHead(404).end(); }
 });
 await new Promise(r => server.listen(0, '127.0.0.1', r));
