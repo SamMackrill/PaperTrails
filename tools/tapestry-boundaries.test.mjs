@@ -7,6 +7,7 @@ import {
   BOUNDARY_DIVIDER_ATLAS,
   DIVIDER_CROPS,
   detectBorderRailTrim,
+  drawBorderThreads,
   nativeAlignedBorderRect,
   boundarySpecs,
   fragmentEdgeFeathers,
@@ -111,7 +112,7 @@ test('fragmentEdgeFeathers and exposedFlatBoundaries activate only at exposed pa
   assert.ok(edges.rightFeather > 0);
 });
 
-test('nativeAlignedBorderRect preserves exact 1:1 source proportions and outer-edge alignment', () => {
+test('nativeAlignedBorderRect preserves exact source proportions and centres the motif between threads', () => {
   const layout = layoutStory(events, 1280, 160);
   const borders = layoutScientificBorder(layout);
   assert.equal(borders.length, 96);
@@ -128,11 +129,33 @@ test('nativeAlignedBorderRect preserves exact 1:1 source proportions and outer-e
     const srcAspect = rect.srcW / rect.srcH;
     const destAspect = rect.destW / rect.destH;
     assert.ok(Math.abs(destAspect - srcAspect) < 1e-9, `aspect distortion on ${border.id}: ${destAspect} vs ${srcAspect}`);
-    // Align flush to the outer tapestry edge per docs/scientific-tapestry-borders.md.
-    if (border.side === 'top') {
-      assert.equal(rect.destY, baseY);
-    } else {
-      assert.ok(Math.abs((rect.destY + rect.destH) - (baseY + border.height)) < 1e-9);
+    assert.ok(Math.abs(rect.destY + rect.destH / 2 - (baseY + border.height / 2)) < 1e-9);
+  }
+});
+
+test('both framing threads stay fixed to the cloth when folds cut through them', () => {
+  const draw = (sourceX, left, width) => {
+    const lines = [];
+    const ink = {
+      save() {}, restore() {}, beginPath() {}, stroke() {}, setLineDash() {},
+      moveTo(x, y) { lines.push([[x, y]]); },
+      lineTo(x, y) { lines.at(-1).push([x, y]); }
+    };
+    drawBorderThreads(ink, { sourceX, left, width }, 180, 32);
+    return lines;
+  };
+  const full = draw(500, 0, 150);
+  const partial = draw(536.7, 24, 82);
+  assert.equal(partial.length, 2);
+  for (const [i, line] of partial.entries()) {
+    assert.equal(line[0][0], 24);
+    assert.equal(line.at(-1)[0], 106);
+    for (const [x, y] of line) {
+      const u = 36.7 + x - 24;
+      const j = full[i].findIndex(([at]) => at >= u);
+      const [x0, y0] = full[i][j - 1], [x1, y1] = full[i][j];
+      assert.ok(Math.abs(y - (y0 + (y1 - y0) * (u - x0) / (x1 - x0))) < 1e-8);
+      assert.ok(Math.abs(y - (i ? 212 : 180)) < 2);
     }
   }
 });
@@ -143,7 +166,7 @@ test('detectBorderRailTrim measures real scientific border PNG pixels accurately
   assert.equal(borders.length, 96);
 
   const decodedCache = new Map();
-  const sampleBand = (border, cols = 48) => {
+  const sampleBand = (border, cols = 384) => {
     const pngPath = border.file.replace(/\.webp$/, '.png');
     if (!decodedCache.has(pngPath)) {
       decodedCache.set(pngPath, decodePngPixels(readFileSync(new URL(`../${pngPath}`, import.meta.url))));
@@ -177,9 +200,11 @@ test('detectBorderRailTrim measures real scientific border PNG pixels accurately
 
   // Continuation rows with known inter-row top bleed are detected while tight primary rows stay minimal.
   assert.ok(results.get('eighteenthContinuation-1').trimTop >= 8, 'detects 11px top bleed on eighteenthContinuation-1');
-  assert.ok(results.get('eighteenth-4').trimTop <= 2, 'keeps tight primary eighteenth-4 top rail intact');
+  assert.ok(results.get('eighteenth-4').trimTop <= 7, 'remove only the thin rule on the primary ribbon');
   assert.ok(results.get('seventeenthContinuation-3').trimTop >= 5, 'detects top bleed on seventeenthContinuation-3');
   assert.ok(results.get('electronsContinuation-1').trimTop >= 6, 'detects top bleed on electronsContinuation-1');
+
+  assert.equal(results.get('nineteenthContinuation-1').trimTop, 0, 'unframed instruments keep their full top edge');
 
   // Verify 1969 lunar seam keeps its bottom ground rail opaque (no bare-linen ground notch).
   const apolloJoin = PANEL_BOUNDARIES['modern-2->modern-3'];

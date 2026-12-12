@@ -32,7 +32,11 @@ Divider-less joins (`1789` French Revolution and `1969` Apollo lunar horizon) ke
 
 ## Native-proportion border rail alignment
 
-Continuation border bands store inter-row padding or adjacent-row rail bleed inside their nominal row slices. `measureBorderRailTrim` (backed by pure `detectBorderRailTrim`, unit-tested directly against decoded pixels from all 96 shipped border PNG bands) measures each band's red framing rails once from the loaded image (cached per image — no hardcoded magic trim table), and `nativeAlignedBorderRect` / `drawAlignedBorderSlice` trims only that padding while drawing at exact native 1:1 proportions (`destH = srcH * border.unit`) aligned flush to the outer edge, preserving the contract in [scientific-tapestry-borders.md](scientific-tapestry-borders.md).
+The scientific border has 47 joins on each edge, independent of the 11 narrative scene boundaries. Some source ribbons have two framing lines at a cut and others have none. `detectBorderRailTrim` measures the long red lines near the top and bottom of each full ribbon. The renderer caches those measurements and centres the remaining embroidery between shared threads. The instruments retain their [native proportions](scientific-tapestry-borders.md) and horizontal positions.
+
+`drawBorderThreads` stitches both edges of each border in cloth coordinates before the mesh bends the drawing. Each visible fragment samples the same thread path, so moving a fold through a join preserves the position of the exposed stitches.
+
+The browser audit checks both framing lines across all 94 joins using compact PNG and larger WebP renderings. It writes `tapestry-border-joins-126.png` and `tapestry-border-joins-255.png` to the audit output directory for visual review. Each labelled sample centres the join at the start of the named ribbon.
 
 ## Opening camera motion (`1400–1460`)
 

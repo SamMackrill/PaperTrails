@@ -21,137 +21,102 @@ export const DIVIDER_CROPS = {
   'snow-slope-single': [540, 424, 376, 120]
 };
 
-const borderTrimCache = new WeakMap();
+const borderRailCache = new WeakMap();
 let borderSampleCanvas = null;
 
-// Pure RGBA rail detector shared between browser runtime measurement and Node
-// unit tests against real decoded scientific border PNGs.
+// The source sheets have different margins, sometimes two rows of framing
+// thread at a cut, sometimes none. Identify long red rules independently at
+// each edge. Short red marks (flowers, wire and instruments) stay in the art.
 export function detectBorderRailTrim(data, cols, h) {
   if (!data || cols < 4 || h < 12) return { trimTop: 0, trimBottom: 0 };
-  const redCov = new Float32Array(h);
-  const opCov = new Float32Array(h);
-  for (let row = 0; row < h; row++) {
-    let redCount = 0;
-    let opCount = 0;
-    const base = row * cols * 4;
-    for (let col = 0; col < cols; col++) {
-      const i = base + col * 4;
-      const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
-      if (a > 120) opCount++;
-      if (a > 90 && r > g + 8 && r > b + 12) redCount++;
+  const edge = Math.floor(h * .18);
+  function trim(bottom) {
+    let end = 0;
+    for (let d = 0; d < edge; d++) {
+      const row = bottom ? h - d - 1 : d;
+      let red = 0;
+      for (let i = row * cols * 4; i < (row + 1) * cols * 4; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        if (data[i + 3] > 105 && g < 126 && r > g + 30 && r > b + 33) red++;
+      }
+      // Include the softer antialiased edge of an established rule.
+      if (red / cols > .49 || (end && d === end && red / cols > .31)) end = d + 1;
     }
-    redCov[row] = redCount / cols;
-    opCov[row] = opCount / cols;
+    return end;
   }
-
-  const findClusters = (start, len, profile, thresh) => {
-    const out = [];
-    let inC = false;
-    let s = 0;
-    for (let i = 0; i < len; i++) {
-      if (profile[start + i] >= thresh && !inC) { inC = true; s = i; }
-      else if (profile[start + i] < thresh && inC) { out.push([s, i - 1]); inC = false; }
-    }
-    if (inC) out.push([s, len - 1]);
-    return out;
-  };
-
-  const zone = Math.min(20, Math.floor(h / 4));
-  let tc = findClusters(0, zone, redCov, 0.45);
-  if (!tc.length) tc = findClusters(0, zone, opCov, 0.58);
-  let bc = findClusters(h - zone, zone, redCov, 0.45);
-  if (!bc.length) bc = findClusters(h - zone, zone, opCov, 0.58);
-
-  let topRail = 0;
-  if (tc.length >= 2 && tc[0][0] <= 1 && tc[0][1] <= 3 && tc[1][0] - tc[0][1] >= 2) topRail = tc[1][0];
-  else if (tc.length) topRail = tc[0][0];
-
-  let botRail = h - 1;
-  if (bc.length >= 2 && bc[bc.length - 1][1] >= zone - 2 && bc[bc.length - 1][0] >= zone - 4 && bc[bc.length - 1][0] - bc[bc.length - 2][1] >= 2) {
-    botRail = (h - zone) + bc[bc.length - 2][1];
-  } else if (bc.length) {
-    botRail = (h - zone) + bc[bc.length - 1][1];
-  }
-
-  let trimTop = Math.max(0, topRail - 1);
-  let trimBottom = Math.max(0, h - Math.min(h, botRail + 2));
-  if (h - trimTop - trimBottom < h * 0.72) {
-    trimTop = 0;
-    trimBottom = 0;
-  }
-  return { trimTop, trimBottom };
+  return { trimTop: trim(false), trimBottom: trim(true) };
 }
 
-// Measures leading/trailing blank padding or adjacent-row rail bleed once per
-// border band directly from the loaded RGBA image (cached per image) so border
-// rail alignment stays resilient if any border atlas is regenerated.
-export function measureBorderRailTrim(drawing, crop) {
-  if (!drawing || !crop || crop.height < 12 || typeof document === 'undefined') {
-    return { trimTop: 0, trimBottom: 0 };
-  }
-  let map = borderTrimCache.get(drawing);
+// Measure once per full row. Fragment widths change on every fold.
+function measureBorderRailTrim(drawing, crop) {
+  let map = borderRailCache.get(drawing);
   if (!map) {
     map = new Map();
-    borderTrimCache.set(drawing, map);
+    borderRailCache.set(drawing, map);
   }
-  const key = `${crop.y}:${crop.height}`;
+  const key = crop.y + ':' + crop.height;
   if (map.has(key)) return map.get(key);
-
-  const cols = 48;
-  const h = Math.round(crop.height);
-  const srcW = drawing.naturalWidth || drawing.width || crop.width;
+  const cols = 384, h = crop.height;
   if (!borderSampleCanvas) borderSampleCanvas = document.createElement('canvas');
-  if (borderSampleCanvas.width < cols) borderSampleCanvas.width = cols;
+  if (borderSampleCanvas.width !== cols) borderSampleCanvas.width = cols;
   if (borderSampleCanvas.height < h) borderSampleCanvas.height = h;
   const ctx = borderSampleCanvas.getContext('2d', { willReadFrequently: true });
   ctx.clearRect(0, 0, cols, h);
-  ctx.drawImage(drawing, 0, crop.y, srcW, crop.height, 0, 0, cols, h);
-  const data = ctx.getImageData(0, 0, cols, h).data;
-  const result = detectBorderRailTrim(data, cols, h);
-  map.set(key, result);
-  return result;
+  ctx.drawImage(drawing, 0, crop.y, drawing.naturalWidth || drawing.width, h, 0, 0, cols, h);
+  const trim = detectBorderRailTrim(ctx.getImageData(0, 0, cols, h).data, cols, h);
+  map.set(key, trim);
+  return trim;
 }
 
-// Computes exact native-proportion source and destination rectangles for a
-// border slice after trimming inter-row padding/bleed. Preserves the exact 1:1
-// source aspect ratio (zero vertical stretching) and aligns flush to the outer
-// edge per docs/scientific-tapestry-borders.md.
+// Keep the instruments at their original scale and material x. Centre the
+// embroidery between the two shared threads after removing the old rules.
 export function nativeAlignedBorderRect(border, trim, y) {
-  const trimTop = Math.max(0, trim?.trimTop || 0);
-  const trimBottom = Math.max(0, trim?.trimBottom || 0);
-  const srcH = border.crop.height - trimTop - trimBottom;
-  if (!(srcH > 4) || srcH >= border.crop.height) {
-    return {
-      srcX: border.crop.x,
-      srcY: border.crop.y,
-      srcW: border.crop.width,
-      srcH: border.crop.height,
-      destX: border.left,
-      destY: y,
-      destW: border.width,
-      destH: border.height
-    };
-  }
-  const destH = border.height * (srcH / border.crop.height);
-  const destY = border.side === 'bottom' ? y + (border.height - destH) : y;
+  const srcH = border.crop.height - trim.trimTop - trim.trimBottom;
+  const destH = srcH * border.unit;
   return {
-    srcX: border.crop.x,
-    srcY: border.crop.y + trimTop,
-    srcW: border.crop.width,
-    srcH,
-    destX: border.left,
-    destY,
-    destW: border.width,
-    destH
+    srcX: border.crop.x, srcY: border.crop.y + trim.trimTop, srcW: border.crop.width, srcH,
+    destX: border.left, destY: y + (border.height - destH) / 2, destW: border.width, destH
   };
 }
 
-// Draws one scientific border slice at exact native proportions with outer
-// framing rails aligned flush and inter-row bleed trimmed away.
 export function drawAlignedBorderSlice(ink, drawing, border, y) {
-  const trim = measureBorderRailTrim(drawing, border.crop);
-  const r = nativeAlignedBorderRect(border, trim, y);
+  const r = nativeAlignedBorderRect(border, measureBorderRailTrim(drawing, border.crop), y);
   ink.drawImage(drawing, r.srcX, r.srcY, r.srcW, r.srcH, r.destX, r.destY, r.destW, r.destH);
+}
+
+// A single pair of threads runs across every ribbon on this edge. The slight
+// unevenness and glints follow the yarn through the mesh and the 2D pleats.
+export function drawBorderThreads(ink, fragment, y, height) {
+  const { left, sourceX, width } = fragment;
+  if (height <= 0 || width <= 0) return;
+  const step = Math.max(2, height / 6);
+  const thickness = Math.min(height * .2, Math.max(.9, height * .042));
+  const inset = Math.max(thickness * .65, height * .039);
+  ink.save();
+  ink.beginPath();
+  for (const side of [1, -1]) {
+    const base = y + (side === 1 ? inset : height - inset);
+    const yarnY = x => base + height * (.004 * Math.sin(x * .19 + side) + .003 * Math.sin(x * .51));
+    // A moving crop must end on the same line segment as the uncut thread.
+    const cutY = x => {
+      const a = Math.floor(x / step) * step;
+      return yarnY(a) + (yarnY(a + step) - yarnY(a)) * (x - a) / step;
+    };
+    ink.moveTo(left, cutY(sourceX));
+    for (let x = (Math.floor(sourceX / step) + 1) * step; x < sourceX + width; x += step) {
+      ink.lineTo(left + (x - sourceX), yarnY(x));
+    }
+    ink.lineTo(left + width, cutY(sourceX + width));
+  }
+  ink.lineWidth = thickness;
+  ink.strokeStyle = '#903e2b';
+  ink.stroke();
+  ink.lineWidth = thickness * .45;
+  ink.strokeStyle = 'rgba(240, 171, 112, .34)';
+  ink.setLineDash([step * .62, step * .38]);
+  ink.lineDashOffset = sourceX % step;
+  ink.stroke();
+  ink.restore();
 }
 
 // Per-join visual tuning across all 11 panel-to-panel joins of storyPanels.
@@ -576,31 +541,4 @@ export function drawBoundaryDivider(ink, atlasImage, boundary, fragment, artTop,
   const destY = artTop + Math.min(artHeight, groundAnchor + 1) - boundary.drawHeight;
 
   ink.drawImage(sourceImg, srcX, cy, srcW, ch, destX, destY, destW, boundary.drawHeight);
-}
-
-// Softly bridges tiny 1-2px horizontal framing-rail steps across flat border
-// joins without occluding neighbouring scientific border motifs.
-export function drawBorderJoinAlignment(ink, x, borderHeight, bottomBorderHeight, artHeight) {
-  const bridge = (topY, h) => {
-    if (h < 8) return;
-    const pad = Math.max(1.2, h * 0.048);
-    const halfSpan = Math.max(8, h * 0.32);
-    ink.save();
-    for (const ry of [topY + pad, topY + h - pad]) {
-      const g = ink.createLinearGradient(x - halfSpan, 0, x + halfSpan, 0);
-      g.addColorStop(0, 'rgba(154, 78, 57, 0)');
-      g.addColorStop(0.32, 'rgba(154, 78, 57, 0.72)');
-      g.addColorStop(0.68, 'rgba(154, 78, 57, 0.72)');
-      g.addColorStop(1, 'rgba(154, 78, 57, 0)');
-      ink.strokeStyle = g;
-      ink.lineWidth = 1.25;
-      ink.beginPath();
-      ink.moveTo(x - halfSpan, ry);
-      ink.lineTo(x + halfSpan, ry);
-      ink.stroke();
-    }
-    ink.restore();
-  };
-  bridge(0, borderHeight);
-  bridge(borderHeight + artHeight, bottomBorderHeight);
 }
