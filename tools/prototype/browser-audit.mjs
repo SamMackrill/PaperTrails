@@ -272,6 +272,34 @@ try {
   assert.ok(recoveredStory.visibleKeys.length > 0, 'PNG recovery renders visible subjects');
   assert.equal(await evaluate(`new Set(performance.getEntriesByType('resource').filter(e=>/-threads\\.png(?:\\?|$)/.test(e.name)).map(e=>e.name)).size`), 17);
   await send('Network.setBlockedURLs', { urls: [] });
+  console.log('Audit: travelling folds, retained canvas and 2D fallback');
+  await navigate('/?edge-pull=1#context=tapestry&scale=linear&from=1790&to=1870');
+  await until('document.querySelector(".tapestry-story")?.dataset.artReady === "true"');
+  const hasWebGL = await evaluate("Boolean(document.createElement('canvas').getContext('webgl'))");
+  if (hasWebGL) {
+    assert.equal(await evaluate('document.querySelector(".tapestry-story").dataset.cloth'), 'edge-pull');
+    await evaluate(`window.__cloth = document.querySelector('.tapestry-story-canvas');
+      window.__year = Number(__cloth.parentElement.dataset.cameraYear);
+      document.querySelector('#timeline-container').dispatchEvent(new WheelEvent('wheel', {deltaX: 140, cancelable: true}));`);
+    await until('Number(__cloth.parentElement.dataset.cameraYear) > __year');
+    await delay(500);
+    assert.ok(await evaluate(`__cloth.isConnected && __cloth.getContext('webgl').getError() === 0
+      && document.querySelector('.tapestry-scene .tapestry-story-hit') !== null`));
+    await screenshot('edge-pull.png');
+  }
+  const noGL = await send('Page.addScriptToEvaluateOnNewDocument', { source: `
+    const originalContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+      return type === 'webgl' ? null : originalContext.call(this, type, ...args);
+    };` });
+  try {
+    await navigate('/?no-gl=1#context=tapestry&from=1790&to=1870');
+    await until('document.querySelector(".tapestry-story")?.dataset.artReady === "true"');
+    assert.equal(await evaluate('document.querySelector(".tapestry-story").dataset.cloth'), 'canvas');
+    assert.ok((await evaluate(storySnapshotExpression)).visibleKeys.length > 0);
+  } finally {
+    await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: noGL.identifier });
+  }
   await navigate('/');
   assert.ok(await evaluate('document.querySelectorAll(".publication").length > 100'));
   await evaluate(`document.querySelector('#zoom-in').click();history.replaceState(null,'',location.pathname+'#context=bars');dispatchEvent(new PopStateEvent('popstate'));window.__auditRestoredRange=document.querySelector('.zoom-level').textContent;`);

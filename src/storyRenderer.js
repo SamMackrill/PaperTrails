@@ -1,10 +1,12 @@
-import { layoutContextLabels } from './contextLabels.js?v=pass2-latin-retries-v1';
-import { layoutStory, foldStory, exposedStory, storyCamera } from './storyLayout.js?v=pass2-tapestry-refresh-v1';
+import { inscriptionText, layoutStoryInscriptions, paintStoryInscriptions } from './storyInscriptions.js?v=woven-latin-1';
+import { layoutStory, foldStory, exposedStory, storyCamera } from './storyLayout.js?v=edge-pull-1';
+import { createCloth, clothFrame, HEM } from './storyCloth.js?v=woven-latin-1';
+import { meshRenderer } from './clothMesh.js?v=edge-pull-1';
+import { rows as meshRows } from './edgePull.js?v=edge-pull-1';
 import { layoutScientificBorder, exposedScientificBorder, scientificBorderFrame, scientificBorderY } from './scientificBorders.js?v=pass2-tapestry-refresh-v1';
 import { paintLinen, paintFragmentLinen } from './linenBacking.js?v=pass2-cloth-dynamics-v1';
 import { analyzeClothFolds, clothSelvageRelief } from './clothDynamics.js?v=pass2-cloth-dynamics-v1';
 import { BOUNDARY_DIVIDER_ATLAS, boundarySpecs, fragmentEdgeFeathers, exposedFlatBoundaries, drawFeatheredPanelSlice, drawBoundaryDivider, drawBorderJoinAlignment, drawAlignedBorderSlice } from './tapestryBoundaries.js?v=pass2-boundaries-v4';
-import { contextHeading } from './contextHeadings.js?v=pass2-tapestry-refresh-v1';
 import { contextDate } from './contextModel.js?v=pass2-chapters-v2';
 import { recordKey } from './itemIdentity.js';
 import { xToYear } from './timeScale.js?v=3';
@@ -12,11 +14,9 @@ import { config } from './config.js?v=16';
 import { scientists, discoveries } from './dataLoader.js?v=pass2-tapestry-refresh-v1';
 import { scientificStoryRecords } from './storyScience.js';
 import { exposedPhotographyTargets } from './photographyBorders.js?v=pass2-tapestry-refresh-v1';
-import { planInscription, planNarrowerInscription, drawInscription, INSCRIPTION_LINE_HEIGHT } from './stitchedInscriptions.js?v=pass2-latin-retries-v1';
+import { drawInscription } from './stitchedInscriptions.js?v=pass2-latin-retries-v1';
 const models = new WeakMap();
 const images = new Map();
-const INSCRIPTION_SCALE = .78;
-const LETTER_ROW_HEIGHT = INSCRIPTION_LINE_HEIGHT * INSCRIPTION_SCALE;
 
 export function loadStoryImage(file) {
   if (!images.has(file)) images.set(file, new Promise(resolve => {
@@ -36,28 +36,23 @@ function makeRecord(model, event) {
   button.type = 'button'; button.className = 'tapestry-scene';
   button.dataset.itemKey = event.itemKey || recordKey('event', event); button.dataset.tooltipAnchor = 'scene';
   const caption = document.createElement('span');
-  caption.className = 'tapestry-caption'; caption.lang = 'la';
-  const lettering = document.createElement('canvas'); lettering.className = 'tapestry-inscription';
-  lettering.setAttribute('aria-hidden', 'true');
-  const text = document.createElement('span'); text.className = 'sr-only';
-  caption.append(lettering, text);
-  const entry = { button, caption, lettering, text, hits: [], event };
+  caption.className = 'tapestry-caption sr-only'; caption.lang = 'la';
+  const entry = { button, caption, hits: [], event };
   button.addEventListener('click', () => model.onSelect(button, entry.event));
   model.ribbon.append(button, caption);
   return entry;
 }
 
-function positionRecords(model, fragments, worldLeft, camera, viewport) {
-  const labels = [];
+function positionRecords(model, fragments, worldLeft, screenX, viewport) {
   for (const record of model.layout.records) {
     const entry = model.records.get(record.event.id);
     const spans = record.subjects.flatMap(subject => fragments.flatMap(fragment => {
       const a = Math.max(subject.sourceX, fragment.sourceX);
       const b = Math.min(subject.sourceX + subject.sourceWidth, fragment.sourceX + fragment.width);
       if (b <= a) return [];
-      const left = fragment.left + a - fragment.sourceX - camera;
-      return left + b - a <= 0 || left >= viewport ? [] : [{ left: Math.max(0, left),
-        width: Math.min(viewport, left + b - a) - Math.max(0, left) }];
+      const left = Math.max(0, screenX(fragment.left + a - fragment.sourceX));
+      const right = Math.min(viewport, screenX(fragment.left + b - fragment.sourceX));
+      return right <= left ? [] : [{ left, width: right - left }];
     }));
     const first = spans.length ? Math.min(...spans.map(s => s.left)) : 0;
     const last = spans.length ? Math.max(...spans.map(s => s.left + s.width)) : 0;
@@ -73,29 +68,20 @@ function positionRecords(model, fragments, worldLeft, camera, viewport) {
       if (!entry.hits[i]) { entry.button.appendChild(hit); entry.hits.push(hit); }
     });
     while (entry.hits.length > spans.length) entry.hits.pop().remove();
-    const inscription = spans.length ? planInscription(entry.text.textContent, viewport - 8, INSCRIPTION_SCALE) : null;
-    const narrower = inscription && planNarrowerInscription(entry.text.textContent, viewport - 8, inscription.width, INSCRIPTION_SCALE);
-    if (inscription) labels.push({ entry, inscription, narrower, caption: entry.caption, start: worldLeft + first,
-      end: worldLeft + last, width: inscription.width, lines: inscription.lines.length,
-      priority: record.event.itemKey || ['event-20', 'event-18', 'event-08', 'event-09', 'event-17'].includes(record.event.id) ? 2 : 1 });
-    entry.caption.hidden = true;
+    entry.caption.hidden = !spans.length;
   }
-  const placed = layoutContextLabels(labels, worldLeft, worldLeft + viewport, 2);
-  const placedEntries = new Set(placed.map(label => label.entry));
-  const retries = layoutContextLabels(labels.filter(label => !placedEntries.has(label.entry) && label.narrower)
-    .map(label => ({ ...label, inscription: label.narrower, width: label.narrower.width, lines: label.narrower.lines.length })),
-  worldLeft, worldLeft + viewport, 2, placed);
-  for (const { entry, inscription, caption, left, width, row } of [...placed, ...retries]) {
-    const pixelRatio = Math.min(2, window.devicePixelRatio || 1);
-    const key = `${inscription.key}:${pixelRatio}`;
-    if (entry.inscriptionKey !== key) {
-      drawInscription(entry.lettering, inscription, pixelRatio); entry.inscriptionKey = key;
-    }
-    caption.hidden = false; caption.style.left = `${left}px`; caption.style.width = `${width}px`;
-    caption.style.top = `${model.borderHeight + 2 + row * LETTER_ROW_HEIGHT}px`;
-    caption.dataset.inscription = inscription.text; caption.dataset.lines = String(inscription.lines.length);
-  }
-  return [...placed, ...retries];
+}
+
+function fallback(model) {
+  model.renderer?.dispose(model.texture);
+  model.renderer = null;
+  model.texture = null;
+  model.scratch = null;
+  model.ribbon.dataset.cloth = 'canvas';
+  // A WebGL canvas cannot subsequently acquire a 2D context.
+  const canvas = model.canvas.cloneNode(false);
+  model.canvas.replaceWith(canvas);
+  model.canvas = canvas;
 }
 
 function paint(model, container) {
@@ -106,36 +92,77 @@ function paint(model, container) {
   if (viewport <= 0) return;
   const halfView = viewport / 2;
   const year = xToYear(worldLeft + halfView, width);
-  const camera = storyCamera(year, model.pose, viewport, {
+  const bounds = {
     startYear: xToYear(halfView, width),
     endYear: xToYear(Math.max(halfView, width - halfView), width)
-  });
-  const fragments = exposedStory(model.pose);
+  };
+  const frame = model.renderer && clothFrame(model.cloth, year, bounds, viewport,
+    model.pose.progress, performance.now(), model.reduced.matches);
+  const camera = frame ? 0 : storyCamera(year, model.pose, viewport, bounds);
+  const fragments = frame ? frame.fragments : exposedStory(model.pose);
+  const screenX = frame ? frame.screenX : x => x - camera;
+  const inset = frame ? HEM : 0;
+  const materialWidth = frame ? frame.width : viewport;
   const pixelRatio = Math.min(2, window.devicePixelRatio || 1);
-  canvas.style.left = `${worldLeft}px`; canvas.style.width = `${viewport}px`; canvas.style.height = `${height}px`;
-  const pixels = Math.ceil(viewport * pixelRatio), rows = Math.ceil(height * pixelRatio);
+  canvas.style.left = `${worldLeft}px`; canvas.style.width = `${viewport}px`; canvas.style.height = `${height + 2 * inset}px`;
+  const pixels = Math.ceil(viewport * pixelRatio), rows = Math.ceil((height + 2 * inset) * pixelRatio);
   if (canvas.width !== pixels) canvas.width = pixels;
   if (canvas.height !== rows) canvas.height = rows;
-  const ink = canvas.getContext('2d'); ink.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-  paintLinen(ink, viewport, height, camera);
-  const artTop = model.borderHeight;
-  const lettering = positionRecords(model, fragments, worldLeft, camera, viewport);
+  const sheet = frame ? model.scratch : canvas;
+  if (frame) {
+    const textureWidth = Math.min(model.renderer.maxSize, Math.ceil(materialWidth * pixelRatio));
+    const textureHeight = Math.ceil(height * pixelRatio);
+    if (sheet.width !== textureWidth) sheet.width = textureWidth;
+    if (sheet.height !== textureHeight) sheet.height = textureHeight;
+  }
+  const ink = sheet.getContext('2d');
+  ink.setTransform(sheet.width / materialWidth, 0, 0, sheet.height / height, 0, 0);
+  paintLinen(ink, materialWidth, height, camera);
+  positionRecords(model, fragments, worldLeft, screenX, viewport);
   const borderTargets = exposedPhotographyTargets(model.borders, fragments);
   for (const [id, button] of model.borderTargets) {
     const spans = borderTargets.filter(target => target.revision.milestoneId === id && model.loaded.get(target.file))
-      .map(target => ({ ...target, left: target.left - camera }))
+      .map(target => {
+        const row = target.side === 'top' ? 0 : meshRows;
+        const left = screenX(target.left, row);
+        const dy = frame ? frame.screenY(target.left + target.width / 2, row) : 0;
+        return { ...target, left, dy, width: screenX(target.left + target.width, row) - left };
+      })
       .filter(target => target.left + target.width > 0 && target.left < viewport)
       .map(target => ({ ...target, width: Math.min(viewport, target.left + target.width) - Math.max(0, target.left), left: Math.max(0, target.left) }));
     const first = spans.length ? Math.min(...spans.map(s => s.left)) : 0;
     const last = spans.length ? Math.max(...spans.map(s => s.left + s.width)) : 0;
     button.style.cssText = `left:${worldLeft + first}px;top:0;width:${Math.max(1, last - first)}px;height:${height}px`;
-    button.replaceChildren(...spans.map(span => {
-      const hit = document.createElement('span'); hit.className = 'tapestry-story-hit';
-      hit.style.cssText = `left:${span.left - first}px;top:${scientificBorderY(span, model)}px;width:${span.width}px;height:${span.height}px`;
-      return hit;
-    }));
+    spans.forEach((span, i) => {
+      const hit = button.children[i] || document.createElement('span');
+      hit.className = 'tapestry-story-hit';
+      hit.style.cssText = `left:${span.left - first}px;top:${scientificBorderY(span, model) + span.dy}px;width:${span.width}px;height:${span.height}px`;
+      if (!hit.parentNode) button.appendChild(hit);
+    });
+    while (button.children.length > spans.length) button.lastElementChild.remove();
     button.tabIndex = spans.length ? 0 : -1;
   }
+  paintMaterial(model, ink, fragments, camera, materialWidth, sheet.width / materialWidth, pixelRatio);
+  if (frame) {
+    model.renderer.begin(viewport, height);
+    model.texture = model.renderer.upload(sheet, model.texture);
+    model.renderer.paint(model.texture, frame.width, 'wave', v => frame.mesh[v * meshRows], 0);
+    if (frame.moving && !model.raf) {
+      model.raf = requestAnimationFrame(() => {
+        model.raf = 0;
+        updateStory(ribbon, ribbon.parentElement?.parentElement);
+      });
+    }
+  }
+  const failed = [...model.loaded.values()].some(value => !value);
+  ribbon.dataset.artReady = model.loading ? 'false' : failed ? 'fallback' : 'true';
+  ribbon.setAttribute('aria-busy', String(model.loading));
+  model.status.hidden = model.loading || !failed;
+  ribbon.dataset.cameraYear = String(year); ribbon.dataset.cameraX = String(frame ? frame.camera : camera);
+}
+
+function paintMaterial(model, ink, fragments, camera, viewport, pixelRatio, glyphRatio) {
+  const { height, borderHeight: artTop } = model;
   ink.translate(-camera, 0);
   // Paint anchored linen weave per fragment so flax fibers physically glide
   // with each cloth pleat as it unfolds, then draw wool embroidery and borders.
@@ -144,17 +171,24 @@ function paint(model, container) {
     if (left + exposedWidth < camera || left > camera + viewport) continue;
     paintFragmentLinen(ink, left, exposedWidth + 0.5, height, left - sourceX);
   }
-  ink.translate(camera, 0);
-  for (const { entry, left, row, inscription } of lettering) {
-    ink.drawImage(entry.lettering, left - worldLeft, artTop + 2 + row * LETTER_ROW_HEIGHT,
-      inscription.width, inscription.height);
+  if (model.glyphRatio !== glyphRatio) {
+    model.glyphRatio = glyphRatio;
+    model.glyphs = new Map();
   }
-  ink.translate(-camera, 0);
+  const bitmapFor = inscription => {
+    if (!model.glyphs.has(inscription.key)) {
+      const canvas = document.createElement('canvas');
+      drawInscription(canvas, inscription, glyphRatio);
+      model.glyphs.set(inscription.key, canvas);
+    }
+    return model.glyphs.get(inscription.key);
+  };
   const boundaries = model.boundaries || [];
   const dividerAtlas = model.loaded.get(BOUNDARY_DIVIDER_ATLAS);
   for (const fragment of fragments) {
     const { panel, left, sourceX, width: exposedWidth } = fragment;
     if (left + exposedWidth < camera || left > camera + viewport) continue;
+    paintStoryInscriptions(ink, model.inscriptions.get(panel.id), fragment, artTop, bitmapFor);
     const image = model.loaded.get(panel.atlas.file);
     // Each band remains one authored historical scene without compositing
     // separate historical events or extra baselines; non-narrative seam
@@ -286,11 +320,6 @@ function paint(model, container) {
     }
     ink.restore();
   }
-  const failed = [...model.loaded.values()].some(value => !value);
-  ribbon.dataset.artReady = model.loading ? 'false' : failed ? 'fallback' : 'true';
-  ribbon.setAttribute('aria-busy', String(model.loading));
-  model.status.hidden = model.loading || !failed;
-  ribbon.dataset.cameraYear = String(year); ribbon.dataset.cameraX = String(camera);
 }
 
 export function renderStory(timeline, events, width, height, top, scale, onSelect) {
@@ -298,21 +327,39 @@ export function renderStory(timeline, events, width, height, top, scale, onSelec
   if (!ribbon) {
     ribbon = document.createElement('div'); ribbon.className = 'tapestry-ribbon tapestry-story';
     ribbon.dataset.artStyle = 'tapestry'; ribbon.setAttribute('role', 'group');
-    ribbon.setAttribute('aria-label', 'One continuous Bayeux embroidered historical narrative. Concurrent subjects are drawn together. Fixed cloth folds reveal detail on zoom; picture width is symbolic, not event duration. Select a subject for its recorded dates, English details and evidence.');
+    ribbon.setAttribute('aria-label', 'One continuous Bayeux embroidered historical narrative. Concurrent subjects are drawn together. Cloth folds reveal detail as you pan and zoom. Picture width is symbolic, not event duration. Select a subject for its recorded dates, English details and evidence.');
     const canvas = document.createElement('canvas'); canvas.className = 'tapestry-story-canvas';
     canvas.setAttribute('aria-hidden', 'true'); ribbon.appendChild(canvas);
     const status = document.createElement('span'); status.className = 'tapestry-art-status';
     status.setAttribute('role', 'status'); status.hidden = true;
     status.textContent = 'Some artwork could not load. Select a subject for details, or switch to Bars.';
     ribbon.appendChild(status);
-    models.set(ribbon, { ribbon, canvas, status, records: new Map(), borderTargets: new Map(), loaded: new Map(), generation: 0 });
+    const model = { ribbon, canvas, status, records: new Map(), borderTargets: new Map(), loaded: new Map(),
+      generation: 0, reduced: window.matchMedia('(prefers-reduced-motion: reduce)') };
+    models.set(ribbon, model);
+    try {
+      model.renderer = meshRenderer(canvas, height, HEM);
+      model.scratch = document.createElement('canvas');
+      ribbon.dataset.cloth = 'edge-pull';
+      canvas.addEventListener('webglcontextlost', () => {
+        if (model.disposed) return;
+        fallback(model);
+        updateStory(ribbon, ribbon.parentElement?.parentElement);
+      }, { once: true });
+    } catch {
+      fallback(model);
+    }
   }
   const model = models.get(ribbon);
   Object.assign(model, { width, height: Math.max(1, height - top - 16), onSelect });
+  const previousHeight = model.artHeight;
   Object.assign(model, scientificBorderFrame(model.height));
   model.layout = layoutStory([...events, ...scientificStoryRecords(scientists, discoveries)], width, model.artHeight);
+  if (model.renderer && previousHeight !== model.artHeight) model.cloth = createCloth(model.layout);
   model.boundaries = boundarySpecs(model.layout.panels, model.artHeight);
-  model.borders = layoutScientificBorder(model.layout);
+  if (previousHeight !== model.artHeight) {
+    model.borders = layoutScientificBorder(model.layout);
+  }
   for (const border of model.borders.filter(border => border.revision)) {
     const discovery = discoveries.find(d => d.id === border.revision.milestoneId);
     if (!discovery || model.borderTargets.has(discovery.id)) continue;
@@ -330,6 +377,7 @@ export function renderStory(timeline, events, width, height, top, scale, onSelec
   ribbon.dataset.foldOpen = String(model.pose.progress); ribbon.dataset.zoomLimit = String(config.MAX_SCALE);
   ribbon.dataset.materialWidth = String(model.layout.materialWidth); ribbon.dataset.linearPanels = String(model.layout.panels.length);
   const active = new Set();
+  let reletter = previousHeight !== model.artHeight;
   for (const { event } of model.layout.records) {
     active.add(event.id);
     const entry = model.records.get(event.id) || makeRecord(model, event);
@@ -337,11 +385,17 @@ export function renderStory(timeline, events, width, height, top, scale, onSelec
     entry.button.dataset.startYear = String(event.startYear); entry.button.dataset.endYear = String(event.endYear);
     const heading = `${event.title} · ${contextDate(event)}`;
     entry.button.dataset.tooltip = `${heading}\n${event.details || ''}`; entry.button.setAttribute('aria-label', `${heading}. ${event.details || ''}`);
-    entry.text.textContent = event.inscription || contextHeading(event, 'tapestry').title;
+    const text = inscriptionText(event);
+    if (entry.caption.textContent !== text) {
+      entry.caption.textContent = text;
+      reletter = true;
+    }
   }
   for (const [id, entry] of model.records) if (!active.has(id)) {
     entry.button.remove(); entry.caption.remove(); model.records.delete(id);
+    reletter = true;
   }
+  if (reletter) model.inscriptions = layoutStoryInscriptions(model.layout);
   if (ribbon.parentElement !== timeline) timeline.appendChild(ribbon);
   const files = [...new Set([...model.layout.panels.map(p => p.atlas.file),
     ...model.borders.map(border => border.file), BOUNDARY_DIVIDER_ATLAS])];
@@ -363,5 +417,11 @@ export function updateStory(ribbon, container) {
 }
 export function disposeStory(ribbon) {
   const model = models.get(ribbon);
-  if (model) { model.disposed = true; model.generation++; models.delete(ribbon); }
+  if (model) {
+    model.disposed = true;
+    model.generation++;
+    cancelAnimationFrame(model.raf);
+    model.renderer?.dispose(model.texture);
+    models.delete(ribbon);
+  }
 }
