@@ -4,7 +4,7 @@ import { BOUNDARY_DIVIDER_ATLAS, boundarySpecs, drawBoundaryDivider, drawFeather
   fragmentEdgeFeathers } from '../../src/tapestryBoundaries.js';
 import { height, margin, meshRenderer } from './renderer.js';
 import { rows, clamp } from '../../src/edgePull.js?v=edge-pull-1';
-import { focusAt, makeZones, materialAt, materialWidth, panelAt, panels, project, tension,
+import { focusAt, makeZones, materialAt, materialWidth, panelAt, panels, playbackLoop, project, tension,
   travelRow, visibleFolds, yearAt } from './travel.js';
 
 const $ = id => document.getElementById(id);
@@ -76,7 +76,7 @@ async function start() {
     $('ticks').append(tick);
   }
 
-  let cursor, viewport, playing, direction, transition, frame, last, drag, cssWidth;
+  let cursor, viewport, playing, direction, transition, drag, cssWidth;
   const weight = () => Number($('weight').value) / 100;
   const radius = () => viewport * Number($('span').value) / 200;
   const bound = x => clamp(x / materialWidth) * materialWidth;
@@ -112,12 +112,7 @@ async function start() {
     $('mass').textContent = $('weight').value + '%';
     $('spread').textContent = $('span').value + '%';
   }
-  function request() {
-    if (!frame) {
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    }
-  }
+  const request = playbackLoop(tick);
   function controls() {
     $('play').querySelector('span').textContent = playing ? 'Pause' : 'Play';
     $('play').querySelector('path').setAttribute('d', playing ? 'M5 4H8V16H5ZM12 4H15V16H12Z' : 'M5 3L16 10L5 17Z');
@@ -135,10 +130,7 @@ async function start() {
     }
     controls();
   }
-  function tick(now) {
-    frame = 0;
-    const dt = Math.max(0, Math.min(.065, (now - last) / 1000));
-    last = now;
+  function tick(dt) {
     if (playing) {
       cursor = bound(cursor + direction * dt * 335 * Number($('speed').value));
       if (cursor === (direction > 0 ? materialWidth : 0)) {
@@ -154,7 +146,7 @@ async function start() {
     const moving = tension(zones, cursor, radius(), weight(), dt, reduced.matches);
     paint();
     controls();
-    if (playing || transition || moving) request();
+    return playing || transition || moving;
   }
   function seek(to, animate = false) {
     play(false);
