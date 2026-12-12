@@ -501,6 +501,19 @@ function createAcademicPlaceholderCoat() {
 function createAcademicCoat(affiliation) {
   if (!affiliation.coat) return createAcademicPlaceholderCoat();
 
+  // Canterbury supplies an SVG sprite with no default visible artwork.
+  if (affiliation.coat.endsWith('/university-of-canterbury.svg')) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'detail-academic-coat detail-academic-coat-image');
+    svg.setAttribute('viewBox', '0 0 130 118');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS(svg.namespaceURI, 'use');
+    use.setAttribute('href', affiliation.coat + '#lg-logo');
+    use.addEventListener('error', () => svg.replaceWith(createAcademicPlaceholderCoat()), { once: true });
+    svg.appendChild(use);
+    return svg;
+  }
+
   const coat = document.createElement('img');
   coat.className = 'detail-academic-coat detail-academic-coat-image';
   coat.src = affiliation.coat;

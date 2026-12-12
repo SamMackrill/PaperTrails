@@ -28,7 +28,7 @@ const server = createServer(async (request, response) => {
     const target = resolve(root, `.${pathname.endsWith('/') ? `${pathname}index.html` : pathname}`);
     const rel = relative(root, target);
     if (rel.startsWith('..') || rel.includes(':')) { response.writeHead(403).end(); return; }
-    const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.yaml': 'text/yaml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg' }[extname(target)] || 'application/octet-stream';
+    const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.yaml': 'text/yaml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' }[extname(target)] || 'application/octet-stream';
     response.writeHead(200, { 'Content-Type': mime, 'Cache-Control': 'no-store' }); response.end(await readFile(target));
   } catch { response.writeHead(404).end(); }
 });
@@ -145,6 +145,30 @@ try {
     assert.ok(await relationPixels() > 20, `${theme}: selected connectors contribute visible rendered pixels`);
     await evaluate(`document.querySelector('#detail-close').click()`);
     await evaluate(`document.querySelector('#audit-static-paint').remove()`);
+  }
+  // A decoded image can still be blank, e.g. white ink on white or an SVG
+  // sprite without a selected symbol. Sample inside the badge's border.
+  console.log('Audit: academic seals');
+  for (const [id, institution] of [['volta', 'Pavia'], ['fatio', 'Geneva'], ['chadwick', 'Liverpool'], ['rutherford', 'Canterbury']]) {
+    await navigate(`/?seal-audit=${id}#item=scientist:${id}`);
+    const badge = `[...document.querySelectorAll('.detail-academic-list li')].find(li =>
+      li.textContent.includes('University of ${institution}'))?.querySelector('.detail-academic-coat-image')`;
+    await until(`${badge} != null`);
+    await evaluate(`if (!document.body.classList.contains('dark-mode')) document.querySelector('#mode-toggle').click();
+      ${badge}.scrollIntoView({block:'center', behavior:'instant'})`);
+    await delay(400);
+    const clip = await evaluate(`(() => {
+      const r = ${badge}.getBoundingClientRect();
+      return {x: Math.round(r.x) + 3, y: Math.round(r.y) + 4, width: r.width - 6, height: r.height - 8, scale: 1};
+    })()`);
+    const capture = await send('Page.captureScreenshot', { format: 'png', clip });
+    const { pixels, channels } = decodePngPixels(Buffer.from(capture.data, 'base64'));
+    let light = 0, dark = 0;
+    for (let p = 1; p < pixels.length; p += channels) {
+      if (pixels[p] > 160) light++;
+      if (pixels[p] < 100) dark++;
+    }
+    assert.ok(light > 10 && dark > 10, `${institution}: visible detail inside the seal`);
   }
   console.log('Audit: Halley hover targets milestone rather than concealed tapestry scene');
   await navigate('/?halley-relations-audit=1#context=tapestry&from=1630&to=1740');
