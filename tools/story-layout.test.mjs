@@ -3,11 +3,52 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { layoutStory, foldStory, exposedStory, storyCamera, storyYearX } from '../src/storyLayout.js';
+import { layoutStoryInscriptions, paintStoryInscriptions } from '../src/storyInscriptions.js';
 import { yearToX, setScaleMode } from '../src/timeScale.js?v=3';
 import { config } from '../src/config.js?v=16';
 const yaml = createRequire(import.meta.url)('../vendor/js-yaml.min.js');
 const events = yaml.load(readFileSync(new URL('../data/significantevents.yaml', import.meta.url), 'utf8'));
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-7, `${a} != ${b}`);
+
+test('Latin stays over its own motif across timeline widths and recurring scenes', () => {
+  for (const height of [115, 152]) {
+    const layout = layoutStory(events, 1126, height);
+    const lettering = layoutStoryInscriptions(layout);
+    assert.deepEqual(layoutStoryInscriptions(layoutStory(events, 1126 * 32, height)), lettering);
+    for (const panel of layout.panels) {
+      const labels = lettering.get(panel.id);
+      for (const { sourceX, inscription } of labels) {
+        assert.ok(sourceX >= panel.sourceX && sourceX + inscription.width <= panel.sourceX + panel.sourceWidth);
+      }
+      for (const [id, text] of [['event-transatlantic-slave-trade', 'SERVITVS ATLANTICA'],
+        ['event-18', 'IMPERIVM NAPOLEONIS'], ['event-industrial-revolution', 'MACHINAE ET OFFICINAE']]) {
+        const subject = panel.subjects.find(([key]) => key === id);
+        if (!subject) continue;
+        const [label] = labels.filter(item => item.inscription.text === text);
+        assert.ok(label, panel.id + ' ' + text);
+        const center = (label.sourceX + label.inscription.width / 2 - panel.sourceX) / panel.sourceWidth;
+        assert.ok(center >= subject[1] && center <= subject[2]);
+      }
+    }
+  }
+});
+
+test('a pleat crossing the ship inscription crops stitches without stretching or sliding them', () => {
+  const labels = layoutStoryInscriptions(layoutStory(events, 1126, 152)).get('middle-2');
+  const ship = labels.find(item => item.inscription.text === 'SERVITVS ATLANTICA');
+  const bitmap = { width: ship.inscription.width * 2, height: ship.inscription.height * 2 };
+  const calls = [];
+  const ink = { drawImage: (...args) => calls.push(args) };
+  for (const [offset, left, width] of [[0, 85, 37.5], [37.5, 0, 20], [0, 85, 37.5]]) {
+    paintStoryInscriptions(ink, labels, { sourceX: ship.sourceX + offset, left, width }, 27, () => bitmap);
+    const [image, sx, sy, sw, sh, x, y, w, h] = calls.at(-1);
+    assert.equal(image, bitmap);
+    near(sx, offset * 2); near(sy, 0); near(sw, width * 2); near(sh, bitmap.height);
+    near(x, left); near(y, 27 + ship.top); near(w, width); near(h, ship.inscription.height);
+  }
+  assert.equal(calls.length, 3);
+  assert.deepEqual(calls[0], calls[2]);
+});
 
 test('one linear material uses whole shared depictions and preserves every record', () => {
   const layout = layoutStory(events, 1280, 120);

@@ -134,6 +134,11 @@ export function storyCamera(year, pose, viewport, bounds = null) {
   const endYear = bounds?.endYear ?? config.END_YEAR;
   const startX = storyYearX(startYear, pose);
   const endX = storyYearX(endYear, pose);
+  return cameraForSpan(x, startX, endX, maxCamera, viewport);
+}
+
+// The mesh renderer uses these same edge ramps after projecting each yarn.
+export function cameraForSpan(x, startX, endX, maxCamera, viewport) {
   const spanX = endX - startX;
   if (spanX <= 1e-6) return clamp(x - viewport / 2, 0, maxCamera);
 
